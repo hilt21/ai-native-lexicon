@@ -1,3 +1,4 @@
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { pathWithBase } from './catalog';
 import type { SearchKind } from './field-search';
 
@@ -19,6 +20,6 @@ export function resourceKindForRoute(path: string): SearchKind | undefined {
   if (path.startsWith('/skill-maps/')) return 'skill-map';
 }
 
-export const cardId = (number: number) => `card-${String(number).padStart(2, '0')}`;
-export const cardImagePath = (number: number, format: 'landscape' | 'portrait') => pathWithBase(`/brand/social/${cardId(number)}-${format}.png`);
-export const cardSharePath = (number: number) => pathWithBase(`/share/speaking-card/${cardId(number)}/`);
+export { speakingGuideId as cardId };
+export const cardImagePath = (number: number, format: 'landscape' | 'portrait') => pathWithBase(`/brand/social/${speakingGuideId(number)}-${format}.png`);
+export const cardSharePath = (number: number) => pathWithBase(`/share/speaking-card/${speakingGuideId(number)}/`);

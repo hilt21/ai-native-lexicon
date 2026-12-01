@@ -1,3 +1,4 @@
+import { speakingGuideId } from '../src/domain/content/speaking-guide-id.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -92,7 +93,7 @@ export function createInventory(catalog) {
     }
   }
   for (const card of catalog.speakingCards) {
-    const id = `card-${String(card.data.number).padStart(2, '0')}`;
+    const id = speakingGuideId(card.data.number);
     pages.push({ path: `share/speaking-card/${id}/`, root: 'speaking-card/', locale: 'en', share: true, card: card.data, image: `brand/social/${id}-landscape.png` });
   }
   return { pages, coverage: {

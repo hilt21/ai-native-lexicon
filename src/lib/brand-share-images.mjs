@@ -1,3 +1,4 @@
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { readFile, mkdir, writeFile, mkdtemp, rm, rename } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,7 +6,6 @@ import { chromium } from 'playwright';
 
 const project = fileURLToPath(new URL('../../', import.meta.url));
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
-const idFor = (number) => `card-${String(number).padStart(2, '0')}`;
 
 /** Build-time image projection of already validated Guide records. No new content parser. */
 export async function renderBrandShareImages({ guides, outputDirectory, site, base = '', assetDirectory = join(project, 'public/brand') }) {
@@ -23,8 +23,8 @@ export async function renderBrandShareImages({ guides, outputDirectory, site, ba
     for (const job of jobs) {
       const portrait = job.format === 'portrait', branded = job.number === null;
       const width = portrait ? 1080 : 1200, height = portrait ? 1350 : 630;
-      const name = branded ? 'default.png' : `${idFor(job.number)}-${job.format}.png`;
-      const url = new URL(`${base.replace(/\/$/, '')}/speaking-card/${branded ? '' : `#${idFor(job.number)}`}`, site).href;
+      const name = branded ? 'default.png' : `${speakingGuideId(job.number)}-${job.format}.png`;
+      const url = new URL(`${base.replace(/\/$/, '')}/speaking-card/${branded ? '' : `#${speakingGuideId(job.number)}`}`, site).href;
       const label = branded ? 'A FIELD GUIDE TO AI-NATIVE SYSTEMS' : `SPEAKING CARD / ${String(job.number).padStart(2, '0')}`;
       await page.setViewportSize({ width, height });
       await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8"><style>

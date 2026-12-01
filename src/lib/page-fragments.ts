@@ -1,3 +1,4 @@
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { getCollection, render } from 'astro:content';
 import { getPrimitives } from './catalog';
 import { getSpeakingCards } from './speaking-cards';
@@ -23,7 +24,7 @@ export async function pageFragments(root: string, locale: Locale) {
     if (cards.some((card) => card.primitives.includes(primitive))) fragments.push(`${primitive}-speaking-cards`);
     fragments.push(...record.data.definitions.map((_, index) => `${primitive}-definition-copy-${index}`));
   }
-  if (root === '/speaking-card/') fragments.push(...cards.flatMap((card) => { const id = `card-${String(card.number).padStart(2, '0')}`; return [id, ...['title', 'lines', 'case', 'question', 'ending', 'concepts', 'primitives'].map((suffix) => `${id}-${suffix}`)]; }));
+  if (root === '/speaking-card/') fragments.push(...cards.flatMap((card) => { const id = speakingGuideId(card.number); return [id, ...['title', 'lines', 'case', 'question', 'ending', 'concepts', 'primitives'].map((suffix) => `${id}-${suffix}`)]; }));
   const docs = await getCollection('docs');
   const id = root.replace(/^\/|\/$/g, '');
   const doc = (locale === 'zh-CN' ? docs.find((entry) => entry.id === `zh-cn/${id}`) : undefined) ?? docs.find((entry) => entry.id === id);

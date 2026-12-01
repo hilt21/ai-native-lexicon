@@ -1,3 +1,4 @@
+import { speakingGuideId } from './speaking-guide-id.mjs';
 import { translationIdentity } from './translation-input.mjs';
 import { translationUnits } from './translation-units.mjs';
 import { validateTranslations } from './validate-translations.mjs';
@@ -59,5 +60,5 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
     });
     return result;
   });
-  return {concepts,primitives,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',`card-${String(record.data.number).padStart(2, '0')}`,record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
+  return {concepts,primitives,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',speakingGuideId(record.data.number),record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
 }
