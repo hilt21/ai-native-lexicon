@@ -3,7 +3,7 @@ import { getConcepts, getPrimitives, type Concept, type Primitive } from './cata
 import { categoryRegistry } from '../domain/taxonomy/categories.mjs';
 import { layerRegistry } from '../domain/taxonomy/layers.mjs';
 import { resolveCatalog } from '../domain/content/localize-catalog.mjs';
-import type { Locale } from './locale';
+import type { Locale } from './routes';
 export interface Unit { text: string | string[]; actualLang: Locale; status: 'canonical' | 'reviewed' | 'missing' | 'draft' | 'stale'; fallback: boolean }
 export interface TranslationState { units: Record<string, Unit>; coverage: { translated: number; total: number; missing: number; draft: number; stale: number }; coreTranslated: boolean }
 export type LocalizedConcept = Pick<Concept, 'id' | 'data'> & TranslationState & { canonical: Concept['data'] };

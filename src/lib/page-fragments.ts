@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import { getPrimitives } from './catalog';
 import { getSpeakingCards } from './speaking-cards';
 import { layerRegistry, layerHeadingId } from '../domain/taxonomy/layers.mjs';
-import type { Locale } from './locale';
+import type { Locale } from './routes';
 /** Stable anchors are derived from the same canonical identities used by shared views. */
 export async function pageFragments(root: string, locale: Locale) {
   const fragments = ['_top'];

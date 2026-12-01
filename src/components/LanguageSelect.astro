@@ -1,7 +1,7 @@
 ---
 import Select from '@astrojs/starlight/components/Select.astro';
 import { pageFragments } from '../lib/page-fragments';
-import { localePath, rootPath } from '../lib/locale';
+import { localePath, rootPath } from '../lib/routes';
 const root = rootPath(Astro.url);
 const selected = Astro.locals.starlightRoute.locale;
 const englishFragments = await pageFragments(root, 'en');

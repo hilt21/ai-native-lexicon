@@ -1,5 +1,5 @@
 ---
-import { pathWithBase } from '../lib/catalog';
+import { pathWithBase } from '../lib/routes';
 const imageSet = (theme: 'light' | 'dark', mobile = false) => {
   const directory = mobile ? 'hero-mobile' : theme === 'dark' ? 'hero-v3' : 'hero-v2';
   const width = mobile ? 480 : 340;

@@ -1,5 +1,6 @@
 import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
-import { getConcepts, getPrimitives, pathWithBase } from '../lib/catalog';
+import { getConcepts, getPrimitives } from '../lib/catalog';
+import { pathWithBase } from '../lib/routes';
 import { getSpeakingCards } from '../lib/speaking-cards';
 import { getSkillMaps, mapLink } from '../lib/skill-maps';
 

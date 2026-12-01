@@ -1,7 +1,6 @@
 import { getCollection } from 'astro:content';
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
-import { localePath, rootPath, routeLocale } from './lib/locale';
-import { pathWithBase } from './lib/catalog';
+import { localePath, pathWithBase, rootPath, routeLocale } from './lib/routes';
 export const onRequest = defineRouteMiddleware(async (context, next) => {
   await next();
   const route = context.locals.starlightRoute;

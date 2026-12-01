@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 import type { z } from 'zod';
 import type { speakingCardInputSchema } from '../domain/content/speaking-card-input.mjs';
 import { resolveCatalog } from '../domain/content/localize-catalog.mjs';
-import type { Locale } from './locale';
+import type { Locale } from './routes';
 import type { TranslationState } from './localized-catalog';
 
 export type SpeakingCardData = z.output<typeof speakingCardInputSchema> & Partial<TranslationState>;

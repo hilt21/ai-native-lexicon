@@ -19,10 +19,7 @@ export function getCategoryBySlug(slug: string) {
   );
 }
 
-export function pathWithBase(path: string) {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  return `${base}${path.startsWith('/') ? path : `/${path}`}` || '/';
-}
+export { pathWithBase } from './routes';
 
 export type Primitive = CollectionEntry<'primitives'>;
 

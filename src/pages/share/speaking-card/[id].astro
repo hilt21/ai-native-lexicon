@@ -2,7 +2,7 @@
 import CloudflareAnalytics from '../../../components/CloudflareAnalytics.astro';
 import { getSpeakingCards, type SpeakingCardData } from '../../../lib/speaking-cards';
 import { cardId, cardImagePath, cardSharePath } from '../../../lib/brand';
-import { pathWithBase } from '../../../lib/catalog';
+import { pathWithBase } from '../../../lib/routes';
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
 import '../../../styles/tokens.css';
 export async function getStaticPaths() {

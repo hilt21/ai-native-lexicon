@@ -56,7 +56,7 @@ Supplied taxonomy is read from the caller's own `dataRoot/taxonomy/`; legacy roo
 
 Input fields belong in the corresponding `*-input.mjs` module; cross-record rules belong in the shared validators. Regenerate portable schemas after field or taxonomy edits. Keep Astro Date adapters because existing canonical consumers require Date output. Query existing collections for pages and machine endpoints rather than storing Markdown copies or handwritten indexes; keep the runtime thin unless content collections demonstrably cannot meet a requirement.
 
-`src/lib/localized-catalog.ts` adapts the shared resolver to Astro; reusable `src/views/` generate both locale routes. Use `pathWithBase` from `src/lib/catalog.ts` for canonical root navigation, `localePath` from `src/lib/locale.ts` for localized reader routes, and `mapLink(map, suffix, locale)` from `src/lib/skill-maps.ts` for maps. Same-page fragments can remain local. Machine exports use canonical collections and root links; overlay-only edits leave their normalized data and digest unchanged.
+`src/lib/localized-catalog.ts` adapts the shared resolver to Astro; reusable `src/views/` generate both locale routes. Use `pathWithBase` from `src/lib/routes.ts` for canonical root navigation, `localePath` from the same module for localized reader routes, and `mapLink(map, suffix, locale)` from `src/lib/skill-maps.ts` for maps. Same-page fragments can remain local. Machine exports use canonical collections and root links; overlay-only edits leave their normalized data and digest unchanged.
 
 ## Application Resource translations
 

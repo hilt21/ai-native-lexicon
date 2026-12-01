@@ -1,5 +1,5 @@
 import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
-import { pathWithBase } from './catalog';
+import { pathWithBase } from './routes';
 import type { SearchKind } from './field-search';
 
 export const resourceIcons: Record<SearchKind, string> = {
