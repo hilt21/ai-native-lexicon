@@ -58,6 +58,18 @@ test('draft and stale map prose uses current English with its actual language', 
   }
 });
 
+test('an archived indexed translation stays readable as input but cannot create a new map field', () => {
+  const { data } = overlays.find((r) => r.data.kind === 'node');
+  const map = maps.find((m) => m.id === data.map_id);
+  const node = map.data.nodes.find((n) => n.id === data.target_id);
+  const path = `when_to_use.${node.when_to_use.length}`;
+  const asset = { data: { ...data, units: [{ ...data.units[0], path }] } };
+  assert.deepEqual(validateSkillMapTranslations([asset], [map]), []);
+  const [display] = resolveSkillMaps([map], [asset], 'zh-CN');
+  assert.deepEqual(display.data.nodes.find((n) => n.id === node.id).when_to_use, node.when_to_use);
+  assert.equal(Object.hasOwn(display.localization.owners[`node/${node.id}`].units, path), false);
+});
+
 test('journey step reorder invalidates indexed prose rather than attaching translations to different nodes', () => {
   const changed = structuredClone(maps), map = changed.find((m) => m.data.journeys.some((j) => j.variants[0].steps.length > 1));
   const journey = map.data.journeys.find((j) => j.variants[0].steps.length > 1);

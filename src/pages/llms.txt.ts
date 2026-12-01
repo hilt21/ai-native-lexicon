@@ -1,4 +1,6 @@
-import { getConcepts, getPrimitives, pathWithBase } from '../lib/catalog';
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
+import { getConcepts, getPrimitives } from '../lib/catalog';
+import { pathWithBase } from '../lib/routes';
 import { getSpeakingCards } from '../lib/speaking-cards';
 import { getSkillMaps, mapLink } from '../lib/skill-maps';
 
@@ -25,7 +27,7 @@ export async function GET({ site }: { site: URL | undefined }) {
     '',
     '## Speaking Guides',
     '',
-    ...speakingCards.map((card) => `- [${card.title}](${origin}${pathWithBase(`/speaking-card/#card-${String(card.number).padStart(2, '0')}`)}): ${card.coreIdea}`),
+    ...speakingCards.map((card) => `- [${card.title}](${origin}${pathWithBase(`/speaking-card/#${speakingGuideId(card.number)}`)}): ${card.coreIdea}`),
     '', '## Skill Maps', '',
     ...maps.map((map) => `- [${map.data.title}](${origin}${mapLink(map.id)}): ${map.data.summary} Sources: ${map.data.current_sources.map((id) => { const s = map.data.sources.find((s) => s.id === id)!; return `${s.version ?? s.id}, ${s.verification_status}, checked ${s.verified_at}`; }).join('; ')}. Full records: dataset.json.`),
   ];

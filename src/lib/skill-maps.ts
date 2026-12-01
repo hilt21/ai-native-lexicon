@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { localePath, type Locale } from './locale';
+import { localePath, type Locale } from './routes';
 import { resolveSkillMaps, relationIdentity } from '../domain/content/skill-map-translations.mjs';
 
 export type SkillMap = CollectionEntry<'skillMaps'> & { localization?: { owners: Record<string, { coreTranslated: boolean; coverage: { translated: number; total: number; missing: number; draft: number; stale: number } }>; relationLanguages: Record<string, string> } };

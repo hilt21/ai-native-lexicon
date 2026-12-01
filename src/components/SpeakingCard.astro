@@ -1,4 +1,5 @@
 ---
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { routeLocale, localePath, uiFor } from '../lib/locale';
 import type { SpeakingCardData } from '../lib/speaking-cards';
 import type { LocalizedConcept as Concept, LocalizedPrimitive as Primitive } from '../lib/localized-catalog';
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { card, concepts, primitives } = Astro.props;
-const id = `card-${String(card.number).padStart(2, '0')}`;
+const id = speakingGuideId(card.number);
 
 const locale = routeLocale(Astro.url);
 const ui = uiFor(locale);

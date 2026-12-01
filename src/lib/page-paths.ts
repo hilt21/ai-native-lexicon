@@ -1,6 +1,6 @@
 import { categoryRegistry, getConcepts, getPrimitives } from './catalog';
 import { getSkillMaps } from './skill-maps';
-import type { Locale } from './locale';
+import type { Locale } from './routes';
 export async function ConceptDetailPaths() {
   return (await getConcepts()).map(({ id }) => ({ params: { slug: id }, props: { concept: { id } } }));
 }

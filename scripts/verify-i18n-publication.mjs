@@ -3,7 +3,8 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readCatalog } from '../src/domain/content/catalog.mjs';
-import { createInventory, inspectHtml } from './verify-online.mjs';
+import { createInventory } from './verification/inventory.mjs';
+import { inspectHtml } from './verification/rendered-html.mjs';
 
 /** Release gate: complete approved coverage AND correct rendered production HTML. */
 export async function verifyI18nPublication({ directory = 'dist', target = 'https://hilt21.github.io/ai-native-lexicon/', catalog } = {}) {

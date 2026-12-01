@@ -1,3 +1,4 @@
+import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { localePath, uiFor, type Locale } from './locale';
 import { unitLang, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
 import { mapLink, textLang, taxonomyLang, type SkillMap } from './skill-maps';
@@ -30,7 +31,7 @@ export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[
     })),
     ...guides.map((guide) => ({
       identity: `speaking-guide:${guide.number}`, type: 'speaking-guide' as const, title: guide.title,
-      href: pathWithBase(`/speaking-card/#card-${String(guide.number).padStart(2, '0')}`), summary: guide.coreIdea, secondary: `Card ${String(guide.number).padStart(2, '0')}`,
+      href: pathWithBase(`/speaking-card/#${speakingGuideId(guide.number)}`), summary: guide.coreIdea, secondary: `Card ${String(guide.number).padStart(2, '0')}`,
       fields: [field('Title', guide.title), field('Core idea', guide.coreIdea, true, unitLang(guide, 'coreIdea')), field('Linked concepts', references(guide.concepts, conceptNames)), field('Linked primitives', references(guide.primitives, primitiveNames))],
     })),
   ];

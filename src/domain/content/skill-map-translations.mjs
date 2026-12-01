@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { slug, isoDate } from './rules.mjs';
 import { fingerprintUnit } from './translation-units.mjs';
 import { readTranslations } from './read-translations.mjs';
+import { translationStatus, translationCoverage } from './translation-state.mjs';
 
 const prose = {
   map: /^(?:title|summary|scope|audience\.\d+|taxonomy\.(?:types|layers|clusters)\.\d+\.(?:label|description)|taxonomy\.relation_types\.\d+\.(?:outgoing_label|incoming_label|description))$/,
@@ -55,15 +56,16 @@ export function readSkillMapTranslations(directory) {
 }
 
 export function validateSkillMapTranslations(overlays, maps) {
-  const owners = new Map(maps.flatMap((map) => skillMapOwners(map).map((owner) => [`${map.id}/${owner.kind}/${owner.id}`, skillMapTranslationUnits(map.id, owner)])));
+  const owners = new Set(maps.flatMap((map) => skillMapOwners(map).map((owner) => `${map.id}/${owner.kind}/${owner.id}`)));
   const errors = [], seen = new Set();
   for (const entry of overlays) {
     const r = entry.data, key = `${r.map_id}/${r.kind}/${r.target_id}`;
     if (seen.has(key)) errors.push(`${key}: duplicate translation owner`);
     seen.add(key);
-    const descriptors = owners.get(key);
-    if (!descriptors) { errors.push(`${key}: unknown translation owner`); continue; }
-    for (const u of r.units) if (!descriptors.some((d) => d.path === u.path) && !prose[r.kind].test(u.path)) errors.push(`${key}/${u.path}: unsupported prose path`);
+    if (!owners.has(key)) { errors.push(`${key}: unknown translation owner`); continue; }
+    // Historical paths in a registered family remain valid inputs. Only the
+    // resolver needs current descriptors and fingerprints to publish their text.
+    for (const u of r.units) if (!prose[r.kind].test(u.path)) errors.push(`${key}/${u.path}: unsupported prose path`);
   }
   return errors;
 }
@@ -77,10 +79,14 @@ export function resolveSkillMaps(maps, overlays, locale) {
     const map = structuredClone(canonical), owners = {}, relationLanguages = {};
     for (const owner of skillMapOwners(map)) {
       const overlay = byOwner.get(`${map.id}/${owner.kind}/${owner.id}`);
+      const candidates = new Map();
+      for (const unit of overlay?.units ?? []) {
+        if (!candidates.has(unit.path)) candidates.set(unit.path, unit);
+      }
       const units = {};
       for (const d of skillMapTranslationUnits(map.id, owner)) {
-        const candidate = overlay?.units.find((u) => u.path === d.path);
-        const status = locale === 'en' ? 'canonical' : !candidate ? 'missing' : candidate.review_status === 'draft' ? 'draft' : candidate.source_fingerprint !== d.sourceFingerprint ? 'stale' : 'reviewed';
+        const candidate = candidates.get(d.path);
+        const status = translationStatus(locale, candidate, d.sourceFingerprint);
         const translated = status === 'reviewed';
         const language = translated ? candidate.language : (owner.data.text_languages?.[d.path] ?? 'en');
         units[d.path] = { status, actualLang: language, text: translated ? candidate.translation : d.source, fallback: locale === 'zh-CN' && !translated };
@@ -92,8 +98,7 @@ export function resolveSkillMaps(maps, overlays, locale) {
         if (owner.kind === 'relation') relationLanguages[owner.id] = language;
         else (owner.data.text_languages ??= {})[d.path] = language;
       }
-      const coverage = { translated: 0, total: 0, missing: 0, draft: 0, stale: 0 };
-      for (const u of Object.values(units)) { coverage.total++; if (u.status === 'reviewed') coverage.translated++; else if (u.status !== 'canonical') coverage[u.status]++; }
+      const coverage = translationCoverage(Object.values(units));
       const core = owner.kind === 'map' ? ['title', 'summary', 'scope'] : owner.kind === 'relation' ? [] : ['title', 'summary'];
       owners[`${owner.kind}/${owner.id}`] = { units, coverage, coreTranslated: locale === 'en' || core.every((path) => units[path]?.status === 'reviewed') };
     }
