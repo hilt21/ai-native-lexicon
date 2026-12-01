@@ -1,4 +1,5 @@
 import { speakingGuideId } from './speaking-guide-id.mjs';
+import { translationStatus, translationCoverage } from './translation-state.mjs';
 import { translationIdentity } from './translation-input.mjs';
 import { translationUnits } from './translation-units.mjs';
 import { validateTranslations } from './validate-translations.mjs';
@@ -13,17 +14,12 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
     const translations = new Map((overlay?.units ?? []).map((unit) => [unit.path,unit]));
     const units = Object.fromEntries(translationUnits(kind,id,canonical).map((descriptor) => {
       const candidate = translations.get(descriptor.path);
-      const current = candidate?.source_fingerprint === descriptor.sourceFingerprint;
-      const status = locale === 'en' ? 'canonical' : !candidate ? 'missing' : candidate.review_status === 'draft' ? 'draft' : !current ? 'stale' : 'reviewed';
+      const status = translationStatus(locale, candidate, descriptor.sourceFingerprint);
       const translated = status === 'reviewed';
       return [descriptor.path,{path:descriptor.path,text:structuredClone(translated ? candidate.translation : descriptor.source),actualLang:translated ? 'zh-CN' : 'en',status,sourceFingerprint:descriptor.sourceFingerprint,fallback:locale !== 'en' && !translated}];
     }));
     const visible = Object.values(units).filter((unit) => !Array.isArray(unit.text) || unit.text.length > 0);
-    const coverage = {translated:0,total:visible.length,missing:0,draft:0,stale:0};
-    for (const unit of visible) {
-      if (unit.status === 'reviewed') coverage.translated++;
-      else if (unit.status in coverage) coverage[unit.status]++;
-    }
+    const coverage = translationCoverage(visible);
     const data = structuredClone(canonical);
     if (kind === 'concept') {
       for (const path of ['summary','definition','why_it_matters','when_to_use','anti_pattern']) data[path] = units[path].text;
