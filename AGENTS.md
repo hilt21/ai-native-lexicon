@@ -21,7 +21,8 @@ Identify the execution environment from the session/runtime, then read its rules
 - **State ownership and lifecycle:** [state inventory](docs/audits/implicit-state-machines-2026-11-14.md) identifies the URL, browser, resolver, loader and CI boundaries.
 - **Brand identity, colors, graphics, icons or branded applications:** [brand visual language](docs/design/brand/visual-language.md), then the relevant source board. For website implementation, also follow the editorial design system above.
 - **Search or machine exports:** [export contract](docs/exports.md) for record/page scopes, deterministic normalization and deliberate export version changes.
-- **Domain terms or architecture:** [domain guidance](docs/agents/domain.md), root [GLOSSARY.md](GLOSSARY.md) and relevant [ADRs](docs/adr/).
+- **Module boundaries or parallel changes:** [architecture and ownership](docs/agents/architecture.md) maps tasks to code, tests and integration points.
+- **Domain terms or decisions:** [domain guidance](docs/agents/domain.md), root [GLOSSARY.md](GLOSSARY.md) and relevant [ADRs](docs/adr/).
 - **Tickets or specs:** [issue tracker](docs/agents/issue-tracker.md); for triage, use [label mapping](docs/agents/triage-labels.md). Tracker configuration does not authorize external writes.
 
 ## Completion

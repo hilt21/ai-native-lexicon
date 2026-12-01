@@ -1,0 +1,24 @@
+# Architecture and ownership
+
+Canonical YAML and translation assets enter the [Node content boundary](../../src/domain/content/README.md). Astro loaders adapt the validated records. Views, search, feeds, social images and sitemaps project them for readers and machines. Offline and live checks compare those projections with the expected publication policy. The site can build without contacting the deployed site.
+
+| If your change concerns | Owner and boundary | Evidence to start with |
+| --- | --- | --- |
+| Record fields, taxonomy, references, public IDs | [Content](../../src/domain/content/) and [taxonomy](../../src/domain/taxonomy/). The [catalog](../../src/domain/content/catalog.mjs) returns diagnostics; consumers reject them before publishing. A Guide's [public ID](../../src/domain/content/speaking-guide-id.mjs) is shared by links, translations and assets. | `npm run check`; contract and extension tests |
+| Translation display and eligibility | [Knowledge/Guide resolver](../../src/domain/content/localize-catalog.mjs) and [map resolver](../../src/domain/content/skill-map-translations.mjs) share [unit status and counting](../../src/domain/content/translation-state.mjs). Each resolver owns its source paths, actual language and core eligibility. | Translation tests; [publication contract](../design/translation-overlay.md) |
+| Loading, watching and replacement | The [map adapter](../../src/lib/skill-map-loader.mjs) validates map sources; the [translation adapter](../../src/lib/translations-loader.mjs) validates the full catalog. The [shared loader](../../src/lib/watched-collection-loader.mjs) alone orders refreshes, replaces a valid snapshot and detaches old watchers. Ordinary direct YAML uses its [glob loader](../../src/lib/yaml-content-loader.mjs). | [Overlapping loads and recovery](../../tests/skill-map-loader.test.mjs) |
+| Routes, reader UI and search | [Routes](../../src/lib/routes.ts) builds canonical/localized paths without accessing collections; [locale](../../src/lib/locale.ts) owns interface copy. [Page entries](../../src/pages/) bind URLs to [views](../../src/views/). The [field matcher](../../src/lib/field-search.ts) ranks records assembled by the [search projection](../../src/lib/search-catalog.ts). | L2 route/fragment checks; production browser for navigation and search |
+| Machine and brand outputs | [Dataset](../../src/pages/dataset.json.ts) and [LLM navigation](../../src/pages/llms.txt.ts) read canonical content. [Integrations](../../src/integrations/) own build hooks. Use the [export contract](../exports.md) for compatibility. | Dataset tests; compare both exports and published asset paths |
+| Publication checks, HTTP or reports | [Inventory](../../scripts/verification/inventory.mjs) describes expected pages; [HTML inspection](../../scripts/verification/rendered-html.mjs) reads markup. The [offline gate](../../scripts/verify-i18n-publication.mjs) reads files; the [live checker](../../scripts/verification/http.mjs) follows bounded HTTP requests. [Reports](../../scripts/verification/report.mjs) keep human checks pending. | [HTTP/HTML fixtures](../../tests/online-verification.test.mjs); `npm run verify:i18n` on the candidate build |
+
+## Splitting work
+
+Give each change an owned module, a public contract to preserve and an observable acceptance check. Two agents can change a resolver and a view independently once they agree on the resolved record shape. A change to that shape, a schema, a public URL or an export version needs one owner to update all consumers and integrate the result. Keep generated schemas with their owning contract change.
+
+Use separate worktrees and output directories for concurrent work. Run fixture suites serially in each worktree: they build, stage temporary inputs and write evidence. The [verification matrix](../../CONTRIBUTING.md#validation) remains authoritative. Run `node --test tests/architecture.test.mjs` for fast feedback on domain, route and offline-check dependencies; it also runs in `npm test`.
+
+## Next steps when touching a hotspot
+
+1. **Browser acceptance:** [the production suite](../../scripts/verify-web-browser.mjs) still mixes session/fixture setup with feature scenarios. Extract one feature's scenarios at a time. Keep its browser contexts, named checks, evidence files and cleanup behavior intact; compare the check manifest on the same fixture before and after.
+2. **Search:** [record assembly](../../src/lib/search-catalog.ts) still mixes field selection with localized display. Separate one record type at a time. Compare identities, ordered results, match explanations and actual languages in both locales before migrating the next type.
+3. **Styles:** [shared CSS](../../src/styles/custom.css) contains tokens and component rules. Move a rule only with its owning component or token change. Check both themes, breakpoints and keyboard focus before changing cascade order.
