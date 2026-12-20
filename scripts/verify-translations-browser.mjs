@@ -121,7 +121,7 @@ export async function verifyTranslationBrowser({ browser, origin, base, reposito
       await page.locator('#concept-search').fill('no-such-localized-result'); assert.equal(await page.locator('#search-count').textContent(), '0 条匹配记录'); assert.ok(await page.locator('#search-empty').isVisible());
       await page.locator('#search-clear').click(); assert.equal(await page.locator('#search-type').inputValue(), ''); assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
       const identities = await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchIdentity)); assert.equal(identities.length, new Set(identities).size);
-      for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey']) { await page.locator('#search-type').selectOption(kind); assert.ok(await page.locator('[data-search]:visible').count()); assert.ok((await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchType))).every((value) => value === kind)); }
+      for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab']) { await page.locator('#search-type').selectOption(kind); assert.ok(await page.locator('[data-search]:visible').count()); assert.ok((await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchType))).every((value) => value === kind)); }
     });
     await check('Chinese guide search uses its reviewed core-idea and actual language', async () => {
       const guide = localized.speakingCards[0].data;
@@ -135,6 +135,10 @@ export async function verifyTranslationBrowser({ browser, origin, base, reposito
       async function search(prefix, query) {
         await page.goto(`${origin}/${prefix}search/`);
         return page.evaluate(async ({ base, query }) => { const pagefind = await import(`${base}/pagefind/pagefind.js`); const result = await pagefind.search(query); return Promise.all(result.results.map(async (item) => { const data = await item.data(); return { url: data.url, excerpt: data.excerpt, content: data.content }; })); }, { base, query });
+      }
+      for (const [query, slug] of [['迟滞', 'hysteresis'], ['漏检', 'vacuous-truth']]) {
+        const matches = await search('zh-cn/', query);
+        assert.ok(matches.some(item => item.url.includes('/zh-cn/labs/' + slug + '/')), 'Pagefind missed ' + query);
       }
       const chinese = await search('zh-cn/', '上下文工程'); assert.ok(chinese.length); assert.ok(chinese.every((item) => item.url.includes('/zh-cn/')), JSON.stringify(chinese));
       // Native Chinese segmentation can prefer a directory's complete token over a detail's split tokens.

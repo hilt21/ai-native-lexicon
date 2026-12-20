@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: lab
+target_id: coyote-time
+units:
+  - path: question
+    translation: 指针刚移开，还能找回上一条引用吗？
+    source_fingerprint: sha256:b45afce3e95117e133410a93db03eb3d9731ede1a6b6a6f54674b3709b072a6e
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: transfer
+    translation: 平台游戏 → 交互设计
+    source_fingerprint: sha256:d9c48696e369876d24e8cc018580075af4a382761705105a2f7d580324f39e89
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: mechanism
+    translation: 角色离开平台后仍有短暂的起跳机会。给晚到的快捷键一次重开预览 A 的机会，只保留标识，重新检查权限和版本。
+    source_fingerprint: sha256:ce7f901f735f6168c8592e2b6df2a2c71c1f2f0f69ea4f1bc115737ca9e51eb5
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: example
+    translation: 窗口为 100 毫秒时，晚 99 毫秒可以打开一次，刚到 100 毫秒就失效。离开前由当前卡片响应。提前按键、留待以后执行属于输入缓冲。
+    source_fingerprint: sha256:be25b44b665db51b943389be192ec92deb2be7fe4357d1681534db023afd179d
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: boundary
+    translation: 转向新目标、主动关闭、焦点移入编辑框、换版或撤权时立即清除机会。常驻入口能解决问题就优先采用。批准和发送权限不得延长。
+    source_fingerprint: sha256:9b980e480a991b6066138c8b321a6fd0e7b7100c7061ddd8ab61277ecb7bcb7e
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scope
+    translation: 游戏案例解释晚到输入。预览规则和时长是假设，试验时还要记录误开次数。
+    source_fingerprint: sha256:b8d682ce36b5b19969d535814c096d1f9ccac7d5224fca5663c3b40194fa30ee
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scenes
+    translation:
+      - 晚到一步
+      - 目标切换
+      - 权限撤销
+    source_fingerprint: sha256:4eea66b91d8ba588113825e9bd363a6cd98e1381764c70d7409cf2a72bd5bd25
+    review_status: reviewed
+    reviewed_at: 2026-12-20

@@ -1,0 +1,37 @@
+---
+import LocalizedPage from '../components/LocalizedPage.astro';
+import LabDiagram from '../components/LabDiagram.astro';
+import { getLocalizedCatalog } from '../lib/localized-catalog';
+import { localePath, routeLocale, uiFor } from '../lib/locale';
+const locale=routeLocale(Astro.url);
+const ui=uiFor(locale);
+const {labs}=await getLocalizedCatalog(locale);
+const intro=ui('Start with an engineering question. Change one condition and see when your decision reverses.');
+---
+<LocalizedPage frontmatter={{title:'Concept Labs',description:intro,editUrl:false,tableOfContents:false}}>
+  <div class="sl-markdown-content lab-index not-content">
+    <p class="eyebrow">{ui('High-Leverage Concepts')}</p>
+    <p>{intro}</p>
+    <ol>
+      {labs.map(({id,data,units})=><li>
+        <a href={localePath('/labs/'+id+'/',locale)}>
+          <LabDiagram id={id} />
+          <div><strong lang={units.question.actualLang}>{data.question}</strong>
+            <span lang="en">{data.term}</span> <span lang="zh-CN">{data.zh}</span>
+          </div>
+          <b aria-hidden="true">→</b>
+        </a>
+      </li>)}
+    </ol>
+  </div>
+</LocalizedPage>
+<style>
+.lab-index ol{padding:0;list-style:none;margin-top:2rem;border-top:2px solid}
+.lab-index li{margin:0;border-bottom:1px solid var(--lex-line)}
+.lab-index a{display:grid;grid-template-columns:18% 1fr auto;gap:4%;padding:1.25rem .5rem;align-items:center;text-decoration:none;color:var(--lex-ink)}
+.lab-index strong{display:block;font-size:clamp(1rem,1.7vw,1.28rem);line-height:1.45}
+.lab-index span{color:var(--lex-muted);font-size:.9rem;margin-right:.5rem}
+.lab-index b{font-size:1.25rem}
+.lab-index a:hover{background:var(--lex-paper-deep)}
+@media(max-width:32rem){.lab-index a{grid-template-columns:22% 1fr}.lab-index b{display:none}}
+</style>

@@ -1,0 +1,12 @@
+---
+import type { LocalizedLab } from '../lib/localized-catalog';
+import { routeLocale, localePath, uiFor } from '../lib/locale';
+interface Props { records: LocalizedLab[]; kind: 'concepts' | 'primitives'; id: string }
+const { kind, id } = Astro.props;
+const locale = routeLocale(Astro.url);
+const labs = Astro.props.records.filter(lab => lab.data[kind].includes(id));
+---
+{labs.length > 0 && <section class="related-section">
+  <h2>{uiFor(locale)('Related experiments')}</h2>
+  {labs.map(lab => <p><a href={localePath('/labs/' + lab.id + '/', locale)} lang={lab.units.question.actualLang}>{lab.data.question}</a></p>)}
+</section>}

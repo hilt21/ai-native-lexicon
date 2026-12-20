@@ -9,6 +9,7 @@ import { chromium } from 'playwright';
 import { parse, stringify } from 'yaml';
 import { verifySitemap } from './verify-sitemap.mjs';
 import { verifyTranslationBrowser } from './verify-translations-browser.mjs';
+import { verifyLabs } from './verify-labs-browser.mjs';
 import { verifyBrandBrowser } from './verify-brand-browser.mjs';
 import { mapInput, nodeInput } from '../tests/skill-map-fixture.mjs';
 
@@ -152,6 +153,7 @@ async function searchHistory(browser, mode, locale = 'en') {
 try {
   browser = await chromium.launch({ channel, ignoreDefaultArgs: ['--disable-back-forward-cache'] });
   report.browser = browser.version();
+  await check('Concept Labs in both locales, static fallback and filters', () => verifyLabs(browser, origin, evidence));
   const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
   const page = await context.newPage();
   const errors = []; page.on('pageerror', (error) => errors.push(error.message));
@@ -334,7 +336,7 @@ try {
     assert.equal(await type.count(), 1);
     assert.equal(await input.inputValue(), 'persistence');
     assert.equal(await type.inputValue(), 'concept');
-    assert.deepEqual(await type.locator('option').evaluateAll((options) => options.map((option) => option.value)), ['', 'concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey']);
+    assert.deepEqual(await type.locator('option').evaluateAll((options) => options.map((option) => option.value)), ['', 'concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab']);
     const harness = page.locator(`[data-search][href="${base}/concepts/harness/"]`);
     assert.ok(await harness.isVisible());
     assert.match(await harness.locator('[data-match-label]').textContent(), /Definition/);
@@ -345,7 +347,7 @@ try {
     assert.match(await first.locator('[data-match-label]').textContent(), /Title/);
     assert.equal(new URL(page.url()).searchParams.get('q'), 'mcp');
     await input.fill('');
-    for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey']) {
+    for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab']) {
       await type.selectOption(kind);
       const kinds = await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchType));
       assert.ok(kinds.length > 0);

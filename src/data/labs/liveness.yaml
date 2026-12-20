@@ -1,0 +1,23 @@
+term: Liveness
+zh: 活性
+order: 3
+question: Why can a job with three attempts run a fourth time?
+transfer: Concurrency → Agent execution
+mechanism: Track one accepted task across restarts. Charge the attempt before calling, keep its budget in durable storage and reconcile external effects before retrying.
+example: A process-local counter returns to three after each restart. A durable budget falls from three to two, one and zero. This assumes eventual storage access and scheduling of recovery.
+boundary: A terminal state can mean failure or cancellation. It cannot prove delivery or authorization. An unknown write requires reconciliation. A finite timeout alone cannot establish that a task will never finish.
+scope: The sources explain progress properties and concurrency failures. These finite traces illustrate possible executions. No unbounded proof is claimed.
+scenes:
+  - Repeated restarts
+  - No approval
+  - Lost receipt
+concepts:
+  - termination
+  - retry
+primitives: []
+next: vacuous-truth
+sources:
+  - label: Lamport · 8–9
+    url: https://lamport.azurewebsites.net/tla/book-21-07-04.pdf
+  - label: Oracle
+    url: https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html

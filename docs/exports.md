@@ -32,9 +32,13 @@ Search includes maps, nodes and journeys with their owner and marks retired entr
 
 Language dictionary keys are sorted deterministically. Annotation values participate in `dataset_version`; key enumeration order does not. When unordered node tags are normalized, `tags.N` annotations follow their original tag strings to the sorted indexes. Other prose arrays retain editorial order. Language hints do not change `llms.txt`, source snapshots or legacy `version: 0.2.0`.
 
+## Reader-only experiments
+
+Concept Labs have independent, validated application records. Their data, links and interactive state are outside `dataset.json`, `llms.txt`, the export counts and `dataset_version` in schema 1.4.0. The digest identifies the exported collections and taxonomy. A lab-only update leaves it unchanged.
+
 ## Catalog field search
 
-`/search/` projects six explicit record kinds: Concept, Primitive, Speaking Guide, Skill Map, Map Node and Task Journey. Each canonical identity contributes one result, including retained retired map records. Map results keep their owning map and annotated prose languages. English titles, existing Chinese terms and Concept aliases remain searchable alongside the previously supported fields and relation names. Concept example context/body and distinction prose produce direct match excerpts with field labels. Related-name matches express relevance, not dependency.
+`/search/` projects seven explicit record kinds including Concept, Primitive, Speaking Guide, Skill Map, Map Node, Task Journey and Concept Lab. Labs match names, the engineering question, mechanism, transfer and linked terms. Each canonical identity contributes one result, including retained retired map records. Map results keep their owning map and annotated prose languages. English titles, existing Chinese terms and Concept aliases remain searchable alongside the previously supported fields and relation names. Concept example context/body and distinction prose produce direct match excerpts with field labels. Related-name matches express relevance, not dependency.
 
 The native query and type controls share a URL state (`q`, `type`), preserved across result visits, history and reloads; other query parameters survive edits and Clear. Complete canonical title matches rank before title prefixes, then other field matches; each group sorts by canonical title and stable identity. Matching fields and a direct prose excerpt explain the result. Header Pagefind still searches full rendered page text and counts pages/fragments, while the field search counts canonical records.
 

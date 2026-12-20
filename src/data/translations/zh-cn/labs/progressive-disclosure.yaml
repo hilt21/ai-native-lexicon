@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: lab
+target_id: progressive-disclosure
+units:
+  - path: question
+    translation: 少读三千个令牌，会漏掉关键限制吗？
+    source_fingerprint: sha256:157c0e728d63df025f4e90848ff8dd8c485d983bd3bf2ff36d3bcfeff53a7fb2
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: transfer
+    translation: 界面设计 → 上下文工程
+    source_fingerprint: sha256:2f77779c2976117ae9aba9e7e93e058f5eea7d803bf8ca477a3b217c8ba303e4
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: mechanism
+    translation: 检查本地接口变更前，先选一份手册。选择前就要看见权限和数据去向，具体步骤可以按需加载。
+    source_fingerprint: sha256:b92f606c86bd71edb91f814ea3512a3c9457738b03a61d2c13d770c492b4f4aa
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: example
+    translation: 规则和目录占 420 个令牌，本地手册另占 900。先误读远端手册会多花 1,200 个令牌。总量下降仍可能掩盖首选错误。
+    source_fingerprint: sha256:3eea66531f03d80dc5df547e739b8df45aaab3eb0cfc57f4f19075a10d6257de
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: boundary
+    translation: 本地差异文件缺失就停止，禁止从远端补齐。如果分阶段加载增加遗漏或耗时，又没有实际收益，就保留清晰目录并恢复全量加载。
+    source_fingerprint: sha256:f8bc60857f7b10599a25722d64a931f5ccee8d104ea1affb064a28186e763f6d
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scope
+    translation: 资料解释渐进式披露和技能加载。令牌数和删除字段的情境均为构造示例，未比较计费、缓存和模型质量。
+    source_fingerprint: sha256:d3c9446a87c8c07c4d2dd1760295e933af9f6cf5af7341b4fc02ee73a16b34be
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scenes
+    translation:
+      - 本地评审
+      - 误选工具
+      - 缺少证据
+    source_fingerprint: sha256:ea6cd166fb3dcc9af42dafa994065fa0a218651948935e8768289da710155120
+    review_status: reviewed
+    reviewed_at: 2026-12-20

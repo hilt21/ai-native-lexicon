@@ -4,6 +4,7 @@ import { routeLocale, localePath, uiFor } from '../lib/locale';
 import StarlightPage from '../components/LocalizedPage.astro';
 import RecordNavigation from '../components/RecordNavigation.astro';
 import CopyDefinition from '../components/CopyDefinition.astro';
+import LabLinks from '../components/LabLinks.astro';
 import SpeakingCardLinks from '../components/SpeakingCardLinks.astro';
 import { getSpeakingCards } from '../lib/speaking-cards';
 import { primitiveLayerId, primitiveOwners, primitivePriorities } from '../lib/primitive-presentation';
@@ -106,6 +107,7 @@ const linkedSpeakingCards = (await getSpeakingCards()).filter((card) => card.pri
         : <p>{ui("No linked concepts yet.")}</p>}
     </nav>
 
+    <LabLinks records={catalog.labs} kind="primitives" id={primitive.id} />
     <SpeakingCardLinks cards={linkedSpeakingCards} headingId={`${primitive.id}-speaking-cards`} />
 
     <details class="primitive-sources">

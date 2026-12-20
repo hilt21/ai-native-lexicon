@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: lab
+target_id: liveness
+units:
+  - path: question
+    translation: 最多尝试三次，第四次是怎么发生的？
+    source_fingerprint: sha256:967cde16f4c162445c84af32f36b99ac11c47bc68ea21089141df0739c653e27
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: transfer
+    translation: 并发与形式化方法 → 智能体执行
+    source_fingerprint: sha256:ac169077adcc8c7a94e3865b2bce6bdadbb46283728a35ca8e33ba4c9ed00069
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: mechanism
+    translation: 跟踪同一次接单，跨重启保留任务身份。调用前持久化扣减额度，重试前核对外部效果。
+    source_fingerprint: sha256:86b8ecb0ece6e0564d61a566768bd6c6bd0f8a73c738a5bec30d4d04e9e76c91
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: example
+    translation: 进程内计数在每次重启后恢复为三次。持久化额度从三次依次减到二、一、零。这里假设存储最终可用，恢复器最终得到调度。
+    source_fingerprint: sha256:9eb606747297109ea60516c7b7a1db53ca5310f810330fbf3338d8fcb3818370
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: boundary
+    translation: 失败或取消也可以是终态。终止不能证明有效交付或获得授权。写入结果未知时要复核。仅凭超时不能断言任务永远无法结束。
+    source_fingerprint: sha256:c5f29d54ad9fcd2ec6c3d1eed6129b8b177ddfdd3ac4c964965b15fb4f69fbd7
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scope
+    translation: 资料解释进展性质与并发故障。有限轨迹只演示可能的执行过程，未做无界证明。
+    source_fingerprint: sha256:7237ebd019c212e3864ace19d8c4f21a50f641b0d177f7c3f570b85988ca49ee
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scenes
+    translation:
+      - 反复重启
+      - 审批无回应
+      - 提交后失联
+    source_fingerprint: sha256:b3159d266c990c0e6721030d546f1cfad25b27efa24db770249c3ab1ccf45490
+    review_status: reviewed
+    reviewed_at: 2026-12-20

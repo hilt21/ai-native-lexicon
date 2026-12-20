@@ -49,6 +49,11 @@ export function inspectHtml(source, expected, target) {
     check(signature(alternates) === signature(wanted), 'hreflang targets differ from resolver eligibility');
   }
   if (expected.locale === 'zh-CN' && expected.coverage) check(coverages.length === 1 && Object.keys(expected.coverage).every((key) => coverages[0][key] === expected.coverage[key]), 'translation coverage counters differ from resolver');
+  if (expected.lab) {
+    for (const [path, unit] of Object.entries(expected.lab[expected.locale].units)) {
+      for (const value of [unit.text].flat()) check(languageTexts.some(item => item.lang === unit.actualLang && item.text === normal(value)), 'lab text/language differs for ' + path);
+    }
+  }
   const record = expected.records?.[expected.locale];
   if (record) {
     check(summaries.length === 1 && summaries[0].text === normal(record.data.summary) && summaries[0].lang === record.units.summary.actualLang, 'summary text/language differs from resolver');

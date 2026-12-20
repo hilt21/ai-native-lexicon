@@ -30,6 +30,10 @@ export function createInventory(catalog) {
   const commonMapTexts = (map) => ownerTexts(map, `map/${map.id}`, (path) => ['title', 'scope'].includes(path));
   add('concepts/'); add('search/'); add('skill-maps/', maps.every((m) => m.localization.owners[`map/${m.id}`].coreTranslated), { mapTexts: maps.flatMap((map) => ownerTexts(map, `map/${map.id}`, (path) => /^(title|summary|audience\.)/.test(path))) });
   add('about/');
+  add('labs/', zh.labs.every(r => r.coreTranslated));
+  for (const lab of zh.labs) add('labs/' + lab.id + '/', lab.coreTranslated, {
+    lab: { en: en.labs.find(r => r.id === lab.id), 'zh-CN': lab }, coverage: lab.coverage,
+  });
   add('primitives/', zh.layers.every((r) => r.units.label.status === 'reviewed'), { coverage: sumCoverage(zh.layers) });
   add('speaking-card/', zh.speakingCards.every((r) => r.coreTranslated), { guides: zh.speakingCards });
   for (const kind of ['concepts', 'primitives']) {
@@ -75,7 +79,7 @@ export function createInventory(catalog) {
     pages.push({ path: `share/speaking-card/${id}/`, root: 'speaking-card/', locale: 'en', share: true, card: card.data, image: `brand/social/${id}-landscape.png` });
   }
   return { pages, coverage: {
-    collections: Object.fromEntries(['concepts', 'primitives', 'categories', 'layers', 'speakingCards'].map((kind) => [kind, {
+    collections: Object.fromEntries(['concepts', 'primitives', 'categories', 'layers', 'speakingCards', 'labs'].map((kind) => [kind, {
       records: zh[kind].length, coreTranslated: zh[kind].filter((r) => r.coreTranslated).length, ...sumCoverage(zh[kind]),
       entries: zh[kind].map((r) => ({ id: r.id, coreTranslated: r.coreTranslated, ...r.coverage, units: Object.fromEntries(Object.entries(r.units).map(([path, u]) => [path, { status: u.status, actualLang: u.actualLang, sourceFingerprint: u.sourceFingerprint }])) })),
     }])),

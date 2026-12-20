@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: lab
+target_id: hysteresis
+units:
+  - path: question
+    translation: 少切换几次，值得多等多久？
+    source_fingerprint: sha256:69a410c658b5f675b97ed2436e0c8c03a50c37687983cb31b307782491c9e301
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: transfer
+    translation: 比较器电路 → 请求路由
+    source_fingerprint: sha256:7d7c8910262f0bc26e30964d1bd1cd15fb8dd2ace635a6e5858a6ba8c7962b54
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: mechanism
+    translation: 比较器在输入上升和下降时可以使用不同阈值。负载高时只精简新任务的可选解释，处在中间区间就沿用上一模式。
+    source_fingerprint: sha256:d7654d8eb3a1f7b0802ee4551cb7f11ef9eddb49f8cc81aa484b72a1cd187b59
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: example
+    translation: 达到 0.80 降载，降到 0.60 恢复。每次切换成本为 2，每段降载损失为 1，双阈值在边界波动时占优，恢复缓慢时却更贵。
+    source_fingerprint: sha256:9eaff87663a90255c3a28ba6c65bca2d1f281de1788880d5fd4f19ac0fa6937f
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: boundary
+    translation: 权限检查和证据核对始终保留。任务要求完整解释时就排队。若恢复延迟带来的损失超过切换收益，就放弃这组阈值。
+    source_fingerprint: sha256:39b461d86f15ca912b9347958bf0292013ece4761243a404ee05cd9cd1c65826
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scope
+    translation: 电路资料支持双阈值机制。负载分数、成本与路由策略均为教学假设。真实队列会受到路由决策的反向影响。
+    source_fingerprint: sha256:15c3859f96fb2b0c1d806b1fd9253271f60ed4e484692a6fa245e63b2c6e86d0
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scenes
+    translation:
+      - 边界波动
+      - 恢复缓慢
+      - 跨越两线
+    source_fingerprint: sha256:9c61dd74e3e6f3bf539b5d7f6a423d7742b987abf2341f7cd53ebcf8bc99ae96
+    review_status: reviewed
+    reviewed_at: 2026-12-20

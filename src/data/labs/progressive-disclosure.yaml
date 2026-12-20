@@ -1,0 +1,23 @@
+term: Progressive Disclosure
+zh: 渐进式披露
+order: 1
+question: Can a smaller context hide a critical rule?
+transfer: Interface design → Context engineering
+mechanism: Choose a manual before checking a local API change. Keep permissions and data destinations visible before selection. Load detailed instructions only when needed.
+example: With 420 tokens of rules and catalog entries, the local manual adds 900. Reading the remote manual first wastes 1,200 tokens. A smaller total can hide a poor first choice.
+boundary: If the local diff is missing, stop. Never fetch a remote copy. If staged loading increases omissions or total time without a material saving, keep the clear catalog and load everything.
+scope: The sources cover staged disclosure and loading skills. Token counts and the deleted field are illustrative. Billing, caching and model quality are outside this comparison.
+scenes:
+  - Local review
+  - Wrong tool first
+  - Missing evidence
+concepts:
+  - progressive-disclosure
+  - tool-selection
+primitives: []
+next: coyote-time
+sources:
+  - label: Nielsen Norman Group
+    url: https://www.nngroup.com/articles/progressive-disclosure/
+  - label: Anthropic
+    url: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
