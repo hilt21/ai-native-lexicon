@@ -36,7 +36,7 @@ const path=(slug='')=>localePath('/labs/'+(slug?slug+'/':''),locale);
   </div>
   <p lang={units.mechanism.actualLang}>{data.mechanism}</p>
   <details open>
-   <summary>{ui('Worked examples')}</summary>
+   <summary>{ui('Worked examples')}{id === 'hysteresis' && <> · {ui('Compare switching costs and recovery lag')}</>}</summary>
    <p lang={units.example.actualLang}>{data.example}</p>
    <ol>{rows.map((row,i)=><li><strong lang={units.scenes.actualLang}>{data.scenes[i]}</strong>{row.map(line=><div>{line}</div>)}</li>)}</ol>
   </details>

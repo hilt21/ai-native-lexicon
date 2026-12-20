@@ -11,6 +11,7 @@ const chinese: Record<string, string> = {
   "High-Leverage Concepts": "高杠杆概念",
   "Start with an engineering question. Change one condition and see when your decision reverses.": "从工程问题出发，改变一个条件，看看判断何时逆转。",
   "Teaching simulation": "教学模拟",
+  "Compare switching costs and recovery lag": "比较切换成本与恢复滞后",
   "Worked examples": "复算示例",
   "When to reconsider": "何时放弃",
   "Related knowledge": "相关知识",

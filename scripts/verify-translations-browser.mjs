@@ -136,6 +136,10 @@ export async function verifyTranslationBrowser({ browser, origin, base, reposito
         await page.goto(`${origin}/${prefix}search/`);
         return page.evaluate(async ({ base, query }) => { const pagefind = await import(`${base}/pagefind/pagefind.js`); const result = await pagefind.search(query); return Promise.all(result.results.map(async (item) => { const data = await item.data(); return { url: data.url, excerpt: data.excerpt, content: data.content }; })); }, { base, query });
       }
+      for (const [query, slug] of [['迟滞', 'hysteresis'], ['漏检', 'vacuous-truth']]) {
+        const matches = await search('zh-cn/', query);
+        assert.ok(matches.some(item => item.url.includes('/zh-cn/labs/' + slug + '/')), 'Pagefind missed ' + query);
+      }
       const chinese = await search('zh-cn/', '上下文工程'); assert.ok(chinese.length); assert.ok(chinese.every((item) => item.url.includes('/zh-cn/')), JSON.stringify(chinese));
       // Native Chinese segmentation can prefer a directory's complete token over a detail's split tokens.
       // Prove the accepted Chinese definition itself is indexed, independently of that alias query.
