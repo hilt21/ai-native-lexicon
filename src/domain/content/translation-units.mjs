@@ -17,7 +17,14 @@ export function translationUnits(kind, target_id, data) {
     const descriptor = {kind,target_id,path,source,context};
     units.push({...descriptor, sourceFingerprint:fingerprintUnit(descriptor)});
   };
-  if (kind === 'lab') {
+  if (kind === 'atlas') {
+    for (const path of ['clusters.name', 'domains.name', 'roles.name', 'roles.question', 'seeds.question',
+      'seeds.distinction', 'seeds.check', 'seeds.evidence', 'paths.question']) {
+      const [group, field] = path.split('.');
+      add(path, data[group].map(row => row[field]), data[group]);
+    }
+    for (const field of ['prompt', 'specification', 'rubric']) add('trial.' + field, data.trial[field], data.trial);
+  } else if (kind === 'lab') {
     for (const path of ['question','transfer','mechanism','example','boundary','scope','scenes']) {
       add(path, data[path], path === 'scope' ? data.sources : path === 'scenes' ? data.scenes : null);
     }

@@ -65,3 +65,12 @@ Input fields belong in the corresponding `*-input.mjs` module; cross-record rule
 ## Application Resource translations
 
 Speaking Guide prose uses registered `speaking-guide` units in the shared resolver; numbers and references stay canonical. Skill Map prose assets use `skillMapTranslationInputSchema`, `readSkillMapTranslations`, `validateSkillMapTranslations` and `resolveSkillMaps` from `skill-map-translations.mjs`. Only existing prose paths can be projected; identities, topology and sources stay in canonical English records. See [the map contract](../../../docs/design/skill-map-translations.md).
+
+## High-Leverage Concepts
+
+[atlas.yaml](../../data/high-leverage/atlas.yaml) is one curated Application Resource. The source is High-Leverage Concepts Handoff v1.0 (2026-12-20), §§2–5 and 8. The M0 table supplies typed neighbors, proposed dispositions, roles and evidence scope. The M1 cases and evaluation worksheet supply transfers and the trial. The personal share URL is excluded from the public data.
+
+- C IDs group D IDs. Each domain owns its source candidate list. These strings are suggestions, never implicit references. P0 and P1 are ordered subsets. R IDs and keys describe use, independent of seed type.
+- S IDs preserve original spelling and order. A reuse points to a real Concept, a proposal points only to a category, and case-only seeds carry neither. Typed neighbors are comparisons, never accepted Concept relations. The separate review of the Chinese display text does not accept any proposed definition.
+- Lab edges own the source, intermediate and destination domains. S01 retains D01 and the preview experiment adds D02. An omitted primary seed denotes an extension, so Hysteresis has a lab identity and no seed number. Related seeds do not become additional primary owners.
+- The atlas uses [shared validation](atlas-input.mjs) and [portable schema](../../../schemas/atlas.schema.json). Keep source IDs stable. Run the catalog check after changing any target. The handoff inventory test pins the imported edition.

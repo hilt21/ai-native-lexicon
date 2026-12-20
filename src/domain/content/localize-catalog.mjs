@@ -21,7 +21,13 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
     const visible = Object.values(units).filter((unit) => !Array.isArray(unit.text) || unit.text.length > 0);
     const coverage = translationCoverage(visible);
     const data = structuredClone(canonical);
-    if (kind === 'concept') {
+    if (kind === 'atlas') {
+      for (const [path, unit] of Object.entries(units)) {
+        const [group, field] = path.split('.');
+        if (group === 'trial') data.trial[field] = unit.text;
+        else data[group].forEach((row, index) => { row[field] = unit.text[index]; });
+      }
+    } else if (kind === 'concept') {
       for (const path of ['summary','definition','why_it_matters','when_to_use','anti_pattern']) data[path] = units[path].text;
       data.examples = (canonical.examples ?? []).map((_,i) => ({context:units['examples.context'].text[i],example:units['examples.example'].text[i]}));
       data.distinguish_from = (canonical.distinguish_from ?? []).map((item,i) => ({target:item.target,distinction:units['distinguish_from.distinction'].text[i]}));
@@ -57,5 +63,6 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
     return result;
   });
   const labs = (catalog.labs ?? []).map(record => resolve('lab', record.id ?? record.slug, record.data)).sort((a,b) => a.data.order - b.data.order);
-  return {concepts,primitives,labs,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',speakingGuideId(record.data.number),record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
+  const atlases = (catalog.atlases ?? []).map(record => resolve('atlas', record.id ?? record.slug, record.data));
+  return {concepts,primitives,labs,atlases,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',speakingGuideId(record.data.number),record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
 }

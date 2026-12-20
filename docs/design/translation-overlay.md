@@ -14,7 +14,7 @@ target_id: context
 units: []
 ```
 
-`kind` is `concept`, `primitive`, `category`, `layer`, `speaking-guide` or `lab`. Speaking Guide targets use `card-XX` from their stable number; references and numbers cannot be overridden. Concept and Primitive targets use their stable filename slugs; category targets use their public `slug`; layer targets use their public `anchor`. Only `zh-CN` is accepted. Empty or omitted `units` is valid.
+`kind` is `concept`, `primitive`, `category`, `layer`, `speaking-guide`, `lab` or `atlas`. Speaking Guide targets use `card-XX` from their stable number; references and numbers cannot be overridden. Concept and Primitive targets use their stable filename slugs; category targets use their public `slug`; layer targets use their public `anchor`. Only `zh-CN` is accepted. Empty or omitted `units` is valid.
 
 Each supplied unit has a unique `path`, nonblank `translation`, `source_fingerprint`, `review_status` and, for reviewed units, `reviewed_at`:
 
@@ -87,3 +87,7 @@ The native `@astrojs/sitemap` integration consumes already built HTML head polic
 `scripts/verify-sitemap.mjs` checks every included XML location and alternate against real emitted HTML. L2 also transitions a fixture-owned reviewed core definition to stale and verifies that HTML and sitemap lose eligibility together, while reader routes and Pagefind remain available.
 
 On mobile splash Home pages, native theme and language selects also appear beside the Home navigation because Starlight hides desktop header controls and splash pages have no sidebar menu. These reuse the same native components and destination-fragment policy; desktop keeps one visible pair in the header.
+
+### High-Leverage Concepts
+
+The atlas overlay targets the registry filename. Cluster and domain names, role names and questions, seed questions, distinctions, checks and evidence, and problem path questions are ordered vectors fingerprinted with their entire group. Trial prompt, specification and rubric each depend on the complete trial. All units must be current for Chinese indexing. Source terms, working Chinese names, reference IDs, candidate strings and roles remain shared. The reviewed bilingual application text has no effect on the editorial status of the proposed Concepts.

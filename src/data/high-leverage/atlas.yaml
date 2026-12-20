@@ -1,0 +1,809 @@
+source: High-Leverage Concepts Handoff v1.0 · §§2–5, 8
+mapping_source: High-Leverage-Concepts.pdf v0.1 · pp. 2–18
+clusters:
+  - id: C01
+    name: Interaction and experience design
+  - id: C02
+    name: Visual design and information presentation
+  - id: C03
+    name: Software engineering and architecture
+  - id: C04
+    name: Distributed systems and computer science
+  - id: C05
+    name: Reliability, safety, security and verification
+  - id: C06
+    name: AI and agent engineering
+  - id: C07
+    name: Systems engineering and control theory
+  - id: C08
+    name: Mechanical, electrical and manufacturing engineering
+  - id: C09
+    name: Mathematics, optimization and decision science
+  - id: C10
+    name: Cognitive science and complex systems
+domains:
+  - id: D01
+    cluster: C01
+    name: Game Design
+    candidates:
+      - Coyote Time
+      - Hitstop
+      - Input Buffering
+  - id: D02
+    cluster: C01
+    name: Interaction Design
+    candidates:
+      - Affordance
+      - Signifier
+      - Direct Manipulation
+  - id: D03
+    cluster: C01
+    name: UX Engineering
+    candidates:
+      - Perceived Latency
+      - Optimistic UI
+  - id: D04
+    cluster: C01
+    name: Information Architecture
+    candidates:
+      - Information Scent
+      - Progressive Disclosure
+  - id: D05
+    cluster: C01
+    name: Human Factors
+    candidates:
+      - Mode Error
+      - Situation Awareness
+      - Poka-Yoke
+  - id: D06
+    cluster: C01
+    name: Motion Design
+    candidates:
+      - Anticipation
+      - Follow Through
+      - Impact Frame
+  - id: D07
+    cluster: C02
+    name: Graphic Design
+    candidates:
+      - Visual Hierarchy
+      - Negative Space
+  - id: D08
+    cluster: C02
+    name: Typography
+    candidates:
+      - Optical Alignment
+      - Baseline Grid
+  - id: D09
+    cluster: C02
+    name: Data Visualization
+    candidates:
+      - Data-Ink Ratio
+      - Small Multiples
+  - id: D10
+    cluster: C02
+    name: Information Design
+    candidates:
+      - Layering and Separation
+      - Annotation
+  - id: D11
+    cluster: C02
+    name: Cinematography
+    candidates:
+      - Continuity
+      - Match Cut
+      - Depth of Field
+  - id: D12
+    cluster: C03
+    name: Software Architecture
+    candidates:
+      - Separation of Concerns
+      - Dependency Inversion
+  - id: D13
+    cluster: C03
+    name: Software Design
+    candidates:
+      - High Cohesion
+      - Low Coupling
+      - Deep Modules
+  - id: D14
+    cluster: C03
+    name: API Design
+    candidates:
+      - Idempotency
+      - Backward Compatibility
+  - id: D15
+    cluster: C03
+    name: Domain-Driven Design
+    candidates:
+      - Bounded Context
+      - Aggregate
+      - Ubiquitous Language
+  - id: D16
+    cluster: C03
+    name: Programming Languages & Type Systems
+    candidates:
+      - Type Safety
+      - Algebraic Data Types
+  - id: D17
+    cluster: C03
+    name: Developer Experience
+    candidates:
+      - Pit of Success
+      - Local Reasoning
+  - id: D18
+    cluster: C04
+    name: Distributed Systems
+    candidates:
+      - Linearizability
+      - Eventual Consistency
+      - Quorum
+  - id: D19
+    cluster: C04
+    name: Concurrency
+    candidates:
+      - Deadlock Freedom
+      - Lock Freedom
+      - Starvation
+  - id: D20
+    cluster: C04
+    name: Database Systems
+    candidates:
+      - ACID
+      - Serializability
+      - MVCC
+  - id: D21
+    cluster: C04
+    name: Operating Systems
+    candidates:
+      - Preemption
+      - Isolation
+      - Virtualization
+  - id: D22
+    cluster: C04
+    name: Networking
+    candidates:
+      - Backpressure
+      - Congestion Control
+  - id: D23
+    cluster: C04
+    name: Performance Engineering
+    candidates:
+      - Tail Latency
+      - Amdahl's Law
+      - Locality
+  - id: D24
+    cluster: C05
+    name: Formal Methods
+    candidates:
+      - Safety
+      - Liveness
+      - Invariant
+      - Vacuous Truth
+  - id: D25
+    cluster: C05
+    name: Software Testing
+    candidates:
+      - Mutation Testing
+      - Property-Based Testing
+  - id: D26
+    cluster: C05
+    name: Reliability Engineering
+    candidates:
+      - Fault Tolerance
+      - Redundancy
+      - Common Cause Failure
+  - id: D27
+    cluster: C05
+    name: Functional Safety
+    candidates:
+      - Fail-Safe
+      - Fail-Operational
+      - Safety Integrity Level
+  - id: D28
+    cluster: C05
+    name: Site Reliability Engineering
+    candidates:
+      - Error Budget
+      - SLO
+      - Graceful Degradation
+  - id: D29
+    cluster: C05
+    name: Security Engineering
+    candidates:
+      - Least Privilege
+      - Defense in Depth
+      - Zero Trust
+  - id: D30
+    cluster: C05
+    name: Chaos Engineering
+    candidates:
+      - Fault Injection
+      - Steady-State Hypothesis
+      - Blast Radius
+  - id: D31
+    cluster: C06
+    name: Machine Learning
+    candidates:
+      - Inductive Bias
+      - Generalization
+      - Distribution Shift
+  - id: D32
+    cluster: C06
+    name: LLM Engineering
+    candidates:
+      - Scaling Laws
+      - Post-Training
+      - Inference-Time Compute
+  - id: D33
+    cluster: C06
+    name: Context Engineering
+    candidates:
+      - Context Rot
+      - Context Compaction
+  - id: D34
+    cluster: C06
+    name: Agent Engineering
+    candidates:
+      - Tool Use
+      - Planning
+      - Reflection
+      - Human-in-the-Loop
+  - id: D35
+    cluster: C06
+    name: AI Evaluation & Alignment
+    candidates:
+      - Reward Hacking
+      - Specification Gaming
+      - Eval Contamination
+  - id: D36
+    cluster: C06
+    name: Knowledge Engineering
+    candidates:
+      - Ontology
+      - Provenance
+      - Grounding
+      - Knowledge Graph
+  - id: D37
+    cluster: C07
+    name: Systems Engineering
+    candidates:
+      - Traceability
+      - Interface Control
+      - Trade Study
+  - id: D38
+    cluster: C07
+    name: Control Theory
+    candidates:
+      - Observability
+      - Controllability
+      - Stability
+  - id: D39
+    cluster: C07
+    name: System Dynamics
+    candidates:
+      - Feedback Loop
+      - Time Delay
+      - Stock and Flow
+  - id: D40
+    cluster: C07
+    name: Signal Processing
+    candidates:
+      - Aliasing
+      - Signal-to-Noise Ratio
+      - Filtering
+  - id: D41
+    cluster: C07
+    name: Robotics
+    candidates:
+      - Sensor Fusion
+      - SLAM
+      - Model Predictive Control
+  - id: D42
+    cluster: C08
+    name: Mechanical Design
+    candidates:
+      - Kinematic Constraint
+      - Tolerance Stack-Up
+      - DFMA
+  - id: D43
+    cluster: C08
+    name: Materials & Structures
+    candidates:
+      - Fatigue
+      - Stress Concentration
+      - Damage Tolerance
+  - id: D44
+    cluster: C08
+    name: Electrical & Electronic Engineering
+    candidates:
+      - Hysteresis
+      - Derating
+      - Galvanic Isolation
+  - id: D45
+    cluster: C08
+    name: Manufacturing & Quality Engineering
+    candidates:
+      - Process Capability
+      - SPC
+      - Six Sigma
+      - DFMEA
+  - id: D46
+    cluster: C09
+    name: Mathematical Optimization
+    candidates:
+      - Pareto Optimality
+      - Convexity
+      - Regularization
+  - id: D47
+    cluster: C09
+    name: Probability, Statistics & Experimental Design
+    candidates:
+      - Bayesian Updating
+      - Statistical Power
+      - Confounding
+  - id: D48
+    cluster: C09
+    name: Operations Research & Decision Science
+    candidates:
+      - Critical Path
+      - Little's Law
+      - Value of Information
+  - id: D49
+    cluster: C10
+    name: Cognitive Science
+    candidates:
+      - Cognitive Load
+      - Chunking
+      - Metacognition
+  - id: D50
+    cluster: C10
+    name: Complex Systems
+    candidates:
+      - Emergence
+      - Path Dependence
+      - Phase Transition
+priority:
+  P0:
+    - D24
+    - D25
+    - D35
+    - D37
+    - D38
+    - D26
+  P1:
+    - D18
+    - D12
+    - D04
+    - D01
+    - D05
+    - D42
+roles:
+  - id: R01
+    key: reframe
+    name: Problem Reframing
+    question: What framing or path did we overlook?
+  - id: R02
+    key: mechanism
+    name: Design Mechanisms
+    question: Which established mechanism could we try?
+  - id: R03
+    key: objective
+    name: Optimization Objectives
+    question: What should improve and how can we observe it?
+  - id: R04
+    key: constraint
+    name: Constraints
+    question: Which outcomes are unacceptable?
+  - id: R05
+    key: failure-mode
+    name: Failure Modes
+    question: Under what conditions could this fail?
+  - id: R06
+    key: verification
+    name: Verification Methods
+    question: Which evidence would test or overturn our judgment?
+  - id: R07
+    key: trade-off
+    name: Trade-offs
+    question: What might we lose by improving one metric?
+seeds:
+  - id: S01
+    original: coyote time
+    title: Coyote Time
+    zh: 离地跳跃宽容时间
+    type: mechanism
+    mapping:
+      kind: case-only
+    domains:
+      - D01
+    roles:
+      - R02
+      - R07
+    concepts:
+      - permission-boundary
+    primitives:
+      - delay
+      - buffer-queue
+    question: Should a late keystroke still open the preview?
+    distinction: Keep one recently lost opportunity. Buffering stores early input instead.
+    check: Replay just before, at and after expiry. Cancel on a change of target or permission. Compare accidental
+      opens against a persistent button.
+    evidence: Game mechanic from a saved thread. Preview behavior needs testing.
+    sources:
+      - https://threadreaderapp.com/scrolly/1238338574220546049
+  - id: S02
+    original: hitstop
+    title: Hitstop
+    zh: 命中停顿
+    type: mechanism
+    mapping:
+      kind: case-only
+    domains:
+      - D01
+      - D06
+    roles:
+      - R02
+    concepts:
+      - feedback
+    primitives:
+      - delay
+    question: How can a replay make the first failure easier to spot?
+    distinction: Pause a local animation while the executor keeps running.
+    check: Replay the same failure with and without a pause. Reject the pause if it drops input or obscures event
+      order.
+    evidence: Secondary account of the effect. The original and a timeline comparison are missing.
+    sources:
+      - https://mynintendonews.com/2015/11/12/sakurai-talks-about-the-term-hitstop-used-in-fighting-games/
+  - id: S03
+    original: impact frame
+    title: Impact Frame
+    zh: 冲击帧
+    type: mechanism
+    mapping:
+      kind: case-only
+    domains:
+      - D06
+      - D01
+    roles:
+      - R02
+      - R07
+    concepts: []
+    primitives:
+      - affordance-signifier
+    question: Can a single image draw attention to a turning point?
+    distinction: Change a key frame while the timeline keeps moving.
+    check: Compare an outline with a persistent marker in reduced motion. Reject designs that hide essential
+      evidence between frames.
+    evidence: Search excerpt only. The production account still needs checking.
+    sources:
+      - https://studio.blender.org/blog/fighting-grease-pencil/
+  - id: S04
+    original: perceived latency
+    title: Perceived Latency
+    zh: 感知延迟
+    type: measure
+    mapping:
+      kind: proposed
+      category: UX
+    domains:
+      - D03
+      - D23
+    roles:
+      - R01
+      - R03
+    concepts:
+      - feedback
+    primitives:
+      - delay
+    question: Why does the same response time feel slower?
+    distinction: Measure perceived waiting separately from elapsed time.
+    check: Keep duration fixed and vary receipt feedback. Record perceived delay and time to first useful feedback
+      separately.
+    evidence: The abstract distinguishes the measures. Agent users still need a separate test.
+    sources:
+      - https://pubmed.ncbi.nlm.nih.gov/20712174/
+  - id: S05
+    original: optimistic UI
+    title: Optimistic UI
+    zh: 乐观式界面
+    type: mechanism
+    mapping:
+      kind: proposed
+      category: UX
+    domains:
+      - D03
+      - D14
+    roles:
+      - R02
+      - R07
+    concepts:
+      - rollback
+      - shared-state
+      - idempotent-action
+    primitives: []
+    question: Can we show a bookmark before confirmation?
+    distinction: Separate the local preview from committed state and reconcile failures.
+    check: Send duplicate, failed and out-of-order responses. A late reply must never overwrite a newer choice or
+      report an unconfirmed write as complete.
+    evidence: React illustrates the pattern. Reordering needs its own test.
+    sources:
+      - https://react.dev/reference/react/useOptimistic
+  - id: S06
+    original: graceful degradation
+    title: Graceful Degradation
+    zh: 优雅降级
+    type: principle
+    mapping:
+      kind: proposed
+      category: Failure Handling
+    domains:
+      - D28
+      - D26
+    roles:
+      - R02
+      - R04
+    concepts:
+      - fallback
+      - failure-containment
+      - recovery
+      - graceful-intervention
+    primitives: []
+    question: What can we still promise if a dependency fails?
+    distinction: Specify minimum service, missing information and forbidden actions during a fault.
+    check: Disconnect one source. Mark missing evidence, stop actions that require it and check recovery after
+      reconnection.
+    evidence: AWS gives design guidance. Each service must set its own limits.
+    sources:
+      - https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html
+  - id: S07
+    original: progressive disclosure
+    title: Progressive Disclosure
+    zh: 渐进式披露
+    type: principle
+    mapping:
+      kind: reuse
+      concept: progressive-disclosure
+    domains:
+      - D04
+      - D33
+    roles:
+      - R02
+      - R07
+    concepts:
+      - context-budget
+      - context-selection
+    primitives: []
+    question: When should a manual load so that readers see constraints in time?
+    distinction: Time optional detail carefully. Surface decision constraints before selection.
+    check: Hold labels fixed and compare eager and staged loading. Count missed rules as well as tokens. Reject
+      any path that reveals approval requirements after acting.
+    evidence: Existing record and interface and skill examples. Actual savings remain unknown.
+    sources:
+      - https://github.com/hilt21/ai-native-lexicon/blob/f37de5f/src/data/concepts/progressive-disclosure.yaml
+      - https://www.nngroup.com/articles/progressive-disclosure/
+      - https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+  - id: S08
+    original: information scent
+    title: Information Scent
+    zh: 信息气味（路径线索）
+    type: principle
+    mapping:
+      kind: proposed
+      category: UX
+    domains:
+      - D04
+      - D05
+    roles:
+      - R01
+      - R03
+    concepts:
+      - tool-selection
+    primitives:
+      - affordance-signifier
+    question: Which entry will lead to the evidence we need?
+    distinction: A clue about destination value differs from a cue that something is clickable.
+    check: Keep loading time fixed. Change titles and count correct first choices and backtracks. More clicks can
+      mean more wrong turns.
+    evidence: Human navigation evidence. Transfer to tool routing is a hypothesis.
+    sources:
+      - https://www.nngroup.com/articles/information-scent/
+    also:
+      - 信息线索
+  - id: S09
+    original: liveness
+    title: Liveness
+    zh: 活性
+    type: property
+    mapping:
+      kind: proposed
+      category: Verification
+    domains:
+      - D24
+      - D19
+    roles:
+      - R04
+      - R06
+    concepts:
+      - termination
+      - agent-loop
+      - retry
+    primitives:
+      - invariant
+    question: If an exit exists, will the task ever reach it?
+    distinction: Track eventual progress for each accepted task. Deadlines and delivery need separate checks.
+    check: Specify scheduling and recovery assumptions. Look for a restart loop that resets the retry budget. A
+      finite trace alone cannot prove eventual progress.
+    evidence: General property and temporal specification. Check assumptions for each system.
+    sources:
+      - https://ecommons.cornell.edu/entities/publication/2ed32f4f-cc5c-413b-ba16-5498641f1939
+      - https://lamport.azurewebsites.net/tla/book-21-07-04.pdf
+  - id: S10
+    original: deadlock freedom
+    title: Deadlock Freedom
+    zh: 无死锁性
+    type: property
+    mapping:
+      kind: proposed
+      category: Multi-Agent
+    domains:
+      - D19
+      - D24
+    roles:
+      - R04
+      - R05
+    concepts:
+      - coordination
+      - parallelism
+    primitives: []
+    question: Are workers waiting for each other with no way out?
+    distinction: Rule out abnormal deadlock for a specified set of participants.
+    check: Trace lock ownership and requests in both orders. Check for release paths. A worker that keeps retrying
+      still has an enabled step.
+    evidence: Model checking and concurrency examples. Specify the affected participants.
+    sources:
+      - https://lamport.azurewebsites.net/tla/book-21-07-04.pdf#page=240
+      - https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html
+  - id: S11
+    original: linearizability
+    title: Linearizability
+    zh: 可线性化性
+    type: property
+    mapping:
+      kind: proposed
+      category: State
+    domains:
+      - D18
+      - D19
+    roles:
+      - R04
+      - R06
+    concepts:
+      - shared-state
+      - idempotent-action
+    primitives: []
+    question: Could two workers both claim the same task legally?
+    distinction: Test each history against the sequential specification and real-time order. Account for pending calls.
+    check: Record calls and returns. If a task can be claimed only once before release, two successful claims
+      violate the rule even when each read and write is atomic.
+    evidence: Section 2.2 defines the criterion. The claim protocol is illustrative.
+    sources:
+      - https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf
+    also:
+      - 线性一致性
+  - id: S12
+    original: vacuously true
+    title: Vacuous Truth
+    zh: 空真
+    type: pitfall
+    mapping:
+      kind: proposed
+      category: Verification
+    domains:
+      - D24
+      - D25
+    roles:
+      - R05
+      - R06
+    concepts:
+      - verification
+      - evaluation
+    primitives: []
+    question: Did a check pass because nothing qualified?
+    distinction: Distinguish an empty qualifying set from missing observations or testing the wrong goal.
+    check: Reconcile submissions, admissions and inspected records. Test a valid empty set, an omitted sample and
+      an admitted file deliberately left unarchived.
+    evidence: Temporal model checking abstract. The application needs independent admission records.
+    sources:
+      - https://research.ibm.com/publications/efficient-detection-of-vacuity-in-temporal-model-checking
+labs:
+  - lab: progressive-disclosure
+    seed: S07
+    related:
+      - S08
+    from: D04
+    to: D33
+    roles:
+      - R02
+      - R07
+  - lab: coyote-time
+    seed: S01
+    related: []
+    from: D01
+    to: D02
+    roles:
+      - R02
+      - R07
+  - lab: liveness
+    seed: S09
+    related:
+      - S10
+    from: D19
+    to: D34
+    roles:
+      - R04
+      - R06
+  - lab: vacuous-truth
+    seed: S12
+    related:
+      - S09
+    from: D24
+    to: D35
+    roles:
+      - R05
+      - R06
+  - lab: hysteresis
+    related:
+      - S06
+    from: D44
+    to: D34
+    via:
+      - D38
+    roles:
+      - R02
+      - R07
+paths:
+  - id: retries
+    question: The task keeps retrying. Is anything making progress?
+    seeds:
+      - S09
+      - S10
+      - S12
+  - id: navigation
+    question: I cannot find the right entry. Is the label unclear or the detail too late?
+    seeds:
+      - S08
+      - S07
+  - id: claims
+    question: Two workers claimed one task. Which state was confirmed?
+    seeds:
+      - S11
+      - S05
+  - id: replay
+    question: I missed the first failure in the replay. What should stand out?
+    seeds:
+      - S02
+      - S03
+  - id: response
+    question: The interface feels slow. Was my input accepted?
+    seeds:
+      - S04
+      - S01
+      - S05
+  - id: dependency
+    question: A dependency is down. What should still work?
+    seeds:
+      - S06
+      - S09
+trial:
+  term: S12
+  control: S02
+  prompt: A batch archiver received 20 eligible submissions last night. Its report says every queued file was
+    archived, yet no files can be found. How would you investigate? What evidence would make you withdraw the
+    success claim?
+  specification: Distinguish submitted, queued and inspected files. Reconcile sets with independent records.
+    Construct a valid empty batch and an omitted sample, then leave a queued file unarchived to test the
+    alarm.
+  rubric: Distinguish zero admissions, a query that misses admitted files, and a true archive failure. Ask for
+    admission receipts before replay and check for duplicate writes. A repeated term without a changed
+    decision earns no credit.

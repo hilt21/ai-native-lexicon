@@ -6,7 +6,8 @@ import { statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateLabs } from './lab-input.mjs';
-import { readLabInputs, readConceptInputs, readPrimitiveInputs, readSpeakingCardInputs } from './read-content.mjs';
+import { validateAtlas } from './atlas-input.mjs';
+import { readAtlasInputs, readLabInputs, readConceptInputs, readPrimitiveInputs, readSpeakingCardInputs } from './read-content.mjs';
 import { validateConceptReferences, validatePrimitiveReferences, validateSpeakingCardReferences } from './validate-references.mjs';
 import { readSkillMaps } from './read-skill-maps.mjs';
 import { validateSkillMapSources } from './validate-skill-map-references.mjs';
@@ -28,10 +29,12 @@ export async function readCatalog(directory = new URL('../../data/', import.meta
     try { statSync(directory); return true; }
     catch (error) { if (error.code === 'ENOENT') return false; throw error; }
   };
+  const atlases = hasDirectory(join(path, 'high-leverage')) ? await readAtlasInputs(join(path, 'high-leverage')) : { records: [], errors: [] };
   const labs = hasDirectory(join(path, 'labs')) ? await readLabInputs(join(path, 'labs')) : { records: [], errors: [] };
   const categories = hasDirectory(join(path, 'taxonomy/categories')) ? readCategories(join(path, 'taxonomy/categories')) : {categories:categoryRegistry,errors:[]};
   const layers = hasDirectory(join(path, 'taxonomy/layers')) ? readLayers(join(path, 'taxonomy/layers')) : {layers:layerRegistry,errors:[]};
   return {
+    atlases: atlases.records,
     labs: labs.records,
     categories: categories.categories,
     layers: layers.layers,
@@ -42,6 +45,7 @@ export async function readCatalog(directory = new URL('../../data/', import.meta
     speakingCards: speakingCards.records,
     skillMaps: skillMaps.records,
     errors: [
+      ...atlases.errors.map(error => 'high-leverage/' + error),
       ...labs.errors.map(error => 'labs/' + error),
       ...translations.errors.map((error) => `translations/${error}`),
       ...skillMapTranslations.errors.map((error) => `skill-map-translations/${error}`),
@@ -61,6 +65,7 @@ export function validateCatalog(catalog) {
     categoryCounts: concepts.categoryCounts,
     errors: [
       ...catalog.errors,
+      ...validateAtlas(catalog),
       ...validateLabs(catalog),
       ...validateTranslations(catalog.translations ?? [], catalog),
       ...validateSkillMapTranslations(catalog.skillMapTranslations ?? [], catalog.skillMaps ?? []),

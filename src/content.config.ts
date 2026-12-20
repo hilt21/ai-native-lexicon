@@ -15,6 +15,8 @@ import { skillMapSchema } from './domain/content/skill-map-input.mjs';
 export { categories, conceptStatuses, conceptSchema };
 
 import { labInputSchema } from './domain/content/lab-input.mjs';
+import { atlasInputSchema } from './domain/content/atlas-input.mjs';
+const atlases = defineCollection({ loader: yamlContentLoader('high-leverage'), schema: atlasInputSchema });
 const labs = defineCollection({ loader: yamlContentLoader('labs'), schema: labInputSchema });
 const primitives = defineCollection({
   loader: yamlContentLoader('primitives'),
@@ -36,6 +38,6 @@ const speakingCards = defineCollection({
 const skillMaps = defineCollection({ loader: skillMapLoader(), schema: skillMapSchema });
 const translations = defineCollection({ loader: translationsLoader(), schema: translationInputSchema });
 const skillMapTranslations = defineCollection({ loader: translationsLoader(undefined, 'skillMapTranslations'), schema: skillMapTranslationInputSchema });
-export const collections = { labs, concepts, primitives, speakingCards, skillMaps, translations, skillMapTranslations, docs };
+export const collections = { atlases, labs, concepts, primitives, speakingCards, skillMaps, translations, skillMapTranslations, docs };
 
 export type Category = (typeof categories)[number];
