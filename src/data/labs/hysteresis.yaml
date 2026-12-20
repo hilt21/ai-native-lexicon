@@ -1,0 +1,21 @@
+term: Hysteresis
+zh: 迟滞
+order: 5
+question: How much extra time in reduced mode is worth fewer switches?
+transfer: Comparator circuits → Request routing
+mechanism: A comparator can use different thresholds on rising and falling inputs. At high load, shorten optional explanations for new reviews. In the middle band, remember the previous mode.
+example: Enter reduced mode at 0.80 and recover at 0.60. With a switch cost of 2 and a reduced interval cost of 1, the two thresholds win on oscillation but lose on slow recovery.
+boundary: Never suspend permission or evidence checks. If the service needs a full explanation, queue the request. Abandon these thresholds if recovery delays outweigh switching costs.
+scope: The circuit reference supports the mechanism. The load scores, costs and routing policy are illustrative. Real queues respond to routing decisions.
+scenes:
+  - Near the boundary
+  - Slow recovery
+  - Cross both lines
+concepts:
+  - routing
+  - fallback
+primitives:
+  - state
+sources:
+  - label: Texas Instruments · Fig. 4
+    url: https://www.ti.com/lit/ug/tidu020a/tidu020a.pdf#page=5

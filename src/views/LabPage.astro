@@ -1,0 +1,63 @@
+---
+import LocalizedPage from '../components/LocalizedPage.astro';
+import { getLocalizedCatalog } from '../lib/localized-catalog';
+import { localePath, routeLocale, uiFor } from '../lib/locale';
+import {batchSummary} from '../labs/batch.mjs';
+import '../styles/labs.css';
+const locale=routeLocale(Astro.url);
+const ui=uiFor(locale);
+const cn=locale==='zh-CN';
+const {labs, concepts, primitives}=await getLocalizedCatalog(locale);
+const lab=labs.find(item=>item.id===Astro.params.slug)!;
+const {id,data,units}=lab;
+const next=labs.find(item=>item.id===data.next);
+const models = import.meta.glob<{examples:(t:(en:string,cn:string)=>string)=>string[][]}>('../labs/*.mjs');
+const model=await models['../labs/'+id+'.mjs']!();
+if (!model.examples) throw new Error('Missing lab model: '+id);
+const rows=model.examples((en,zh)=>cn?zh:en);
+const links=[...concepts.filter(c=>data.concepts.includes(c.id)).map(c=>({path:'/concepts/',...c})), ...primitives.filter(p=>data.primitives.includes(p.id)).map(p=>({path:'/primitives/',...p}))];
+const path=(slug='')=>localePath('/labs/'+(slug?slug+'/':''),locale);
+---
+<LocalizedPage frontmatter={{title:data.term,description:data.question,editUrl:false,tableOfContents:false}}>
+ <article class="labs not-content">
+  <div class="lab-line"><strong lang="zh-CN">{data.zh}</strong><a href={path()}>← {ui('Concept Labs')}</a></div>
+  <p class="lab-question" lang={units.question.actualLang}>{data.question}</p>
+  <small>{ui('Teaching simulation')} · <span lang={units.transfer.actualLang}>{data.transfer}</span></small>
+  <div data-lab={id} data-locale={locale} hidden data-pagefind-ignore>
+   <div class="lab-tabs">
+    {data.scenes.map((name,i)=><button data-scene={i} lang={units.scenes.actualLang}><span>{name}</span></button>)}
+    <button id="lab-reset">↺ {cn?'重置':'Reset'}</button>
+   </div>
+   <div class="lab-desk">
+    <div class="lab-stage"></div>
+    <div class="lab-controls"></div>
+    <div class="lab-report" role="status" aria-atomic="true"><strong id="lab-result"></strong><span id="lab-detail"></span></div>
+   </div>
+  </div>
+  <p lang={units.mechanism.actualLang}>{data.mechanism}</p>
+  <details open>
+   <summary>{ui('Worked examples')}</summary>
+   <p lang={units.example.actualLang}>{data.example}</p>
+   <ol>{rows.map((row,i)=><li><strong lang={units.scenes.actualLang}>{data.scenes[i]}</strong>{row.map(line=><div>{line}</div>)}</li>)}</ol>
+  </details>
+  <h2>{ui('When to reconsider')}</h2>
+  <p lang={units.boundary.actualLang}>{data.boundary}</p>
+  <h2>{ui('Source scope')}</h2>
+  <p lang={units.scope.actualLang}>{data.scope}</p>
+  <div class="lab-links">{data.sources.map(s=><a href={s.url} lang="en">{s.label} ↗</a>)}</div>
+  <h2>{ui('Related knowledge')}</h2>
+  <div class="lab-links">{links.map(entry=><a href={localePath(entry.path+entry.id+'/',locale)} lang={cn?'zh-CN':'en'}>{cn?entry.data.zh:entry.data.term}</a>)}</div>
+  {id==='liveness' && <p>{batchSummary((en:string,zh:string)=>cn?zh:en)}</p>}
+  <nav class="lab-line"><a href={path()}>← {ui('Concept Labs')}</a>
+  {next && <a href={path(next.id)}>{id==='liveness'?ui('Check all ten receipts'):ui('Next experiment')+' · '+(cn?next.data.zh:next.data.term)} →</a>}</nav>
+ </article>
+</LocalizedPage>
+<script>
+ import {start} from '../labs/controls.mjs';
+ const engines=import.meta.glob<{mount: Parameters<typeof start>[1]}>('../labs/*.mjs');
+ const root=document.querySelector<HTMLElement>('[data-lab]');
+ if(root){
+   const load=engines['../labs/'+root.dataset.lab+'.mjs'];
+   if(load) load().then(({mount})=>start(root,mount)).catch(error=>console.error('Lab unavailable',error));
+ }
+</script>

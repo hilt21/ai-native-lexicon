@@ -1,5 +1,5 @@
 ---
-import { getLocalizedConcepts, getLocalizedPrimitives } from '../lib/localized-catalog';
+import { getLocalizedCatalog } from '../lib/localized-catalog';
 import { routeLocale, uiFor } from '../lib/locale';
 import StarlightPage from '../components/LocalizedPage.astro';
 import CatalogRow from '../components/CatalogRow.astro';
@@ -9,8 +9,8 @@ import { catalogSearchRecords } from '../lib/search-catalog';
 import { searchKinds } from '../lib/field-search';
 const locale = routeLocale(Astro.url);
 const ui = uiFor(locale);
-const [concepts, primitives, speakingCards, maps] = await Promise.all([getLocalizedConcepts(locale), getLocalizedPrimitives(locale), getSpeakingCards(locale), getSkillMaps(locale)]);
-const records = catalogSearchRecords(concepts, primitives, speakingCards, maps, locale);
+const [{concepts, primitives, labs}, speakingCards, maps] = await Promise.all([getLocalizedCatalog(locale), getSpeakingCards(locale), getSkillMaps(locale)]);
+const records = catalogSearchRecords(concepts, primitives, speakingCards, maps, locale, labs);
 
 ---
 

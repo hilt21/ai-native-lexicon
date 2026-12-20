@@ -1,0 +1,21 @@
+term: Coyote Time
+zh: 离地跳跃宽容时间
+order: 2
+question: Can you recover a preview just after leaving it?
+transfer: Platform games → Interaction design
+mechanism: A player can jump briefly after leaving a ledge. Give a late shortcut one chance to reopen preview A. Retain only its ID and recheck permissions and version.
+example: At a 100 ms window, 99 ms works once and 100 ms is too late. A key pressed before departure belongs to the active card. Queuing early input for later would be input buffering.
+boundary: A new target, explicit close, focus change, revision or revocation clears the opportunity immediately. Prefer a persistent link if it solves the problem. Never extend approval or send permissions.
+scope: The game example motivates late input. The preview rule and window length are hypothetical. Test wrong opens as well as recoveries.
+scenes:
+  - Late input
+  - New target
+  - Revoked access
+concepts:
+  - permission-boundary
+primitives:
+  - delay
+next: liveness
+sources:
+  - label: Maddy Thorson
+    url: https://threadreaderapp.com/scrolly/1238338574220546049

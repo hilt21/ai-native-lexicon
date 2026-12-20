@@ -5,6 +5,7 @@ export const searchKinds = [
   { value: 'skill-map', label: 'Skill Map' },
   { value: 'map-node', label: 'Map Node' },
   { value: 'task-journey', label: 'Task Journey' },
+  { value: 'lab', label: 'Concept Lab' },
 ] as const;
 
 export type SearchKind = (typeof searchKinds)[number]['value'];

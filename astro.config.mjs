@@ -43,7 +43,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Start', translations: { 'zh-CN': '开始' }, items: [{ label: 'Home', translations: { 'zh-CN': '首页' }, link: '/' }, { label: 'All concepts', translations: { 'zh-CN': '全部概念' }, link: '/concepts/' }, { label: 'Search', translations: { 'zh-CN': '搜索' }, link: '/search/' }] },
         { label: 'Explore', translations: { 'zh-CN': '探索' }, items: [{ label: 'Categories', translations: { 'zh-CN': '分类' }, link: '/categories/' }, { label: 'Primitives', translations: { 'zh-CN': '原语' }, link: '/primitives/' }, { label: 'About the lexicon', translations: { 'zh-CN': '关于词库' }, link: '/about/' }] },
-        { label: 'Applications', translations: { 'zh-CN': '应用资源' }, items: [{ label: 'Speaking Cards', translations: { 'zh-CN': '讲解卡' }, link: '/speaking-card/' }, { label: 'Skill Maps', translations: { 'zh-CN': '技能地图' }, link: '/skill-maps/' }] },
+        { label: 'Applications', translations: { 'zh-CN': '应用资源' }, items: [{ label: 'Speaking Cards', translations: { 'zh-CN': '讲解卡' }, link: '/speaking-card/' }, { label: 'Skill Maps', translations: { 'zh-CN': '技能地图' }, link: '/skill-maps/' }, { label: 'Concept Labs', translations: { 'zh-CN': '跨域实验' }, link: '/labs/' }] },
       ],
     }),
   ],

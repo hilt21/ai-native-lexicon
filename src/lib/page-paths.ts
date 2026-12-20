@@ -1,6 +1,10 @@
+import { getCollection } from 'astro:content';
 import { categoryRegistry, getConcepts, getPrimitives } from './catalog';
 import { getSkillMaps } from './skill-maps';
 import type { Locale } from './routes';
+export async function LabPaths() {
+  return (await getCollection('labs')).map(({ id }) => ({ params: { slug: id } }));
+}
 export async function ConceptDetailPaths() {
   return (await getConcepts()).map(({ id }) => ({ params: { slug: id }, props: { concept: { id } } }));
 }

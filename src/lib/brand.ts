@@ -3,6 +3,7 @@ import { pathWithBase } from './routes';
 import type { SearchKind } from './field-search';
 
 export const resourceIcons: Record<SearchKind, string> = {
+  lab: 'north-star',
   concept: 'concept',
   primitive: 'primitive',
   'speaking-guide': 'speaking-guide',
@@ -12,6 +13,7 @@ export const resourceIcons: Record<SearchKind, string> = {
 };
 
 export function resourceKindForRoute(path: string): SearchKind | undefined {
+  if (path.startsWith('/labs/') && path !== '/labs/') return 'lab';
   if (path.startsWith('/concepts/')) return 'concept';
   if (path.startsWith('/primitives/')) return 'primitive';
   if (path === '/speaking-card/') return 'speaking-guide';

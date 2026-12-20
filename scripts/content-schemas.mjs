@@ -9,7 +9,10 @@ import { primitiveInputSchema } from '../src/domain/content/primitive-input.mjs'
 import { speakingCardInputSchema } from '../src/domain/content/speaking-card-input.mjs';
 import { skillMapInputSchema, skillMapNodeInputSchema, skillMapJourneyInputSchema, skillMapRelationsInputSchema } from '../src/domain/content/skill-map-input.mjs';
 
+import { labInputSchema } from '../src/domain/content/lab-input.mjs';
+
 const contracts = {
+  lab: { schema: labInputSchema, title: 'Concept Lab' },
   'skill-map-translation': { schema: skillMapTranslationInputSchema, title: 'Skill Map prose translation' },
   translation: { schema: translationInputSchema, title: 'AI Native Lexicon translation overlay' },
   concept: { schema: conceptInputSchema, title: 'AI Native Lexicon concept' },

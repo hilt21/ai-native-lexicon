@@ -65,6 +65,7 @@ const tasks = [
         <ResourceIcon kind={task.kind} size={32} />
         <h3>{ui(task.title)}</h3><p>{ui(task.description)}</p><span>{ui(task.label)} <span aria-hidden="true">↗</span></span>
       </a>)}</div>
+      <p><a class="text-link" href={pathWithBase('/labs/')}>{ui("Try Concept Labs")} →</a></p>
     </section>
 
     <section class="home-section home-featured">

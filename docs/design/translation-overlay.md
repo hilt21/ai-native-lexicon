@@ -14,7 +14,7 @@ target_id: context
 units: []
 ```
 
-`kind` is `concept`, `primitive`, `category`, `layer` or `speaking-guide`. Speaking Guide targets use `card-XX` from their stable number; references and numbers cannot be overridden. Concept and Primitive targets use their stable filename slugs; category targets use their public `slug`; layer targets use their public `anchor`. Only `zh-CN` is accepted. Empty or omitted `units` is valid.
+`kind` is `concept`, `primitive`, `category`, `layer`, `speaking-guide` or `lab`. Speaking Guide targets use `card-XX` from their stable number; references and numbers cannot be overridden. Concept and Primitive targets use their stable filename slugs; category targets use their public `slug`; layer targets use their public `anchor`. Only `zh-CN` is accepted. Empty or omitted `units` is valid.
 
 Each supplied unit has a unique `path`, nonblank `translation`, `source_fingerprint`, `review_status` and, for reviewed units, `reviewed_at`:
 
@@ -29,6 +29,7 @@ Each supplied unit has a unique `path`, nonblank `translation`, `source_fingerpr
 | --- | --- | --- |
 | Concept | `summary`, `definition`, `why_it_matters`, `when_to_use`, `anti_pattern` | `examples.context`, `examples.example`, `distinguish_from.distinction` |
 | Primitive | `summary`, `scope`, `usage`, `composition.pattern`, `composition.example`, `distinctions`, `ownership.rationale`, `priority.scope`, `priority.rationale` | `definitions.name`, `definitions.text`, `considerations` |
+| Concept Lab | `question`, `transfer`, `mechanism`, `example`, `boundary`, `scope` | `scenes` |
 | Speaking Guide | `title`, `coreIdea`, `discussionQuestion`, `endingLabel`, `ending` | `keyLines`, `realCase` |
 | Category | `label`, `description`, `question` | None |
 | Layer | `label` | None |
@@ -36,6 +37,8 @@ Each supplied unit has a unique `path`, nonblank `translation`, `source_fingerpr
 Vectors cover the entire corresponding canonical array in canonical order. Primitive definition vectors contain **only inline branches**, in owner order; `{ concept: ... }` branches consume no vector element. Referenced definitions always reuse the referenced Concept's resolved definition and actual language. Category/layer `label` is display-only and leaves canonical `name` untouched.
 
 There are no indexed translation paths. Identity fields, English/Chinese term names, aliases, relationship targets, sources, evidence states, ownership kind and priority level cannot be overridden. In particular `examples.0.context`, `definitions.concept`, `definitions.0.text`, `category`, `layer`, `term`, `zh` and `sources.0.title` are unsupported.
+
+A lab targets its YAML filename slug. Its scope unit is also bound to the source list. Scene labels belong to the ordered preset vector. A Chinese detail needs current reviewed question, mechanism, example, boundary and scene labels for indexing. The directory requires all listed experiments to meet that condition. Interface messages are localized by the experiment controls. Review the worked examples when changing numerical behavior.
 
 ## Fingerprints and freshness
 

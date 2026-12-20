@@ -4,6 +4,19 @@ export { localePath, rootPath, routeLocale, type Locale } from './routes';
 export function uiText(locale: Locale, key: string) { return locale === 'zh-CN' ? (chinese[key] ?? key) : key; }
 export const uiFor = (locale: Locale) => (key: string) => uiText(locale, key);
 const chinese: Record<string, string> = {
+  "Concept Lab": "跨域实验",
+  "Concept Labs": "跨域实验",
+  "Try Concept Labs": "试一试跨域实验",
+  "Related experiments": "相关实验",
+  "High-Leverage Concepts": "高杠杆概念",
+  "Start with an engineering question. Change one condition and see when your decision reverses.": "从工程问题出发，改变一个条件，看看判断何时逆转。",
+  "Teaching simulation": "教学模拟",
+  "Worked examples": "复算示例",
+  "When to reconsider": "何时放弃",
+  "Related knowledge": "相关知识",
+  "Source scope": "资料与适用范围",
+  "Next experiment": "下一实验",
+  "Check all ten receipts": "核对这 10 项的报告",
   "Inputs": "输入",
   "Outputs": "输出",
   "Inventory and official descriptions checked on": "清单与官方描述核对于",

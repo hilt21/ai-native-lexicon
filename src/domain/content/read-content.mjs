@@ -7,6 +7,10 @@ import { primitiveInputSchema } from './primitive-input.mjs';
 import { speakingCardInputSchema } from './speaking-card-input.mjs';
 import { slug as slugSchema } from './rules.mjs';
 
+import { labInputSchema } from './lab-input.mjs';
+
+export const readLabInputs = directory => readDirectory(directory, labInputSchema);
+
 async function nestedYamlFiles(directory, prefix) {
   const files = [];
   for (const entry of await readdir(join(directory, prefix), { withFileTypes: true })) {

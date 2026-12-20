@@ -121,7 +121,7 @@ export async function verifyTranslationBrowser({ browser, origin, base, reposito
       await page.locator('#concept-search').fill('no-such-localized-result'); assert.equal(await page.locator('#search-count').textContent(), '0 条匹配记录'); assert.ok(await page.locator('#search-empty').isVisible());
       await page.locator('#search-clear').click(); assert.equal(await page.locator('#search-type').inputValue(), ''); assert.equal(new URL(page.url()).searchParams.get('keep'), '1');
       const identities = await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchIdentity)); assert.equal(identities.length, new Set(identities).size);
-      for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey']) { await page.locator('#search-type').selectOption(kind); assert.ok(await page.locator('[data-search]:visible').count()); assert.ok((await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchType))).every((value) => value === kind)); }
+      for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab']) { await page.locator('#search-type').selectOption(kind); assert.ok(await page.locator('[data-search]:visible').count()); assert.ok((await page.locator('[data-search]:visible').evaluateAll((rows) => rows.map((row) => row.dataset.searchType))).every((value) => value === kind)); }
     });
     await check('Chinese guide search uses its reviewed core-idea and actual language', async () => {
       const guide = localized.speakingCards[0].data;

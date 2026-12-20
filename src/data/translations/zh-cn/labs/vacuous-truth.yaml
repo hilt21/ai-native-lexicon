@@ -1,0 +1,43 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: lab
+target_id: vacuous-truth
+units:
+  - path: question
+    translation: 明明有一个任务超时，测试怎么全绿了？
+    source_fingerprint: sha256:a1ab8c58a7757ad1bc8e3a5816fb09fcf8f06b1347624ef12f47c36c1b4ef6fc
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: transfer
+    translation: 逻辑 → 评估
+    source_fingerprint: sha256:10dbff331e74f5936b814420f92065fcebbf20f788985a49ce12d89bc68a4072
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: mechanism
+    translation: 全称断言对空集成立。按最新状态筛选可能漏检所有曾经接收的任务。报告比率前，先用独立的接单回执核对实查标识。
+    source_fingerprint: sha256:1fcb94159ad4282ad3f74c057e5790045dbfd5b9d2164d85e128402462f38471
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: example
+    translation: 十项任务中，六十秒内七项交付、一项失败、一项取消。第六十一秒最后一项仍在等待。九项按时终止不等于九项有效交付。
+    source_fingerprint: sha256:6b9ea6900e002bbad5eda5765e52887565c2a5badac6f2b6a1fdb16fa8f1db60
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: boundary
+    translation: 区分预期空批次、漏行和全部拒收。即使所有任务立即失败，也能全部按时终止而零交付。逐项禁用比较，检查检查器能否发现问题。
+    source_fingerprint: sha256:f94c2677ce263a4e78641456f5116f2f657e69b232154abac3f885aedee0a02a
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scope
+    translation: 空真检测启发了这个问题。回执模型和时限是教学示例。即使样本非空，少一行也是覆盖错误。
+    source_fingerprint: sha256:6caf8e051551678234c5e3cbea3528f15a1c3b71f84b7efb53c9696deda5e936
+    review_status: reviewed
+    reviewed_at: 2026-12-20
+  - path: scenes
+    translation:
+      - 空集通过
+      - 漏掉超时
+      - 完整核对
+    source_fingerprint: sha256:21d647a9b88932823d33b024f273e876728a6ae5e6e33120b8946940aa5981ca
+    review_status: reviewed
+    reviewed_at: 2026-12-20

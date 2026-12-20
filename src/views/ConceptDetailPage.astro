@@ -5,6 +5,7 @@ import StarlightPage from '../components/LocalizedPage.astro';
 import RecordNavigation from '../components/RecordNavigation.astro';
 import CopyDefinition from '../components/CopyDefinition.astro';
 import RelatedConcepts from '../components/RelatedConcepts.astro';
+import LabLinks from '../components/LabLinks.astro';
 import SpeakingCardLinks from '../components/SpeakingCardLinks.astro';
 import { getSpeakingCards } from '../lib/speaking-cards';
 import { contentBranch } from '../lib/repository.mjs';
@@ -95,6 +96,7 @@ const linkedSpeakingCards = (await getSpeakingCards()).filter((card) => card.con
       </nav>
     )}
 
+    <LabLinks records={catalog.labs} kind="concepts" id={concept.id} />
     <SpeakingCardLinks cards={linkedSpeakingCards} headingId={`${concept.id}-speaking-cards`} />
 
     <section class="related-section">

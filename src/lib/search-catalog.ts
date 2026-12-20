@@ -1,6 +1,6 @@
 import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { localePath, uiFor, type Locale } from './locale';
-import { unitLang, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
+import { unitLang, type LocalizedLab, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
 import { mapLink, textLang, taxonomyLang, type SkillMap } from './skill-maps';
 import type { SpeakingCardData } from './speaking-cards';
 import { matchRecords, searchKinds, type SearchField, type SearchRecord } from './field-search';
@@ -11,8 +11,8 @@ interface CatalogSearchRecord extends SearchRecord {
 }
 const field = (label: string, value: string, context = false, lang?: string): SearchField => ({ label, value, context, lang });
 
-/** The field-search projection of the same collections used by pages and exports. */
-export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[], guides: SpeakingCardData[], maps: SkillMap[], locale: Locale = 'en') {
+/** The field-search projection of validated collections, including reader-only labs. */
+export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[], guides: SpeakingCardData[], maps: SkillMap[], locale: Locale, labs: LocalizedLab[]) {
   const pathWithBase = (path: string) => localePath(path, locale);
   const ui = uiFor(locale);
   const conceptNames = new Map(concepts.map(({ id, data }) => [id, `${id} ${data.term} ${data.zh}`]));
@@ -55,6 +55,20 @@ export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[
         fields: [field('Title', journey.title), field('Summary', journey.summary, true, textLang(journey, 'summary')), field('Owning map', map.data.title), field('Content type', 'Task journey'), field('Status', journey.status === 'retired' ? 'Retired' : ''), ...journey.when_to_use.map((value, index) => field('When to use', value, true, textLang(journey, `when_to_use.${index}`)))],
       });
     }
+  }
+  for (const lab of labs) {
+    const { id, data } = lab;
+    records.push({
+      identity: 'lab:' + id, type: 'lab', title: data.term, titleLanguage: 'en',
+      secondary: data.zh, secondaryParts: [{ text: data.zh, lang: 'zh-CN' }],
+      summary: data.question, summaryLanguage: unitLang(lab, 'question'), href: pathWithBase('/labs/' + id + '/'),
+      fields: [
+        field('Title', data.term), field('Chinese name', data.zh),
+        ...(['question', 'mechanism', 'transfer'] as const).map(key => field('Summary', data[key], true, unitLang(lab, key))),
+        field('Related concepts', references(data.concepts, conceptNames)),
+        field('Linked primitives', references(data.primitives, primitiveNames)),
+      ],
+    });
   }
   for (const record of records) {
     const typeLabel = searchKinds.find((kind) => kind.value === record.type)!.label;

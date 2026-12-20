@@ -1,0 +1,21 @@
+term: Vacuous Truth
+zh: 空真
+order: 4
+question: How can every check pass while one job is late?
+transfer: Logic → Evaluation
+mechanism: A universal condition holds on an empty set. Filtering by the latest status can hide every accepted task. Match scanned IDs to independent receipts before reporting a rate.
+example: Of ten tasks, seven deliver, one fails and one is cancelled within 60 seconds. At second 61 the last is waiting. Nine timely endings do not imply nine deliveries.
+boundary: Distinguish an expected empty batch from missing rows and rejected submissions. If every job fails immediately, the deadline can still hold with zero deliveries. Test the checker by disabling each comparison.
+scope: Vacuity detection motivates the question. The receipt model and deadline are teaching examples. Missing one row is a coverage error even with a nonempty sample.
+scenes:
+  - Empty scan
+  - Missing timeout
+  - Full audit
+concepts:
+  - verification
+primitives:
+  - observation-trace
+next: hysteresis
+sources:
+  - label: Beer et al.
+    url: https://research.ibm.com/publications/efficient-detection-of-vacuity-in-temporal-model-checking

@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { parse } from 'yaml';
 
 /**
- * @param {'concepts' | 'primitives' | 'speaking-cards'} collection
+ * @param {'concepts' | 'primitives' | 'speaking-cards' | 'labs'} collection
  * @returns {import('astro/loaders').Loader}
  */
 export function yamlContentLoader(collection) {
