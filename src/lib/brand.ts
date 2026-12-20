@@ -4,6 +4,7 @@ import type { SearchKind } from './field-search';
 
 export const resourceIcons: Record<SearchKind, string> = {
   lab: 'north-star',
+  seed: 'north-star',
   concept: 'concept',
   primitive: 'primitive',
   'speaking-guide': 'speaking-guide',

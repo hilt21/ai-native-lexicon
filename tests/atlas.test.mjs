@@ -3,6 +3,10 @@ import test from 'node:test';
 import { readCatalog, validateCatalog } from '../src/domain/content/catalog.mjs';
 import { atlasInputSchema, validateAtlas } from '../src/domain/content/atlas-input.mjs';
 import { resolveCatalog } from '../src/domain/content/localize-catalog.mjs';
+import { translationUnits } from '../src/domain/content/translation-units.mjs';
+import { readFile } from 'node:fs/promises';
+import Ajv from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 
 const catalog = await readCatalog();
 const atlas = catalog.atlases[0].data;
@@ -49,11 +53,31 @@ test('atlas rejects unknown fields, blank cases, repeated and broken references'
   }
 });
 
-test('Chinese atlas binds translated vectors to their original owners', () => {
-  const zh = () => resolveCatalog({ ...catalog, atlases:[{slug:'atlas',data}] },catalog.translations,'zh-CN').atlases[0];
+test('the portable atlas schema accepts the source and rejects malformed IDs', async () => {
+  const ajv = new Ajv();
+  addFormats(ajv);
+  const validate = ajv.compile(JSON.parse(await readFile('schemas/atlas.schema.json','utf8')));
+  assert.ok(validate(atlas), JSON.stringify(validate.errors));
   const data = structuredClone(atlas);
+  data.roles[0].id = 'unknown';
+  assert.equal(validate(data),false);
+});
+
+test('Chinese atlas binds translated vectors to their original owners', () => {
+  const data = structuredClone(atlas);
+  // L2 deliberately removes all overlays before running the unit suite.
+  const overlay = {
+    kind:'atlas', target_id:'atlas', locale:'zh-CN', schema_version:'1.0.0',
+    units:translationUnits('atlas','atlas',data).map(unit => ({
+      path:unit.path, source_fingerprint:unit.sourceFingerprint,
+      translation:Array.isArray(unit.source) ? unit.source.map((_, i) => '测试' + i) : '测试',
+      review_status:'reviewed', reviewed_at:'2026-12-20',
+    })),
+  };
+  const zh = () => resolveCatalog({atlases:[{slug:'atlas',data}]},[overlay],'zh-CN').atlases[0];
+  assert.equal(resolveCatalog(catalog, [], 'zh-CN').atlases[0].coreTranslated,false);
   assert.equal(zh().coreTranslated,true);
-  assert.equal(zh().data.domains[43].name,'电气与电子工程');
+  assert.equal(zh().data.domains[43].name,'测试43');
   data.seeds.reverse();
   assert.equal(zh().units['seeds.question'].status,'stale');
   assert.equal(zh().data.seeds[0].question,atlas.seeds.at(-1).question);

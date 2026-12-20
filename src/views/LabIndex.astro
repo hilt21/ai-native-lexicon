@@ -10,7 +10,7 @@ const intro=ui('Start with an engineering question. Change one condition and see
 ---
 <LocalizedPage frontmatter={{title:'Concept Labs',description:intro,editUrl:false,tableOfContents:false}}>
   <div class="sl-markdown-content lab-index not-content">
-    <p class="eyebrow">{ui('High-Leverage Concepts')}</p>
+    <p class="eyebrow"><a href={localePath('/high-leverage-concepts/',locale)}>{ui('High-Leverage Concepts')} →</a></p>
     <p>{intro}</p>
     <ol>
       {labs.map(({id,data,units})=><li>

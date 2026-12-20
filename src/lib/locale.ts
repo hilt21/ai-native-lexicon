@@ -4,6 +4,10 @@ export { localePath, rootPath, routeLocale, type Locale } from './routes';
 export function uiText(locale: Locale, key: string) { return locale === 'zh-CN' ? (chinese[key] ?? key) : key; }
 export const uiFor = (locale: Locale) => (key: string) => uiText(locale, key);
 const chinese: Record<string, string> = {
+  "Concept Seed": "概念种子",
+  "Engineering problem": "工程问题",
+  "Engineering role": "工程作用",
+  "Domain name": "专业领域",
   "Concept Lab": "跨域实验",
   "Concept Labs": "跨域实验",
   "Try Concept Labs": "试一试跨域实验",

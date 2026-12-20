@@ -1,0 +1,106 @@
+---
+import type { LocalizedAtlas, LocalizedLab } from '../lib/localized-catalog';
+import { routeLocale } from '../lib/locale';
+interface Props { atlas: LocalizedAtlas; labs: LocalizedLab[] }
+const { atlas, labs } = Astro.props;
+const { seeds, trial } = atlas.data;
+const cn = routeLocale(Astro.url) === 'zh-CN';
+const t = (en:string, zh:string) => cn ? zh : en;
+const term = (id:string) => seeds.find(s => s.id===id)!.title;
+const groups = [
+  ['A',t('Problem alone','仅问题')],
+  ['B',t('Add the term','加术语'),trial.term],
+  ['C',t('Add the specification','加规格')],
+  ['D',t('Add both','术语与规格'),trial.term],
+  ['N',t('Negative control','负对照'),trial.control],
+];
+---
+<h2>{t('Does naming the concept help?','说出术语，能改善决策吗？')}</h2>
+<p>{t('Use a fresh session for each prompt. Keep the model, tools, context limit and budget fixed. Repeat, shuffle the answers and hide the group labels before scoring.', '每组使用独立会话，固定模型、工具、上下文上限和预算。重复试验，打乱输出顺序，隐藏组别后评分。')}</p>
+<p>{t('Compare B with A and D with C to isolate naming. Compare C with A to test the specification. The control tests whether a participant can reject an irrelevant term.', '用 B 对 A、D 对 C 观察命名的作用，用 C 对 A 检查完整规格的贡献。负对照检查能否拒绝套用无关术语。')}</p>
+{groups.map(([id,label,seed]) => <details class="trial-group" open={id==='A'}>
+  <summary>{id} · {label}</summary>
+  <div class="trial-prompt">
+    <p lang={atlas.units['trial.prompt'].actualLang}>{trial.prompt}</p>
+    {seed && <p>{t('Consider','请考虑')} <span lang="en">{term(seed)}</span>{t('.','。')}</p>}
+    {['C','D'].includes(id) && <p lang={atlas.units['trial.specification'].actualLang}>{trial.specification}</p>}
+  </div>
+  <button type="button" hidden data-copy>{t('Copy prompt','复制题面')}</button>
+  <span role="status" aria-live="polite"></span>
+</details>)}
+<details>
+  <summary>{t('Scoring guide','盲评参考')}</summary>
+  <p lang={atlas.units['trial.rubric'].actualLang}>{trial.rubric}</p>
+  <p>{t('Reject hard-constraint violations. Record effective decisions, counterexamples, failures, supervision time, cost and denominators. Reserve equivalent unseen tasks for human readers. An unstable result cannot establish an advantage.', '违反硬约束即不合格。记录有效决策、反例、失败原文、监督时间、成本和分母。人类试读另用等难度新题。结果不稳定时不能声称有效。')}</p>
+</details>
+<div class="atlas-review" hidden>
+  <h2>{t('Review sheet','审阅单')}</h2>
+  <p>{t('Download your notes before leaving. They stay in this tab and cannot change published records.', '离开前请下载批注。记录仅留在当前页面，不会更改站点内容或审核状态。')}</p>
+  <form>
+    <label>{t('Item','审阅对象')}
+      <select name="item">
+        {seeds.map(s=><option value={s.id}>{s.id} · {cn?s.zh:s.title}</option>)}
+        {labs.map(l=><option value={'lab/'+l.id}>{t('Lab','实验')} · {cn?l.data.zh:l.data.term}</option>)}
+        {groups.map(([id,label])=><option value={'trial/'+id}>{t('Trial','试验')} · {id} · {label}</option>)}
+      </select>
+    </label>
+    <label>{t('Recommendation','建议')}
+      <select name="decision">{[['keep',t('Keep','保留')],['revise',t('Revise','改写')],['defer',t('Defer','暂缓')],['observation',t('Trial observation','试验观察')]].map(([id,label])=><option value={id}>{label}</option>)}</select>
+    </label>
+    <label>{t('Reason or trial record','理由或试验记录')}<textarea name="reason" required rows="3"></textarea></label>
+    <label>{t('Evidence still needed','待补证据')}<input name="evidence" /></label>
+    <label>{t('Terminology notes','中文定名意见')}<input name="terminology" /></label>
+    <button>{t('Add note','添加批注')}</button>
+  </form>
+  <ol aria-live="polite"></ol>
+  <button type="button" disabled data-download>{t('Download notes','下载批注')} (.json)</button>
+</div>
+<script>
+  const cn = document.documentElement.lang.toLowerCase().startsWith('zh');
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.trial-group [data-copy]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const prompt = button.parentElement!.querySelector<HTMLElement>('.trial-prompt')!;
+      const status = button.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(prompt.innerText);
+        status.textContent = cn ? '已复制' : 'Copied';
+      } catch {
+        status.textContent = cn ? '请手动选择题面复制' : 'Select the prompt to copy manually.';
+      }
+    });
+  }
+  const review = document.querySelector<HTMLElement>('.atlas-review')!;
+  review.hidden = false;
+  const notes: Record<string, FormDataEntryValue>[] = [];
+  const list = review.querySelector('ol')!;
+  const download = review.querySelector<HTMLButtonElement>('[data-download]')!;
+  const form = review.querySelector('form')!;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const note = Object.fromEntries(new FormData(form));
+    if (!String(note.reason).trim()) return;
+    notes.push(note);
+    const row = document.createElement('li');
+    row.textContent = Array.from(form.querySelectorAll('select'),s=>s.selectedOptions[0].text).join(' · ') + ' — ' + note.reason;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = cn ? '移除' : 'Remove';
+    remove.addEventListener('click', () => {
+      notes.splice(notes.indexOf(note), 1);
+      row.remove();
+      download.disabled = !notes.length;
+    });
+    row.append(remove);
+    list.append(row);
+    form.reset();
+    download.disabled = false;
+  });
+  download.addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 2)], {type:'application/json'}));
+    link.download = 'concept-review.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+</script>

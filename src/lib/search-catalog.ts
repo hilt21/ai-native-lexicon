@@ -1,6 +1,6 @@
 import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
 import { localePath, uiFor, type Locale } from './locale';
-import { unitLang, type LocalizedLab, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
+import { unitLang, type LocalizedAtlas, type LocalizedLab, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
 import { mapLink, textLang, taxonomyLang, type SkillMap } from './skill-maps';
 import type { SpeakingCardData } from './speaking-cards';
 import { matchRecords, searchKinds, type SearchField, type SearchRecord } from './field-search';
@@ -12,7 +12,7 @@ interface CatalogSearchRecord extends SearchRecord {
 const field = (label: string, value: string, context = false, lang?: string): SearchField => ({ label, value, context, lang });
 
 /** The field-search projection of validated collections, including reader-only labs. */
-export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[], guides: SpeakingCardData[], maps: SkillMap[], locale: Locale, labs: LocalizedLab[]) {
+export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[], guides: SpeakingCardData[], maps: SkillMap[], locale: Locale, labs: LocalizedLab[], atlas: LocalizedAtlas) {
   const pathWithBase = (path: string) => localePath(path, locale);
   const ui = uiFor(locale);
   const conceptNames = new Map(concepts.map(({ id, data }) => [id, `${id} ${data.term} ${data.zh}`]));
@@ -67,6 +67,25 @@ export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[
         ...(['question', 'mechanism', 'transfer'] as const).map(key => field('Summary', data[key], true, unitLang(lab, key))),
         field('Related concepts', references(data.concepts, conceptNames)),
         field('Linked primitives', references(data.primitives, primitiveNames)),
+      ],
+    });
+  }
+  for (const seed of atlas.data.seeds) {
+    const { domains, roles, paths, labs: transfers } = atlas.data;
+    const targets = transfers.filter(edge => edge.seed === seed.id).map(edge => edge.to);
+    records.push({
+      identity: 'seed:' + seed.id, type: 'seed', title: seed.title, titleLanguage: 'en',
+      href: pathWithBase('/high-leverage-concepts/#' + seed.id),
+      secondary: seed.zh, secondaryParts: [{text: seed.zh, lang:'zh-CN'}, {text:' · ' + seed.id}],
+      summary: seed.question, summaryLanguage: unitLang(atlas, 'seeds.question'),
+      fields: [
+        field('Title', seed.title), field('Identifier', seed.id), field('Aliases', seed.original),
+        field('Chinese name', [seed.zh, ...(seed.also ?? [])].join(' ')),
+        field('Engineering problem', seed.question, true, unitLang(atlas, 'seeds.question')),
+        field('Distinction', seed.distinction, true, unitLang(atlas, 'seeds.distinction')),
+        ...paths.filter(p => p.seeds.includes(seed.id)).map(p => field('Engineering problem', p.question, true, unitLang(atlas, 'paths.question'))),
+        ...domains.filter(d => seed.domains.includes(d.id) || targets.includes(d.id)).map(d => field('Domain name', d.id + ' ' + d.name)),
+        ...roles.filter(r => seed.roles.includes(r.id)).map(r => field('Engineering role', r.id + ' ' + r.name)),
       ],
     });
   }

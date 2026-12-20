@@ -1,0 +1,153 @@
+---
+import LocalizedPage from '../components/LocalizedPage.astro';
+import AtlasTrial from '../components/AtlasTrial.astro';
+import { getLocalizedCatalog } from '../lib/localized-catalog';
+import { localePath, routeLocale, uiFor } from '../lib/locale';
+import '../styles/atlas.css';
+
+const locale = routeLocale(Astro.url);
+const cn = locale === 'zh-CN';
+const ui = uiFor(locale);
+const { atlases, labs, concepts, primitives } = await getLocalizedCatalog(locale);
+const atlas = atlases.find(item => item.id === 'atlas')!;
+const { clusters, domains, priority, roles, seeds, paths, labs: transfers } = atlas.data;
+const lang = (path: string) => atlas.units[path].actualLang;
+const sections = [
+  ['questions', cn ? '工程问题' : 'Problems'], ['domains', cn ? '专业领域' : 'Domains'],
+  ['roles', cn ? '工程作用' : 'Roles'], ['seeds', cn ? '原始种子' : 'Seeds'],
+  ['trial', cn ? '对照试验' : 'Trial'],
+];
+const title = (id: string) => {
+  const seed = seeds.find(s => s.id === id)!;
+  return cn ? seed.zh : seed.title;
+};
+const domainName = (id: string) => domains.find(d => d.id === id)!.name;
+const labTitle = (id: string) => {
+  const lab = labs.find(l => l.id === id)!;
+  return cn ? lab.data.zh : lab.data.term;
+};
+const labPath = (id = '') => localePath('/labs/' + (id ? id + '/' : ''), locale);
+const intro = cn ? '从一个工程问题出发，比较可能的解释，再用反例检验判断。' : 'Start with an engineering problem. Compare possible explanations and test each one against a counterexample.';
+const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设计原则与解释',property:'形式化属性',pitfall:'验证陷阱'} :
+  {mechanism:'Design mechanism',measure:'Perceived measure',principle:'Design principle or explanation',property:'Formal property',pitfall:'Verification pitfall'};
+---
+<LocalizedPage frontmatter={{title:'High-Leverage Concepts',description:intro,editUrl:false,tableOfContents:false}}>
+  <div class="atlas not-content">
+    <p class="atlas-lead">{intro}</p>
+    <div class="atlas-stats">
+      {[[seeds.length,cn?'原始种子':'Seeds'],[clusters.length,cn?'集群':'Clusters'],[domains.length,cn?'专业领域':'Domains'],[roles.length,cn?'工程作用':'Roles']].map(([count,label]) =>
+        <div><b>{count}</b> {label}</div>)}
+    </div>
+    <nav aria-label={ui('High-Leverage Concepts')} class="atlas-nav">
+      {sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}
+    </nav>
+    <section id="questions" tabindex="-1">
+      <h2>{cn?'你遇到了什么问题？':'What happened?'}</h2>
+      {paths.map(path => <article id={path.id} class="atlas-problem">
+        <h3 lang={lang('paths.question')}>{path.question}</h3>
+        <div class="atlas-links">{path.seeds.map(id => <a href={'#'+id}>{title(id)} ↗</a>)}</div>
+        <details>
+          <summary>{cn?'比较判断依据':'Compare the evidence'}</summary>
+          {path.seeds.map(id => {
+            const s = seeds.find(s => s.id === id)!;
+            return <div class="atlas-compare">
+              <strong>{title(id)}</strong>
+              <p lang={lang('seeds.distinction')}>{s.distinction}</p>
+              <p lang={lang('seeds.check')}>{s.check}</p>
+              {transfers.filter(e=>e.seed===id).map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}
+            </div>
+          })}
+        </details>
+      </article>)}
+      <h2><a href={labPath()}>{ui('Concept Labs')} →</a></h2>
+      {transfers.map(e => <p><a href={labPath(e.lab)}>{labTitle(e.lab)}</a> · <span lang={lang('domains.name')}>{[e.from,...(e.via ?? []),e.to].map(domainName).join(' → ')}</span></p>)}
+    </section>
+    <section id="domains" tabindex="-1">
+      <h2>{cn?'从哪里借用机制？':'Where could a mechanism come from?'}</h2>
+      <p>{cn?'领域表示使用场景。P0、P1 是拓展顺序，候选词仅供选题。':'Domains describe use. P0 and P1 indicate expansion priority. Candidate terms are reading leads.'}</p>
+      {Object.entries(priority).map(([tier,ids]) => <div class="atlas-links"><strong>{tier}</strong>{ids.map(id =>
+        <a href={'#'+id} lang={lang('domains.name')}>{domainName(id)}</a>)}</div>)}
+      <div class="atlas-clusters">{clusters.map(c=><a href={'#'+c.id}><small>{c.id}</small> <span lang={lang('clusters.name')}>{c.name}</span></a>)}</div>
+      {clusters.map(c => <div id={c.id}>
+        <h3><small>{c.id}</small> <span lang={lang('clusters.name')}>{c.name}</span></h3>
+        {domains.filter(d => d.cluster===c.id).map(d => {
+          const edges=transfers.filter(e => e.from===d.id || e.to===d.id || e.via?.includes(d.id));
+          const members=seeds.filter(s => s.domains.includes(d.id) || edges.some(e=>e.seed===s.id));
+          return <article id={d.id} class="atlas-domain">
+            <strong><small>{d.id}</small> <span lang={lang('domains.name')}>{d.name}</span></strong>
+            <div>
+              <div class="atlas-links">{members.map(s=><a href={'#'+s.id}>{title(s.id)}</a>)}
+                {edges.map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}</div>
+              <small>{cn?'候选':'Candidates'} · <span lang="en">{d.candidates.join(' · ')}</span></small>
+            </div>
+          </article>
+        })}
+        <a class="atlas-return" href="#domains">{cn?'返回集群索引':'Cluster index'} ↑</a>
+      </div>)}
+    </section>
+    <section id="roles" tabindex="-1">
+      <h2>{cn?'现在需要做哪种判断？':'What decision are you making?'}</h2>
+      {roles.map(r => <article id={r.id}>
+        <h3><small>{r.id}</small> <span lang={lang('roles.name')}>{r.name}</span></h3>
+        <p lang={lang('roles.question')}>{r.question}</p>
+        <div class="atlas-links">{seeds.filter(s=>s.roles.includes(r.id)).map(s=><a href={'#'+s.id}>{title(s.id)} ↗</a>)}</div>
+        <div class="atlas-links">{transfers.filter(e=>e.roles.includes(r.id)).map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}</div>
+      </article>)}
+    </section>
+    <section id="seeds" tabindex="-1">
+      <h2>{cn?'原词与工程用法':'Source terms and engineering uses'}</h2>
+      <p>{cn?'拟新增条目与案例保留在应用资源中。“复用”指向已有的正式定义。':'Proposals and examples are application notes. Reuse links identify existing definitions.'}</p>
+      <div class="atlas-links">{seeds.map(s=><a href={'#'+s.id}>{title(s.id)}</a>)}</div>
+      {seeds.map(s => <article id={s.id} class="atlas-seed">
+        <h3><small>{s.id}</small> <span lang="en">{s.title}</span> <span lang="zh-CN">{s.zh}</span></h3>
+        <small>{cn?'原词':'Original'} · <span lang="en">{s.original}</span> · {types[s.type]}
+          {s.also && <span lang="zh-CN"> · {s.also.join(' / ')}</span>}</small>
+        <p>{s.mapping.kind==='reuse'?<a href={localePath('/concepts/'+s.mapping.concept+'/',locale)}>{cn?'复用正式定义':'Reuse definition'} →</a>:
+          s.mapping.kind==='proposed'?<>{cn?'拟新增':'Proposed'} · <span lang="en">{s.mapping.category}</span></>:cn?'仅作案例':'Case only'}</p>
+        <p><strong lang={lang('seeds.question')}>{s.question}</strong></p>
+        <p lang={lang('seeds.distinction')}>{s.distinction}</p>
+        <div class="atlas-test"><strong>{cn?'怎么检验':'How to test'}</strong><p lang={lang('seeds.check')}>{s.check}</p></div>
+        <div class="atlas-links">
+          {s.domains.map(id=><a href={'#'+id} lang={lang('domains.name')}>{domainName(id)}</a>)}
+          {transfers.filter(e=>e.seed===s.id && !s.domains.includes(e.to)).map(e=>
+            <a href={'#'+e.to}>{cn?'迁移到':'Applied to'} <span lang={lang('domains.name')}>{domainName(e.to)}</span></a>)}
+          {roles.filter(r=>s.roles.includes(r.id)).map(r=><a href={'#'+r.id} lang={lang('roles.name')}>{r.name}</a>)}
+        </div>
+        <div class="atlas-links">{transfers.filter(e=>e.seed===s.id || e.related.includes(s.id)).map(e=>
+          <a href={labPath(e.lab)}>{e.seed===s.id?ui('Concept Lab'):ui('Related experiments')} · {labTitle(e.lab)} →</a>)}</div>
+        <details><summary>{cn?'近邻与证据边界':'Neighbors and evidence limits'}</summary>
+          <div class="atlas-links">
+            {concepts.filter(c=>s.concepts.includes(c.id)).map(c=><a href={localePath('/concepts/'+c.id+'/',locale)}>{cn?c.data.zh:c.data.term}</a>)}
+            {primitives.filter(p=>s.primitives.includes(p.id)).map(p=><a href={localePath('/primitives/'+p.id+'/',locale)}>{cn?p.data.zh:p.data.term}</a>)}
+          </div>
+          <p lang={lang('seeds.evidence')}>{s.evidence}</p>
+          <div class="atlas-links">{s.sources.map((url,i)=><a href={url}>{i+1} · {new URL(url).hostname} ↗</a>)}</div>
+        </details>
+        <a class="atlas-return" href="#seeds">{cn?'返回种子索引':'Seed index'} ↑</a>
+      </article>)}
+      <small lang="en">{atlas.data.source} · {atlas.data.mapping_source}</small>
+    </section>
+    <section id="trial" tabindex="-1"><AtlasTrial atlas={atlas} labs={labs} /></section>
+  </div>
+</LocalizedPage>
+<script>
+  const root = document.querySelector<HTMLElement>('.atlas')!;
+  const sections = Array.from(root.querySelectorAll<HTMLElement>(':scope > section'));
+  function navigate(move: boolean) {
+    const target = document.getElementById(location.hash.slice(1));
+    const active = sections.find(section => section.contains(target)) ?? sections[0];
+    for (const section of sections) section.hidden = section !== active;
+    for (const link of root.querySelectorAll<HTMLAnchorElement>('.atlas-nav a')) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    if (move && target && active.contains(target)) {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  navigate(Boolean(location.hash));
+  window.addEventListener('hashchange', () => navigate(true));
+  window.addEventListener('pageshow', () => navigate(false));
+</script>

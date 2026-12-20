@@ -56,6 +56,7 @@ export function validateAtlas({ atlases = [], concepts, primitives, categories, 
     }
     for (const kind of ['clusters', 'domains', 'roles', 'seeds', 'paths'])
       unique(kind + ' ID', data[kind].map(row => row.id));
+    unique('section anchor', ['questions', 'domains', 'roles', 'seeds', 'trial', ...data.paths.map(path => path.id)]);
     unique('role key', data.roles.map(row => row.key));
     unique('original term', data.seeds.map(row => row.original.toLowerCase()));
     unique('lab', data.labs.map(edge => edge.lab));

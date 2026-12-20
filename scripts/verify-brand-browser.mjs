@@ -209,10 +209,10 @@ export async function verifyBrandBrowser({ browser, page, origin, base, evidence
     } finally { await context.close(); }
   }, { locale: locale || 'en', dpr });
 
-  await check('six resource identities retain search result labels', async () => {
+  await check('resource identities retain search result labels', async () => {
     await page.goto(`${origin}/search/`);
     await settled(page);
-    for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab']) {
+    for (const kind of ['concept', 'primitive', 'speaking-guide', 'skill-map', 'map-node', 'task-journey', 'lab', 'seed']) {
       const result = page.locator(`[data-search-type="${kind}"]`).first();
       assert.ok(await result.count());
       assert.equal(await result.locator('[data-resource-icon]').getAttribute('data-resource-icon'), kind);

@@ -7,9 +7,10 @@ import '../styles/labs.css';
 const locale=routeLocale(Astro.url);
 const ui=uiFor(locale);
 const cn=locale==='zh-CN';
-const {labs, concepts, primitives}=await getLocalizedCatalog(locale);
+const {labs, concepts, primitives, atlases}=await getLocalizedCatalog(locale);
 const lab=labs.find(item=>item.id===Astro.params.slug)!;
 const {id,data,units}=lab;
+const transfer = atlases[0]?.data.labs.find(edge => edge.lab === id);
 const next=labs.find(item=>item.id===data.next);
 const models = import.meta.glob<{examples:(t:(en:string,cn:string)=>string)=>string[][]}>('../labs/*.mjs');
 const model=await models['../labs/'+id+'.mjs']!();
@@ -45,6 +46,7 @@ const path=(slug='')=>localePath('/labs/'+(slug?slug+'/':''),locale);
   <h2>{ui('Source scope')}</h2>
   <p lang={units.scope.actualLang}>{data.scope}</p>
   <div class="lab-links">{data.sources.map(s=><a href={s.url} lang="en">{s.label} ↗</a>)}</div>
+  {transfer && <p><a href={localePath('/high-leverage-concepts/',locale)+'#'+(transfer.seed ?? transfer.from)}>{ui('High-Leverage Concepts')} · {transfer.seed ?? transfer.from} →</a></p>}
   <h2>{ui('Related knowledge')}</h2>
   <div class="lab-links">{links.map(entry=><a href={localePath(entry.path+entry.id+'/',locale)} lang={cn?'zh-CN':'en'}>{cn?entry.data.zh:entry.data.term}</a>)}</div>
   {id==='liveness' && <p>{batchSummary((en:string,zh:string)=>cn?zh:en)}</p>}

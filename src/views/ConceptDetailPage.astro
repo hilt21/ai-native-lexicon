@@ -97,6 +97,9 @@ const linkedSpeakingCards = (await getSpeakingCards()).filter((card) => card.con
     )}
 
     <LabLinks records={catalog.labs} kind="concepts" id={concept.id} />
+    {catalog.atlases.flatMap(a => a.data.seeds).filter(s => s.mapping.kind === 'reuse' && s.mapping.concept === concept.id).map(seed =>
+      <p><a href={pathWithBase('/high-leverage-concepts/#' + seed.id)}>{ui('High-Leverage Concepts')} · {seed.id} →</a></p>
+    )}
     <SpeakingCardLinks cards={linkedSpeakingCards} headingId={`${concept.id}-speaking-cards`} />
 
     <section class="related-section">

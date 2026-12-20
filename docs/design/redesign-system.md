@@ -41,7 +41,7 @@ Single-paragraph map leads use `.map-summary`; `.page-intro` retains its two-chi
 
 ## Search and map interaction
 
-Catalog field search counts unique records across seven kinds, explains matching fields and preserves q/type state on initial render, edits, Clear, history and reload. The full matching/ranking contract is in [exports](../exports.md#catalog-field-search). Header Pagefind searches rendered pages/fragments, preserving native Cmd/Ctrl+K and ordinary punctuation input. Use native search controls rather than a global typing shortcut.
+Catalog field search counts unique records across eight kinds, explains matching fields and preserves q/type state on initial render, edits, Clear, history and reload. The full matching/ranking contract is in [exports](../exports.md#catalog-field-search). Header Pagefind searches rendered pages/fragments, preserving native Cmd/Ctrl+K and ordinary punctuation input. Use native search controls rather than a global typing shortcut.
 
 Skill Map directory controls own the displayed rows, count and empty state, including history restoration. Structure preserves taxonomy order, complete active membership counts and bounded examples of actual directed active-node relations. Journey order expresses guidance. Read [the map contract](skill-map.md) before changing those projections.
 

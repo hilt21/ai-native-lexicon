@@ -11,6 +11,11 @@ export async function pageFragments(root: string, locale: Locale) {
   if (root === '/primitives/') {
     fragments.push(...(await getPrimitives()).map((entry) => entry.id), ...layerRegistry.flatMap((layer) => [layer.anchor, layerHeadingId(layer.anchor)]));
   }
+  if (root === '/high-leverage-concepts/') {
+    const { data } = (await getCollection('atlases')).find(entry => entry.id === 'atlas')!;
+    fragments.push('questions', 'domains', 'roles', 'seeds', 'trial',
+      ...[...data.paths, ...data.clusters, ...data.domains, ...data.roles, ...data.seeds].map(row => row.id));
+  }
   const concept = /^\/concepts\/([^/]+)\/$/.exec(root)?.[1];
   const cards = await getSpeakingCards();
   if (concept) {

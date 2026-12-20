@@ -6,6 +6,7 @@ export const searchKinds = [
   { value: 'map-node', label: 'Map Node' },
   { value: 'task-journey', label: 'Task Journey' },
   { value: 'lab', label: 'Concept Lab' },
+  { value: 'seed', label: 'Concept Seed' },
 ] as const;
 
 export type SearchKind = (typeof searchKinds)[number]['value'];
