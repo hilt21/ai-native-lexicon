@@ -10,7 +10,6 @@ const chinese: Record<string, string> = {
   "Domain name": "专业领域",
   "Concept Lab": "跨域实验",
   "Concept Labs": "跨域实验",
-  "Try Concept Labs": "试一试跨域实验",
   "Related experiments": "相关实验",
   "High-Leverage Concepts": "高杠杆概念",
   "Start with an engineering question. Change one condition and see when your decision reverses.": "从工程问题出发，改变一个条件，看看判断何时逆转。",

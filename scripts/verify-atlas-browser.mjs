@@ -10,7 +10,15 @@ export async function verifyAtlas(browser, origin, evidence) {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     try {
-      await page.goto(base + path, {waitUntil:'domcontentloaded'});
+      await page.goto(base + '/', {waitUntil:'domcontentloaded'});
+      const atlasPath = new URL(base + path).pathname;
+      const labsPath = new URL(base + '/labs/').pathname;
+      assert.equal(await page.locator(`main a[href="${labsPath}"]`).count(), 0);
+      await page.locator(`main a[href="${atlasPath}"]`).click();
+      await page.waitForURL(base + path, {waitUntil:'domcontentloaded'});
+      assert.equal(await page.locator(`nav.sidebar a[href="${atlasPath}"]`).count(), 1);
+      assert.equal(await page.locator(`nav.sidebar a[href="${labsPath}"]`).count(), 0);
+      assert.equal(await page.locator(`.atlas a[href="${labsPath}"]`).count(), 1);
       const link = id => page.locator('.atlas-nav a[href="#' + id + '"]');
       await link('questions').waitFor();
       await page.waitForSelector('.atlas-nav [aria-current]');
