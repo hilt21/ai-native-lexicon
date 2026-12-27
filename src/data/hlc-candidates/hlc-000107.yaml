@@ -1,0 +1,6 @@
+id: HLC-000107
+term: Stock and Flow
+domains:
+  - D39
+sources:
+  - handoff: D39

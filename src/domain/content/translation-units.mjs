@@ -25,6 +25,8 @@ export function translationUnits(kind, target_id, data) {
     }
     for (const field of ['prompt', 'specification', 'rubric']) add('trial.' + field, data.trial[field], data.trial);
   } else if (kind === 'lab') {
+    for (const path of ['principle', 'check', 'counterexample']) add(path, data[path]);
+    add('followups', data.followups, data.scenes.slice(1));
     for (const path of ['question','transfer','mechanism','example','boundary','scope','scenes']) {
       add(path, data[path], path === 'scope' ? data.sources : path === 'scenes' ? data.scenes : null);
     }

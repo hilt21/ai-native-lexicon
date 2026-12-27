@@ -41,3 +41,25 @@ units:
     source_fingerprint: sha256:21d647a9b88932823d33b024f273e876728a6ae5e6e33120b8946940aa5981ca
     review_status: reviewed
     reviewed_at: 2026-12-20
+  - path: principle
+    translation: 实查集合为空时，“每个实查任务都按时结束”找不到反例。先问清检查原本应当覆盖哪些任务。
+    source_fingerprint: sha256:29e632f816a534a2bda6bf93827c8b78ba88ac91c396a085ccca124117486d7e
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: check
+    translation: 用独立接单记录逐一核对，每个 ID 应恰好被查一次。再分别统计按时终止和有效交付。即使总数一致，也要查重。
+    source_fingerprint: sha256:6d55e8ce7ee2532e15f3ae511daa1ceb4f2842634e7bf86c40f6858fb77d0cdf
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: counterexample
+    translation: 九项已结束的任务可以全部通过，T10 却被漏掉。这里样本非空，问题在于覆盖不全。改用空集扫描，才能看到全称判断因空集而成立。
+    source_fingerprint: sha256:cccf89f9937e3292e8f9bddad819c0b4e6b067ddc12f6ac15ca77baee1f96c91
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: followups
+    translation:
+      - 九项结果全部通过，哪张接单回执没有对应的结果？
+      - 十项接单中，多少项按时终止，多少项完成交付？
+    source_fingerprint: sha256:89454fb4ee8d2b1c19d7f2e31b31bccf1bc94816fb82d3150fefa15c033a63b5
+    review_status: reviewed
+    reviewed_at: 2026-12-26

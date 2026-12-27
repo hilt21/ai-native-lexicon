@@ -10,9 +10,11 @@ import { speakingCardInputSchema } from '../src/domain/content/speaking-card-inp
 import { skillMapInputSchema, skillMapNodeInputSchema, skillMapJourneyInputSchema, skillMapRelationsInputSchema } from '../src/domain/content/skill-map-input.mjs';
 
 import { atlasInputSchema } from '../src/domain/content/atlas-input.mjs';
+import { candidateInputSchema } from '../src/domain/content/candidate-input.mjs';
 import { labInputSchema } from '../src/domain/content/lab-input.mjs';
 
 const contracts = {
+  'hlc-candidate': { schema: candidateInputSchema, title: 'High-Leverage Concept Candidate' },
   atlas: { schema: atlasInputSchema, title: 'High-Leverage Concepts' },
   lab: { schema: labInputSchema, title: 'Concept Lab' },
   'skill-map-translation': { schema: skillMapTranslationInputSchema, title: 'Skill Map prose translation' },

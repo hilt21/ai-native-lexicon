@@ -21,3 +21,9 @@ sources:
     url: https://lamport.azurewebsites.net/tla/book-21-07-04.pdf
   - label: Oracle
     url: https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html
+principle: For each accepted job, name the event that must eventually occur and the conditions that allow it. A worker can stay busy while one job makes no progress.
+check: Follow one job ID across restarts. Compare the remaining budget before each call and after recovery. If the budget survives, look for a blocked dependency or a missing recovery step.
+counterexample: When all three calls fail, a durable budget ends the job in failure. The job terminates, yet nothing is delivered. A delivery requirement needs its own check.
+followups:
+  - If nobody approves the request, how many seconds will it wait?
+  - The receipt was lost. How many writes actually took effect?

@@ -1,0 +1,6 @@
+id: HLC-000028
+term: Separation of Concerns
+domains:
+  - D12
+sources:
+  - handoff: D12

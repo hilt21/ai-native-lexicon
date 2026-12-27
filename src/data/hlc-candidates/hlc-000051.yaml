@@ -1,0 +1,6 @@
+id: HLC-000051
+term: Preemption
+domains:
+  - D21
+sources:
+  - handoff: D21

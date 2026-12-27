@@ -1,0 +1,6 @@
+id: HLC-000121
+term: Derating
+domains:
+  - D44
+sources:
+  - handoff: D44

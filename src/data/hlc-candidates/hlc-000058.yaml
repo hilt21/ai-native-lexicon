@@ -1,0 +1,6 @@
+id: HLC-000058
+term: Locality
+domains:
+  - D23
+sources:
+  - handoff: D23

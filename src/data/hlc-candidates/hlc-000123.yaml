@@ -1,0 +1,6 @@
+id: HLC-000123
+term: Process Capability
+domains:
+  - D45
+sources:
+  - handoff: D45

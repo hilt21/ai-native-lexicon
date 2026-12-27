@@ -1,0 +1,6 @@
+id: HLC-000106
+term: Time Delay
+domains:
+  - D39
+sources:
+  - handoff: D39

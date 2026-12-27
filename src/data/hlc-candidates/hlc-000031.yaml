@@ -1,0 +1,6 @@
+id: HLC-000031
+term: Low Coupling
+domains:
+  - D13
+sources:
+  - handoff: D13

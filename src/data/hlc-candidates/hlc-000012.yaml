@@ -1,0 +1,6 @@
+id: HLC-000012
+term: Situation Awareness
+domains:
+  - D05
+sources:
+  - handoff: D05

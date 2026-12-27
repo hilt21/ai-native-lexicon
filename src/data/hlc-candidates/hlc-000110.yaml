@@ -1,0 +1,6 @@
+id: HLC-000110
+term: Filtering
+domains:
+  - D40
+sources:
+  - handoff: D40

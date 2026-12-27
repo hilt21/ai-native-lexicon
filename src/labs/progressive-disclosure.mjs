@@ -25,9 +25,7 @@ export function examples(t) {
     ][i],
   ]);
 }
-export function mount({ i, t, stage, side, get, write, result, check, button }) {
-  let path = i === 1 ? [1, 0] : [0],
-    ran = false;
+export function mount({ i, restore, save, t, stage, side, get, write, result, check, button }) {
   const names = [
     t('Local compatibility · read only', '本地兼容性 · 只读'),
     t('Remote repair · sends data', '远端修复 · 外发'),
@@ -56,7 +54,10 @@ export function mount({ i, t, stage, side, get, write, result, check, button }) 
       .join('');
   get('full').innerHTML = meter([0, 1, 2]);
   get('run').className = 'primary';
+  const initial = restore({order: i === 1 ? '10' : '0', ran: 0});
+  let path = [...initial.order].map(Number), ran = Boolean(initial.ran);
   function render() {
+    save({order: path.join(''), ran: Number(ran)});
     const policy = get('policy').checked,
       evidence = get('evidence').checked;
     const { total, status, first } = plan(path, policy, evidence);

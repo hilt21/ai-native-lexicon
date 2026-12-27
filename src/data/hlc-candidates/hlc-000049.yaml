@@ -1,0 +1,6 @@
+id: HLC-000049
+term: Serializability
+domains:
+  - D20
+sources:
+  - handoff: D20

@@ -1,0 +1,6 @@
+id: HLC-000076
+term: Zero Trust
+domains:
+  - D29
+sources:
+  - handoff: D29

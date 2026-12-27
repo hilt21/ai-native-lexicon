@@ -13,7 +13,8 @@ export async function pageFragments(root: string, locale: Locale) {
   }
   if (root === '/high-leverage-concepts/') {
     const { data } = (await getCollection('atlases')).find(entry => entry.id === 'atlas')!;
-    fragments.push('questions', 'domains', 'roles', 'seeds', 'trial',
+    fragments.push('candidates', 'questions', 'domains', 'roles', 'seeds', 'trial',
+      ...(await getCollection('hlcCandidates')).map(entry => entry.data.id),
       ...[...data.paths, ...data.clusters, ...data.domains, ...data.roles, ...data.seeds].map(row => row.id));
   }
   const concept = /^\/concepts\/([^/]+)\/$/.exec(root)?.[1];

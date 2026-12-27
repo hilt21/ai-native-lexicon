@@ -71,7 +71,7 @@ export function examples(t) {
       ),
   );
 }
-export function mount({ i, t, stage, side, get, number, write, result, range, check, select, button }) {
+export function mount({ i, restore, save, t, stage, side, get, number, write, result, range, check, select, button }) {
   const words = {
     accepted: t('Start', '接单'),
     stopped: t('Stop', '停止'),
@@ -91,8 +91,7 @@ export function mount({ i, t, stage, side, get, number, write, result, range, ch
     reuse: t('Reuse', '复用'),
     unknown: t('Unknown', '未知'),
   };
-  let step = [4, 3, 5][i],
-    timer;
+  let timer;
   stage.innerHTML =
     '<b>T' +
     (17 + i) +
@@ -117,12 +116,14 @@ export function mount({ i, t, stage, side, get, number, write, result, range, ch
     check('effect', t('Original write took effect', '首次写入已生效'), true) +
       check('known', t('Can verify operation ID', '可按操作标识核对')),
   ][i];
+  let { step } = restore({step: [4, 3, 5][i]});
   const stop = () => {
     clearInterval(timer);
     timer = undefined;
     write('play', t('▶ Play', '▶ 回放'));
   };
   function render() {
+    save({step});
     const options =
       i === 0
         ? { limit: number('limit'), restart: get('restart').checked, keep: get('keep').checked }
@@ -191,7 +192,8 @@ export function mount({ i, t, stage, side, get, number, write, result, range, ch
                     'External outcome unknown. Stop and request review.',
                     '外部效果未知，停止重发并转人工复核。',
                   ));
-    result(t('Step ', '步骤 ') + step + ' · ' + a.value + ' → ' + b.value, why);
+    const unit = [t('attempts', '尝试次数'), t('seconds waited', '等待秒数'), t('writes', '实际写入次数')][i];
+    result(t('Step ', '步骤 ') + step + ' · ' + unit + ' ' + a.value + ' → ' + b.value, why);
     get('prev').disabled = step === 0;
     get('next').disabled = step === 5;
   }

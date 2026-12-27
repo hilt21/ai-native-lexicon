@@ -1,0 +1,6 @@
+id: HLC-000087
+term: Context Compaction
+domains:
+  - D33
+sources:
+  - handoff: D33

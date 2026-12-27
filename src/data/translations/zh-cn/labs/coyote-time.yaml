@@ -41,3 +41,25 @@ units:
     source_fingerprint: sha256:4eea66b91d8ba588113825e9bd363a6cd98e1381764c70d7409cf2a72bd5bd25
     review_status: reviewed
     reviewed_at: 2026-12-20
+  - path: principle
+    translation: 短暂的宽容窗口为迟到的操作保留刚刚有效的目标。输入缓冲则保存提前到达的操作，等到目标可用时再处理。
+    source_fingerprint: sha256:73bc9c2fd25f2bd8edf51d849c1e0d644ea1e73ffff7723c8c1323817ffd5641
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: check
+    translation: 窗口设为 100 毫秒，比较第 99 毫秒和第 100 毫秒的按键结果。再把撤权事件移到与按键完全相同的时刻。
+    source_fingerprint: sha256:d94f9e0735ff71b818e4a2efc736dd44bd02176bfc6fc8fb9ba6700e5895d46a
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: counterexample
+    translation: 第 20 毫秒撤权，同一时刻按键也必须让 A 保持关闭，即使窗口还剩 80 毫秒。时间上的宽容不能延长权限。
+    source_fingerprint: sha256:308baf2202c4f15e5b16e27a01899dac9daf646a6fd65c09696bd7479ca1a63b
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: followups
+    translation:
+      - 按键前目标已切换为 B，应该打开哪张预览？
+      - 撤权和按键同时发生，还能打开 A 吗？
+    source_fingerprint: sha256:516a057ff2a78ce9b96a34740c5c95df9495130e673ebb903179caec3f605445
+    review_status: reviewed
+    reviewed_at: 2026-12-26

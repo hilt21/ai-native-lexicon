@@ -1,0 +1,6 @@
+id: HLC-000065
+term: Fault Tolerance
+domains:
+  - D26
+sources:
+  - handoff: D26

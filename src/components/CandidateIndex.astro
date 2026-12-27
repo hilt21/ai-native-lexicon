@@ -1,0 +1,144 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getLocalizedCatalog, type LocalizedAtlas, type LocalizedLab } from '../lib/localized-catalog';
+import { localePath, type Locale } from '../lib/locale';
+import { candidateNames, problemAliases } from '../domain/content/candidate-input.mjs';
+import { pathWithBase } from '../lib/routes';
+import { challengeQuery } from '../domain/content/lab-scenarios.mjs';
+
+interface Props {
+  atlas: LocalizedAtlas;
+  labs: LocalizedLab[];
+  candidates: CollectionEntry<'hlcCandidates'>['data'][];
+  locale: Locale;
+}
+const { atlas, labs, candidates, locale } = Astro.props;
+const cn = locale === 'zh-CN';
+// Both reading languages remain searchable when a reader switches locale.
+const alternate = await getLocalizedCatalog(cn ? 'en' : 'zh-CN');
+const other = alternate.atlases.find(entry => entry.id === atlas.id)!.data;
+const { domains, clusters, roles, seeds, labs: transfers } = atlas.data;
+const domainLang = atlas.units['domains.name'].actualLang;
+const roleLang = atlas.units['roles.name'].actualLang;
+const otherLabels = new Map([...other.domains, ...other.clusters, ...other.roles].map(r=>[r.id, r.name]));
+const problems = atlas.data.paths.map(path => ({
+  ...path,
+  terms: [path.question, other.paths.find(p=>p.id===path.id)?.question,
+    ...problemAliases(path.id)].join(' '),
+}));
+const rows = candidates.map(item => {
+  const seed = seeds.find(s => s.id === item.seed);
+  const lab = labs.find(l => l.id === item.lab);
+  const transfer = transfers.find(t => t.lab === item.lab);
+  const fields = domains.filter(d => item.domains.includes(d.id));
+  const route = transfer ? [transfer.from, ...transfer.via ?? [], transfer.to] : [];
+  const uses = roles.filter(r => item.roles?.includes(r.id) || seed?.roles.includes(r.id) || transfer?.roles.includes(r.id));
+  const areas = domains.filter(d => item.domains.includes(d.id) || seed?.domains.includes(d.id) || route.includes(d.id));
+  const groups = clusters.filter(c => areas.some(d => d.cluster === c.id));
+  const names = candidateNames(item, seed, lab?.data);
+  const question = lab?.data.question ?? seed?.question;
+  const otherLab = alternate.labs.find(l=>l.id === item.lab);
+  const terms = [item.id, ...names, item.seed, item.sense, question, seed?.question,
+    other.seeds.find(s=>s.id === item.seed)?.question, otherLab?.data.question,
+    ...lab?.data.followups ?? [], ...otherLab?.data.followups ?? [],
+    ...[...areas, ...groups, ...uses].flatMap(r => [r.id, r.name, otherLabels.get(r.id)])];
+  const kinds = [lab && 'lab', seed && 'seed', !seed && !lab && 'only'].filter(Boolean);
+  return { item, seed, lab, fields, areas, groups, uses, route, kinds, terms, question, rank: lab ? 0 : seed ? 1 : 2 };
+}).sort((a,b) => a.rank - b.rank);
+const filters = [
+  ['', cn?'全部':'All'], ['lab', cn?'有实验':'Labs'], ['seed', cn?'有种子':'Seeds'], ['only', cn?'仅登记':'Listed'],
+];
+---
+<div class="candidate-controls" hidden role="search" aria-label={cn?'查找候选概念':'Find a candidate'}>
+  <div class="candidate-fields">
+    <label>{cn?'名称、问题或编号':'Name, question or ID'}
+      <input type="search" name="q" autocomplete="off" placeholder={cn?'试试「迟滞」或 Hysteresis':'Try Hysteresis or a candidate ID'} />
+    </label>
+    <label>{cn?'集群或领域':'Cluster or domain'}
+      <select name="area">
+        <option value="">{cn?'全部领域':'All domains'}</option>
+        {clusters.map(c => <optgroup label={c.name}>
+          <option value={c.id} lang={atlas.units['clusters.name'].actualLang}>{c.id} · {c.name}</option>
+          {domains.filter(d=>d.cluster===c.id).map(d => <option value={d.id} lang={domainLang}>{d.id} · {d.name}</option>)}
+        </optgroup>)}
+      </select>
+    </label>
+    <label>{cn?'工程作用':'Engineering role'}
+      <select name="role">
+        <option value="">{cn?'全部作用':'All roles'}</option>
+        {roles.map(r=><option value={r.id} lang={roleLang}>{r.id} · {r.name}</option>)}
+      </select>
+    </label>
+  </div>
+  <div class="candidate-kinds" role="group" aria-label={cn?'可用内容':'Available content'}>
+    {filters.map(([value,label]) => <button type="button" value={value} aria-pressed={value === ''}>
+      {label} <span>{rows.filter(row=>!value || row.kinds.includes(value)).length}</span>
+    </button>)}
+  </div>
+</div>
+<div class="candidate-count">
+  <small role="status">{cn ? <><span>{rows.length}</span> 项候选 · 实验与种子可重叠</> : <><span>{rows.length}</span> candidates · Labs and seeds can overlap</>}</small>
+  <button type="button" data-clear hidden>{cn?'清除筛选':'Clear filters'}</button>
+  <a class="atlas-return" type="application/json" href={pathWithBase('/high-leverage-concepts.json')}
+    aria-label={cn?'全部应用资源数据 · JSON':'All application data · JSON'}>JSON ↗</a>
+</div>
+<p class="candidate-empty" hidden>{cn?'没有匹配项。试试英文原词，或放宽领域和作用限制。':'No matches. Try the original term or broaden the filters.'}</p>
+{problems.map(problem => <p class="candidate-problem" hidden data-pagefind-ignore
+  data-seeds={problem.seeds.join(' ')} data-terms={problem.terms}>
+  {cn?'相关问题':'Related problem'} · <a href={'#'+problem.id} lang={atlas.units['paths.question'].actualLang}>{problem.question}</a>
+</p>)}
+{rows.map(({ item, seed, lab, fields, areas, groups, uses, route, terms, kinds, question }) => (
+  <details id={item.id} class="candidate" data-seed={item.seed} data-terms={terms.join(' ')} data-kinds={kinds.join(' ')}
+    data-areas={[...areas,...groups].map(d=>d.id).join(' ')} data-roles={uses.map(r=>r.id).join(' ')}>
+    <summary>
+      <span class="candidate-heading">
+        <span class="candidate-name">
+          <strong lang="en">{item.term}</strong>
+          {(seed || lab) && <span lang="zh-CN">{seed?.zh ?? lab?.data.zh}</span>}
+          {item.sense && <small lang="en">{item.sense}</small>}
+        </span>
+        {question && <span class="candidate-question" lang={lab?.units.question.actualLang ?? atlas.units['seeds.question'].actualLang}>{question}</span>}
+        <small class="candidate-meta"><span>{item.id}</span> · <span lang={domainLang}>{fields.map(d=>d.name).join(' / ')}</span></small>
+      </span>
+      <span class="candidate-actions">
+        {seed && <a href={'#'+seed.id} aria-label={`${cn?'解读':'Seed'} ${seed.id} · ${item.term}`}>{cn?'解读':'Seed'} {seed.id}</a>}
+        {lab && <a class="candidate-lab" href={localePath('/labs/'+lab.id+'/',locale)} aria-label={(cn?'做实验':'Open lab')+' · '+item.term}>{cn?'做实验':'Open lab'} →</a>}
+        {!seed && !lab && <small>{cn?'仅登记':'Name only'}</small>}
+      </span>
+    </summary>
+    <div class="candidate-detail">
+      {lab ? <>
+        <p class="candidate-principle" lang={lab.units.principle.actualLang}>{lab.data.principle}</p>
+        <div class="candidate-decision">
+          <div><strong>{cn?'先查什么':'What to check'}</strong>
+            <p lang={lab.units.check.actualLang}>{lab.data.check}</p>
+          </div>
+          <div><strong>{cn?'反例 · 默认参数':'Counterexample · defaults'}</strong>
+            <p lang={lab.units.counterexample.actualLang}>{lab.data.counterexample}</p>
+            <a href={localePath('/labs/'+lab.id+'/',locale)+challengeQuery(lab.id)}>{cn?'复现反例':'Reproduce counterexample'} →</a>
+          </div>
+        </div>
+        <details class="candidate-evidence">
+          <summary>{cn?'适用边界与依据':'Limits and sources'}</summary>
+          <p lang={lab.units.boundary.actualLang}>{lab.data.boundary}</p>
+          <p lang={lab.units.scope.actualLang}>{lab.data.scope}</p>
+          <div class="atlas-links">{lab.data.sources.map(s=><a href={s.url} lang="en">{s.label} ↗</a>)}</div>
+        </details>
+      </> : seed && <>
+        <p lang={atlas.units['seeds.distinction'].actualLang}>{seed.distinction}</p>
+        <strong>{cn?'先查什么':'What to check'}</strong>
+        <p lang={atlas.units['seeds.check'].actualLang}>{seed.check}</p>
+      </>}
+      {item.aliases && <p>{cn?'别名':'Aliases'} · {item.aliases.join(' / ')}</p>}
+      <div class="atlas-links">{cn?'关联领域':'Domains'}{areas.map(d=><a href={'#'+d.id} lang={domainLang}>{d.name}</a>)}</div>
+      {route.length > 0 && <div>{cn?'实验路径':'Lab path'} · <span lang={domainLang}>{route.map(id=>domains.find(d=>d.id===id)!.name).join(' → ')}</span></div>}
+      {uses.length > 0 && <div class="atlas-links">{cn?'工程作用':'Roles'}{uses.map(r=><a href={'#'+r.id} lang={roleLang}>{r.name}</a>)}</div>}
+      {item.sources.map(source => <div><small>{cn?'收录来源':'Listed from'} · {'handoff' in source ?
+        <span lang="en">{atlas.data.source} · {source.handoff}</span> : <>{source.title} · {source.locator}</>}</small></div>)}
+      <a class="atlas-return" href={'#'+item.id}>{cn?'定位此项':'Link to entry'} ↗</a>
+    </div>
+  </details>
+))}
+<div class="atlas-links">
+  <a class="atlas-return" href="#candidates">{cn?'返回概念索引':'Back to index'} ↑</a>
+</div>

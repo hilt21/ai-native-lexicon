@@ -1,0 +1,6 @@
+id: HLC-000048
+term: ACID
+domains:
+  - D20
+sources:
+  - handoff: D20

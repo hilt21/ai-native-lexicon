@@ -1,0 +1,6 @@
+id: HLC-000067
+term: Common Cause Failure
+domains:
+  - D26
+sources:
+  - handoff: D26

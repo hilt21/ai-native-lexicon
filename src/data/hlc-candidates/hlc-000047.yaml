@@ -1,0 +1,6 @@
+id: HLC-000047
+term: Starvation
+domains:
+  - D19
+sources:
+  - handoff: D19

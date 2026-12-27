@@ -1,0 +1,8 @@
+id: HLC-000001
+term: Coyote Time
+domains:
+  - D01
+sources:
+  - handoff: D01
+seed: S01
+lab: coyote-time

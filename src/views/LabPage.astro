@@ -1,5 +1,7 @@
 ---
 import LocalizedPage from '../components/LocalizedPage.astro';
+import { getCollection } from 'astro:content';
+import { scenarios, version } from '../domain/content/lab-scenarios.mjs';
 import { getLocalizedCatalog } from '../lib/localized-catalog';
 import { localePath, routeLocale, uiFor } from '../lib/locale';
 import {batchSummary} from '../labs/batch.mjs';
@@ -10,9 +12,12 @@ const cn=locale==='zh-CN';
 const {labs, concepts, primitives, atlases}=await getLocalizedCatalog(locale);
 const lab=labs.find(item=>item.id===Astro.params.slug)!;
 const {id,data,units}=lab;
+const candidate=(await getCollection('hlcCandidates')).find(row=>row.data.lab===id)?.data;
+const scene = scenarios[id as keyof typeof scenarios];
 const transfer = atlases[0]?.data.labs.find(edge => edge.lab === id);
+const origins = atlases[0]?.data.paths.filter(p => transfer?.seed && p.seeds.includes(transfer.seed)) ?? [];
 const next=labs.find(item=>item.id===data.next);
-const models = import.meta.glob<{examples:(t:(en:string,cn:string)=>string)=>string[][]}>('../labs/*.mjs');
+const models = import.meta.glob<{examples:(t:(en:string,cn:string)=>string)=>string[][]}>(['../labs/*.mjs','!../labs/controls.mjs','!../labs/batch.mjs']);
 const model=await models['../labs/'+id+'.mjs']!();
 if (!model.examples) throw new Error('Missing lab model: '+id);
 const rows=model.examples((en,zh)=>cn?zh:en);
@@ -21,25 +26,46 @@ const path=(slug='')=>localePath('/labs/'+(slug?slug+'/':''),locale);
 ---
 <LocalizedPage frontmatter={{title:data.term,description:data.question,editUrl:false,tableOfContents:false}}>
  <article class="labs not-content">
-  <div class="lab-line"><strong lang="zh-CN">{data.zh}</strong><a href={path()}>← {ui('Concept Labs')}</a></div>
-  <p class="lab-question" lang={units.question.actualLang}>{data.question}</p>
+  <div class="lab-line"><strong lang="zh-CN">{data.zh}</strong>
+    {candidate && <a href={localePath('/high-leverage-concepts/',locale)+'#'+candidate.id}>← {cn?'概念索引':'Index'} · {candidate.id}</a>}
+  </div>
+  <p class="lab-principle" lang={units.principle.actualLang}>{data.principle}</p>
   <small>{ui('Teaching simulation')} · <span lang={units.transfer.actualLang}>{data.transfer}</span></small>
+  {[data.question,...data.followups].map((question,i)=><p class="lab-question" data-prompt={i} hidden={i!==0} lang={i ? units.followups.actualLang : units.question.actualLang}>{question}</p>)}
   <div data-lab={id} data-locale={locale} hidden data-pagefind-ignore>
+   {origins.map(problem=><a hidden data-origin={problem.id} href={localePath('/high-leverage-concepts/',locale)+'#'+problem.id}>
+    ← {cn?'返回问题':'Back to problem'} · <span lang={atlases[0].units['paths.question'].actualLang}>{problem.question}</span>
+   </a>)}
    <div class="lab-tabs">
     {data.scenes.map((name,i)=><button data-scene={i} lang={units.scenes.actualLang}><span>{name}</span></button>)}
     <button id="lab-reset">↺ {cn?'重置':'Reset'}</button>
    </div>
+   <div class="lab-line lab-share">
+    <small>{cn?'教学模型':'Teaching model'} v{version}</small>
+    <button type="button" id="lab-share">{cn?'复制当前实验链接':'Copy experiment link'}</button>
+   </div>
+   <small id="lab-notice" role="status"></small>
    <div class="lab-desk">
     <div class="lab-stage"></div>
     <div class="lab-controls"></div>
     <div class="lab-report" role="status" aria-atomic="true"><strong id="lab-result"></strong><span id="lab-detail"></span></div>
    </div>
+   <button type="button" id="lab-challenge">{cn?'复现反例':'Reproduce counterexample'} · <span lang={units.scenes.actualLang}>{data.scenes[scene.keys.indexOf(scene.challenge)]}</span> ↗</button>
   </div>
+  <h2>{cn?'先查什么':'What to check'}</h2>
+  <p lang={units.check.actualLang}>{data.check}</p>
+  <div class="lab-counter">
+    <strong>{cn?'反例 · 默认参数':'Counterexample · default settings'}</strong>
+    <p lang={units.counterexample.actualLang}>{data.counterexample}</p>
+  </div>
+  <h2>{cn?'跨域迁移':'How the mechanism transfers'}</h2>
   <p lang={units.mechanism.actualLang}>{data.mechanism}</p>
   <details open>
    <summary>{ui('Worked examples')}{id === 'hysteresis' && <> · {ui('Compare switching costs and recovery lag')}</>}</summary>
    <p lang={units.example.actualLang}>{data.example}</p>
-   <ol>{rows.map((row,i)=><li><strong lang={units.scenes.actualLang}>{data.scenes[i]}</strong>{row.map(line=><div>{line}</div>)}</li>)}</ol>
+   <ol>{rows.map((row,i)=><li><strong lang={units.scenes.actualLang}>{data.scenes[i]}</strong>
+    <div lang={i ? units.followups.actualLang : units.question.actualLang}>{i ? data.followups[i-1] : data.question}</div>
+    {row.map(line=><div>{line}</div>)}</li>)}</ol>
   </details>
   <h2>{ui('When to reconsider')}</h2>
   <p lang={units.boundary.actualLang}>{data.boundary}</p>
@@ -56,7 +82,7 @@ const path=(slug='')=>localePath('/labs/'+(slug?slug+'/':''),locale);
 </LocalizedPage>
 <script>
  import {start} from '../labs/controls.mjs';
- const engines=import.meta.glob<{mount: Parameters<typeof start>[1]}>('../labs/*.mjs');
+ const engines=import.meta.glob<{mount: Parameters<typeof start>[1]}>(['../labs/*.mjs','!../labs/controls.mjs','!../labs/batch.mjs']);
  const root=document.querySelector<HTMLElement>('[data-lab]');
  if(root){
    const load=engines['../labs/'+root.dataset.lab+'.mjs'];

@@ -1,0 +1,6 @@
+id: HLC-000036
+term: Aggregate
+domains:
+  - D15
+sources:
+  - handoff: D15

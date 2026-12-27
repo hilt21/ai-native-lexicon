@@ -19,3 +19,9 @@ next: hysteresis
 sources:
   - label: Beer et al.
     url: https://research.ibm.com/publications/efficient-detection-of-vacuity-in-temporal-model-checking
+principle: “Every scanned job finished on time” has no counterexample if the scan returns nothing. The first question is which jobs the scan was required to include.
+check: Match every independent receipt to exactly one scanned ID. Only then count timely endings and deliveries separately. Look for a duplicate even if the totals agree.
+counterexample: Nine finished jobs can all pass while T10 is missing. That is a coverage error with a nonempty sample. Select the empty scan to see a universal claim hold vacuously.
+followups:
+  - Which receipt is missing from the nine passing results?
+  - Of all ten accepted jobs, how many ended on time and how many delivered?

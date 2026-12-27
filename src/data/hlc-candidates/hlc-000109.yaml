@@ -1,0 +1,6 @@
+id: HLC-000109
+term: Signal-to-Noise Ratio
+domains:
+  - D40
+sources:
+  - handoff: D40

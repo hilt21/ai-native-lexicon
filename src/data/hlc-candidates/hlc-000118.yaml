@@ -1,0 +1,6 @@
+id: HLC-000118
+term: Stress Concentration
+domains:
+  - D43
+sources:
+  - handoff: D43

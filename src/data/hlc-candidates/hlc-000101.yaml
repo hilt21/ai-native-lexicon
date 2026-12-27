@@ -1,0 +1,6 @@
+id: HLC-000101
+term: Trade Study
+domains:
+  - D37
+sources:
+  - handoff: D37

@@ -1,0 +1,7 @@
+id: HLC-000016
+term: Impact Frame
+domains:
+  - D06
+sources:
+  - handoff: D06
+seed: S03

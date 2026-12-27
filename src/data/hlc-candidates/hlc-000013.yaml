@@ -1,0 +1,6 @@
+id: HLC-000013
+term: Poka-Yoke
+domains:
+  - D05
+sources:
+  - handoff: D05

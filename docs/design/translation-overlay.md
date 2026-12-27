@@ -29,12 +29,12 @@ Each supplied unit has a unique `path`, nonblank `translation`, `source_fingerpr
 | --- | --- | --- |
 | Concept | `summary`, `definition`, `why_it_matters`, `when_to_use`, `anti_pattern` | `examples.context`, `examples.example`, `distinguish_from.distinction` |
 | Primitive | `summary`, `scope`, `usage`, `composition.pattern`, `composition.example`, `distinctions`, `ownership.rationale`, `priority.scope`, `priority.rationale` | `definitions.name`, `definitions.text`, `considerations` |
-| Concept Lab | `question`, `transfer`, `mechanism`, `example`, `boundary`, `scope` | `scenes` |
+| Concept Lab | `question`, `principle`, `check`, `counterexample`, `transfer`, `mechanism`, `example`, `boundary`, `scope` | `scenes`, `followups` |
 | Speaking Guide | `title`, `coreIdea`, `discussionQuestion`, `endingLabel`, `ending` | `keyLines`, `realCase` |
 | Category | `label`, `description`, `question` | None |
 | Layer | `label` | None |
 
-Vectors cover the entire corresponding canonical array in canonical order. Primitive definition vectors contain **only inline branches**, in owner order; `{ concept: ... }` branches consume no vector element. Referenced definitions always reuse the referenced Concept's resolved definition and actual language. Category/layer `label` is display-only and leaves canonical `name` untouched.
+Vectors cover the entire corresponding canonical array in canonical order. A Lab uses its existing `question` for the first scene. The two `followups` are bound to the second and third scene labels in order. A change to a Lab's `check` affects only that translation unit. The Lab's core publication fields are unchanged. Primitive definition vectors contain **only inline branches**, in owner order; `{ concept: ... }` branches consume no vector element. Referenced definitions always reuse the referenced Concept's resolved definition and actual language. Category/layer `label` is display-only and leaves canonical `name` untouched.
 
 There are no indexed translation paths. Identity fields, English/Chinese term names, aliases, relationship targets, sources, evidence states, ownership kind and priority level cannot be overridden. In particular `examples.0.context`, `definitions.concept`, `definitions.0.text`, `category`, `layer`, `term`, `zh` and `sources.0.title` are unsupported.
 

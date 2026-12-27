@@ -1,0 +1,6 @@
+id: HLC-000070
+term: Safety Integrity Level
+domains:
+  - D27
+sources:
+  - handoff: D27

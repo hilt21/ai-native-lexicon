@@ -21,3 +21,9 @@ sources:
     url: https://www.nngroup.com/articles/progressive-disclosure/
   - label: Anthropic
     url: https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills
+principle: Reveal detail when it becomes useful. Keep any fact that could rule out a choice visible before that choice is made.
+check: Before loading a manual, check where data may go. Then compare the first manual selected, total reading cost and availability of the local diff.
+counterexample: With and without a local diff, reading A costs 1,320 tokens. Only one run can identify the deleted field. Equal reading cost gives no assurance of equal evidence.
+followups:
+  - How much extra reading does a wrong first choice cost?
+  - Can the check reach a conclusion without the local diff?

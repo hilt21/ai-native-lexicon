@@ -14,7 +14,7 @@ export function examples(t) {
     times.map((v) => v + ' ms → ' + decide(v, 100, i).opened).join('   /   '),
   ]);
 }
-export function mount({ i, t, stage, side, get, number, write, result, range, select, button }) {
+export function mount({ i, restore, save, t, stage, side, get, number, write, result, range, select, button }) {
   const events = [
     t('None', '无干扰'),
     t('Switch to B', '转向 B'),
@@ -30,13 +30,14 @@ export function mount({ i, t, stage, side, get, number, write, result, range, se
     button('hold', t('Hold shortcut', '模拟持续按键'));
   stage.innerHTML = `<b>${t('Key press relative to leaving A', '按键相对离开 A 的时刻')} · <strong id="lab-time"></strong></b>
  <div class="lab-timeline"><div id="lab-window"></div><i id="lab-loss"></i><i id="lab-end"></i>
- <input id="lab-offset" aria-label="${t('Shortcut time in milliseconds', '快捷键时刻（毫秒）')}" type="range" min="-50" max="250" value="${i ? 30 : 80}"></div>
+ <input id="lab-offset" aria-label="${t('Shortcut time in milliseconds', '快捷键时刻（毫秒）')}" type="range" min="-50" max="250" value="${[80, 30, 20][i]}"></div>
  <div class="lab-line">${[-50, 0, 50, 100, 150, 200, 250].map((x) => '<small>' + x + '</small>').join('')}</div>
  <small>${t('Green: recover A once · dashed: expiry · orange: event', '绿色可找回一次 · 虚线为窗口终点 · 橙线为事件')}</small>
  <div class="lab-actions">${[t('Before', '离开前'), t('Leave', '刚离开'), 'W − 1 ms', 'W', 'W + 1 ms'].map((s, j) => button('jump' + j, s)).join('')}</div>
  <div class="lab-line">${t('Clear immediately', '立即清除')}<strong id="lab-now"></strong></div>
  <div class="lab-line">${t('Window W', '宽容窗口 W')}<strong id="lab-late"></strong></div>`;
   function render(held = false) {
+    save({held: Number(held)});
     const x = number('offset'),
       w = number('width'),
       e = number('event'),
@@ -84,5 +85,5 @@ export function mount({ i, t, stage, side, get, number, write, result, range, se
   }
   get('hold').onclick = () => render(true);
   stage.oninput = side.oninput = () => render();
-  render();
+  render(Boolean(restore({held: 0}).held));
 }

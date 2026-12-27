@@ -1,0 +1,6 @@
+id: HLC-000033
+term: Idempotency
+domains:
+  - D14
+sources:
+  - handoff: D14

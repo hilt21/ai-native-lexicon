@@ -1,0 +1,7 @@
+id: HLC-000002
+term: Hitstop
+domains:
+  - D01
+sources:
+  - handoff: D01
+seed: S02

@@ -1,0 +1,6 @@
+id: HLC-000066
+term: Redundancy
+domains:
+  - D26
+sources:
+  - handoff: D26

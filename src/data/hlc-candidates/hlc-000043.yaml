@@ -1,0 +1,6 @@
+id: HLC-000043
+term: Eventual Consistency
+domains:
+  - D18
+sources:
+  - handoff: D18

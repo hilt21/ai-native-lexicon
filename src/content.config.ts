@@ -16,6 +16,8 @@ export { categories, conceptStatuses, conceptSchema };
 
 import { labInputSchema } from './domain/content/lab-input.mjs';
 import { atlasInputSchema } from './domain/content/atlas-input.mjs';
+import { candidateInputSchema } from './domain/content/candidate-input.mjs';
+const hlcCandidates = defineCollection({ loader: yamlContentLoader('hlc-candidates'), schema: candidateInputSchema });
 const atlases = defineCollection({ loader: yamlContentLoader('high-leverage'), schema: atlasInputSchema });
 const labs = defineCollection({ loader: yamlContentLoader('labs'), schema: labInputSchema });
 const primitives = defineCollection({
@@ -38,6 +40,6 @@ const speakingCards = defineCollection({
 const skillMaps = defineCollection({ loader: skillMapLoader(), schema: skillMapSchema });
 const translations = defineCollection({ loader: translationsLoader(), schema: translationInputSchema });
 const skillMapTranslations = defineCollection({ loader: translationsLoader(undefined, 'skillMapTranslations'), schema: skillMapTranslationInputSchema });
-export const collections = { atlases, labs, concepts, primitives, speakingCards, skillMaps, translations, skillMapTranslations, docs };
+export const collections = { atlases, hlcCandidates, labs, concepts, primitives, speakingCards, skillMaps, translations, skillMapTranslations, docs };
 
 export type Category = (typeof categories)[number];

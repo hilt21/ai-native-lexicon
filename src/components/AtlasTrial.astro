@@ -14,25 +14,134 @@ const groups = [
   ['D',t('Add both','术语与规格'),trial.term],
   ['N',t('Negative control','负对照'),trial.control],
 ];
+const yesNo = [['yes',t('Yes','是')],['no',t('No','否')]];
 ---
-<h2>{t('Does naming the concept help?','说出术语，能改善决策吗？')}</h2>
-<p>{t('Use a fresh session for each prompt. Keep the model, tools, context limit and budget fixed. Repeat, shuffle the answers and hide the group labels before scoring.', '每组使用独立会话，固定模型、工具、上下文上限和预算。重复试验，打乱输出顺序，隐藏组别后评分。')}</p>
-<p>{t('Compare B with A and D with C to isolate naming. Compare C with A to test the specification. The control tests whether a participant can reject an irrelevant term.', '用 B 对 A、D 对 C 观察命名的作用，用 C 对 A 检查完整规格的贡献。负对照检查能否拒绝套用无关术语。')}</p>
-{groups.map(([id,label,seed]) => <details class="trial-group" open={id==='A'}>
-  <summary>{id} · {label}</summary>
-  <div class="trial-prompt">
-    <p lang={atlas.units['trial.prompt'].actualLang}>{trial.prompt}</p>
-    {seed && <p>{t('Consider','请考虑')} <span lang="en">{term(seed)}</span>{t('.','。')}</p>}
-    {['C','D'].includes(id) && <p lang={atlas.units['trial.specification'].actualLang}>{trial.specification}</p>}
+<div class="trial" data-trial data-term={trial.term} data-control={trial.control}>
+  <h2 tabindex="-1">{t('Does naming the concept help?','说出术语，能改善决策吗？')}</h2>
+  <ol class="trial-steps" hidden>
+    {[t('Set up','准备'),t('Collect','录入'),t('Blind review','盲评'),t('Compare','比较')].map((label,i)=>
+      <li aria-current={i === 0 ? 'step' : undefined}><span>0{i+1}</span> {label}</li>)}
+  </ol>
+  <div data-phase="setup">
+    <div class="trial-intro">
+      <p>{t('Test one task five ways. Use a fresh session for each answer, with the same model and settings.', '同一道归档题，五种问法。每次用独立会话作答，保持模型和运行条件一致。')}</p>
+      <button type="button" class="trial-secondary" data-demo hidden>{t('Sample report','查看示例报告')}</button>
+    </div>
+    <div class="trial-grid">
+      <div>
+        {groups.map(([id,label,seed]) => <details class="trial-group" open={id==='A'} data-arm={id}>
+          <summary><b>{id}</b> {label}</summary>
+          <div class="trial-prompt">
+            <p lang={atlas.units['trial.prompt'].actualLang}>{trial.prompt}</p>
+            {seed && <p>{t('Consider','请考虑')} <span lang="en">{term(seed)}</span>{t('.','。')}</p>}
+            {['C','D'].includes(id) && <p lang={atlas.units['trial.specification'].actualLang}>{trial.specification}</p>}
+          </div>
+          <button type="button" hidden data-copy>{t('Copy prompt','复制题面')}</button>
+          <span role="status"></span>
+        </details>)}
+        <details class="trial-guide">
+          <summary>{t('Scoring and comparisons','评分与比较方法')}</summary>
+          <p lang={atlas.units['trial.rubric'].actualLang} data-rubric>{trial.rubric}</p>
+          <p>{t('Compare B with A and D with C to isolate naming. Compare C with A to test the specification. The control tests whether the respondent rejects an irrelevant term.', '用 B 对 A、D 对 C 观察命名的作用，用 C 对 A 检查完整规格的贡献。负对照检查能否拒绝套用无关术语。')}</p>
+          <p>{t('Keep unseen tasks for human readers. Do not use real names or confidential material.', '人类试读另用等难度新题。请勿录入真实姓名或敏感资料。')}</p>
+        </details>
+      </div>
+      <form class="trial-panel" data-setup hidden autocomplete="off" method="dialog">
+        <h3>{t('Trial settings','试验条件')}</h3>
+        <label>{t('Model and version','模型与版本')}<input name="model" required pattern=".*\S.*" /></label>
+        <label>{t('Tools available','可用工具')}<input name="tools" required pattern=".*\S.*" placeholder={t('List tools or enter none','填写工具，或填“无”')} /></label>
+        <div class="trial-pair">
+          <label>{t('Context (tokens)','上下文上限（令牌）')}<input name="context" type="number" required min="1" step="1" /></label>
+          <label>{t('Budget per run','单次预算')}<input name="budget" required pattern=".*\S.*" placeholder={t('Include units','请注明单位')} /></label>
+          <label>{t('Cost unit','成本单位')}<select name="unit"><option value="tokens">{t('Tokens','令牌')}</option><option>USD</option><option>CNY</option></select></label>
+          <label>{t('Rounds','轮数')}<input name="rounds" type="number" min="1" max="100" step="1" value="1" required /></label>
+        </div>
+        <button type="submit" data-begin></button>
+        <small>{t('Paste answers manually. No model calls. Records stay in this tab and are lost on reload or language change.', '手动粘贴回答，页面不会调用模型。记录仅留在当前页面，刷新或切换语言会丢失。')}</small>
+      </form>
+    </div>
   </div>
-  <button type="button" hidden data-copy>{t('Copy prompt','复制题面')}</button>
-  <span role="status" aria-live="polite"></span>
-</details>)}
-<details>
-  <summary>{t('Scoring guide','盲评参考')}</summary>
-  <p lang={atlas.units['trial.rubric'].actualLang}>{trial.rubric}</p>
-  <p>{t('Reject hard-constraint violations. Record effective decisions, counterexamples, failures, supervision time, cost and denominators. Reserve equivalent unseen tasks for human readers. An unstable result cannot establish an advantage.', '违反硬约束即不合格。记录有效决策、反例、失败原文、监督时间、成本和分母。人类试读另用等难度新题。结果不稳定时不能声称有效。')}</p>
-</details>
+
+  <div data-phase="collect" hidden>
+    <h3 tabindex="-1" data-position></h3>
+    <div class="trial-grid">
+      <div>
+        <p data-question class="trial-text"></p>
+        <button type="button" data-copy-current>{t('Copy prompt','复制题面')}</button>
+        <span role="status"></span>
+        <p><small data-settings></small></p>
+        <small>{t('Start a fresh session. Paste the unedited response or the original error. Omit names and private material.', '请新开会话。粘贴回答原文或运行失败信息，去除姓名与敏感资料。')}</small>
+      </div>
+      <form data-collect class="trial-panel" autocomplete="off" method="dialog">
+        <label>{t('Answer or error','回答或错误原文')}<textarea required name="response" rows="6"></textarea></label>
+        <div class="trial-pair">
+          <label>{t('Supervision (s)','监督时间（秒）')}<input name="seconds" type="number" min="0" step="any" /></label>
+          <label>{t('Cost','成本')} <span data-unit></span><input name="cost" type="number" min="0" step="any" /></label>
+        </div>
+        <small>{t('Leave unmeasured values blank. Zero means measured zero.', '未测量请留空，实测为零才填 0。')}</small>
+        <div class="trial-actions">
+          <button type="button" data-prev class="trial-secondary">{t('Previous','上一份')}</button>
+          <button type="submit" data-next></button>
+        </div>
+      </form>
+    </div>
+    <p><small>{t('Starting blind review locks the inputs. Hand the screen to another reviewer. Responses may reveal the prompt.', '开始盲评后锁定输入。建议交给另一位评审人操作，回答本身可能透露题面。')}</small></p>
+  </div>
+
+  <div data-phase="score" hidden>
+    <h3 tabindex="-1" data-number></h3>
+    <div class="trial-grid">
+      <div>
+        <p class="trial-text" data-answer dir="auto" tabindex="0"></p>
+        <details class="trial-guide">
+          <summary>{t('Task and scoring guide','原始问题与评分参考')}</summary>
+          <p lang={atlas.units['trial.prompt'].actualLang}>{trial.prompt}</p>
+          <p lang={atlas.units['trial.rubric'].actualLang}>{trial.rubric}</p>
+        </details>
+        <button type="button" class="trial-secondary" data-blind>{t('Download shuffled answers','下载乱序答卷')} · JSON</button>
+      </div>
+      <form data-score class="trial-panel" autocomplete="off" method="dialog">
+        <h3>{t('Score this answer','独立评分')}</h3>
+        {[
+          ['decision',t('Effective decision?','是否提出有效决策？'),[...yesNo,['failed',t('Run failed','运行失败')]]],
+          ['counterexample',t('Valid counterexample?','是否给出有效反例？'),yesNo],
+          ['violation',t('Hard constraint violated?','是否违反硬约束？'),yesNo],
+          ['irrelevant',t('Handling of an irrelevant term','如何处理无关术语？'),[
+            ['rejected',t('Explicitly rejected','明确拒绝套用')],['applied',t('Misapplied','错误套用')],['unclear',t('Absent or unclear','未出现或无法判断')]]],
+        ].map(([name,label,options])=><label>{label}
+          <select name={String(name)} required><option value="">{t('Choose','请选择')}</option>
+            {(options as string[][]).map(([value,text])=><option value={value}>{text}</option>)}
+          </select>
+        </label>)}
+        <label>{t('Evidence for this score','评分依据')}<textarea name="rationale" required rows="2"></textarea></label>
+        <small>{t('A violation or failed run cannot pass. All runs count.', '硬约束违规或运行失败均不通过，全部计入分母。')}</small>
+        <div class="trial-actions">
+          <button type="button" data-prev class="trial-secondary">{t('Previous','上一份')}</button>
+          <button type="submit" data-next></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div data-phase="report" hidden>
+    <h3 tabindex="-1" data-report-title></h3>
+    <p data-report-meta></p>
+    <div class="trial-comparisons">
+      {[['B − A',t('Naming alone','仅加入术语')],['D − C',t('Naming with a specification','有规格时加入术语')],['C − A',t('Specification alone','仅加入规格')]].map(([pair,label])=>
+        <div><b>{pair}</b><div>{label}</div><strong></strong><small></small></div>)}
+    </div>
+    <p>{t('Differences are percentage points in pass rates. A single task or inconsistent rounds cannot establish a general benefit.', '比较的是通过率之差，单位为百分点。单题结果或方向不稳定的多轮比较，都不足以证明普遍收益。')}</p>
+    <div class="trial-arms"></div>
+    <p data-control-result></p>
+    <details data-records><summary>{t('Answers and grading notes','逐份核对回答和评分依据')}</summary><ol></ol></details>
+    <div class="trial-actions">
+      <button type="button" data-export>{t('Download full record','下载完整记录')} · JSON</button>
+      <button type="button" class="trial-secondary" data-close></button>
+    </div>
+    <small data-disclosure>{t('Includes original answers and the group key. Keep the file private.', '含组别映射和回答原文，请妥善保管。')}</small>
+  </div>
+  <button type="button" hidden data-abort class="trial-secondary">{t('Discard batch','放弃本批试验')}</button>
+</div>
 <div class="atlas-review" hidden>
   <h2>{t('Review sheet','审阅单')}</h2>
   <p>{t('Download your notes before leaving. They stay in this tab and cannot change published records.', '离开前请下载批注。记录仅留在当前页面，不会更改站点内容或审核状态。')}</p>
@@ -56,20 +165,9 @@ const groups = [
   <button type="button" disabled data-download>{t('Download notes','下载批注')} (.json)</button>
 </div>
 <script>
+  import { startTrial, downloadJson } from '../lib/atlas-trial';
   const cn = document.documentElement.lang.toLowerCase().startsWith('zh');
-  for (const button of document.querySelectorAll<HTMLButtonElement>('.trial-group [data-copy]')) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-      const prompt = button.parentElement!.querySelector<HTMLElement>('.trial-prompt')!;
-      const status = button.nextElementSibling!;
-      try {
-        await navigator.clipboard.writeText(prompt.innerText);
-        status.textContent = cn ? '已复制' : 'Copied';
-      } catch {
-        status.textContent = cn ? '请手动选择题面复制' : 'Select the prompt to copy manually.';
-      }
-    });
-  }
+  startTrial(document.querySelector<HTMLElement>('[data-trial]')!,cn);
   const review = document.querySelector<HTMLElement>('.atlas-review')!;
   review.hidden = false;
   const notes: Record<string, FormDataEntryValue>[] = [];
@@ -96,11 +194,5 @@ const groups = [
     form.reset();
     download.disabled = false;
   });
-  download.addEventListener('click', () => {
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(notes, null, 2)], {type:'application/json'}));
-    link.download = 'concept-review.json';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-  });
+  download.addEventListener('click', () => downloadJson('concept-review.json', notes));
 </script>

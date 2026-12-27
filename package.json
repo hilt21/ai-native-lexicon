@@ -17,6 +17,7 @@
     "schema:primitive": "node scripts/content-schemas.mjs generate-one primitive",
     "schema:speaking-card": "node scripts/content-schemas.mjs generate-one speaking-card",
     "validate:catalog": "node scripts/validate-catalog.mjs",
+    "hlc": "node scripts/hlc.mjs",
     "schema:generate": "node scripts/content-schemas.mjs generate",
     "schema:check": "node scripts/content-schemas.mjs check",
     "test:l2": "node scripts/verify-l2-expansion.mjs",

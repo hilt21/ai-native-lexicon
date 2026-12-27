@@ -19,3 +19,9 @@ primitives:
 sources:
   - label: Texas Instruments · Fig. 4
     url: https://www.ti.com/lit/ug/tidu020a/tidu020a.pdf#page=5
+principle: The same load can lead to two different decisions. Between the thresholds, the previous mode determines what happens next.
+check: Set every sample to 0.70. Change only the starting mode. Then compare the cost of changing modes with the loss from staying in reduced mode.
+counterexample: With slow recovery and the default costs, the dual policy avoids one switch but adds five reduced intervals. It saves 2 and loses 5. Choose the single threshold for this trace.
+followups:
+  - Does avoiding one switch pay for five more reduced intervals?
+  - What can two thresholds save when the load crosses both on every cycle?

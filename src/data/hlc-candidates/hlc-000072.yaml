@@ -1,0 +1,6 @@
+id: HLC-000072
+term: SLO
+domains:
+  - D28
+sources:
+  - handoff: D28

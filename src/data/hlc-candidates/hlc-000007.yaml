@@ -1,0 +1,7 @@
+id: HLC-000007
+term: Perceived Latency
+domains:
+  - D03
+sources:
+  - handoff: D03
+seed: S04

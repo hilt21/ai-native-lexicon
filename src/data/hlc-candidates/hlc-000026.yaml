@@ -1,0 +1,6 @@
+id: HLC-000026
+term: Match Cut
+domains:
+  - D11
+sources:
+  - handoff: D11

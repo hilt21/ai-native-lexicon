@@ -1,0 +1,6 @@
+id: HLC-000113
+term: Model Predictive Control
+domains:
+  - D41
+sources:
+  - handoff: D41

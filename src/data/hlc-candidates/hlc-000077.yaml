@@ -1,0 +1,6 @@
+id: HLC-000077
+term: Fault Injection
+domains:
+  - D30
+sources:
+  - handoff: D30

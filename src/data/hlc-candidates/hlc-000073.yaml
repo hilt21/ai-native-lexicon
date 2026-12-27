@@ -1,0 +1,7 @@
+id: HLC-000073
+term: Graceful Degradation
+domains:
+  - D28
+sources:
+  - handoff: D28
+seed: S06

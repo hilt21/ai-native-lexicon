@@ -1,0 +1,6 @@
+id: HLC-000117
+term: Fatigue
+domains:
+  - D43
+sources:
+  - handoff: D43

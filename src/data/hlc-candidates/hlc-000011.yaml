@@ -1,0 +1,6 @@
+id: HLC-000011
+term: Mode Error
+domains:
+  - D05
+sources:
+  - handoff: D05

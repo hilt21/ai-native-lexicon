@@ -1,0 +1,6 @@
+id: HLC-000050
+term: MVCC
+domains:
+  - D20
+sources:
+  - handoff: D20

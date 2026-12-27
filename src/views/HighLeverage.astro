@@ -1,5 +1,10 @@
 ---
 import LocalizedPage from '../components/LocalizedPage.astro';
+import { getCollection } from 'astro:content';
+import CandidateIndex from '../components/CandidateIndex.astro';
+import { audit } from '../labs/vacuous-truth.mjs';
+import { timely, name as taskName } from '../labs/batch.mjs';
+import { challengeQuery } from '../domain/content/lab-scenarios.mjs';
 import AtlasTrial from '../components/AtlasTrial.astro';
 import { getLocalizedCatalog } from '../lib/localized-catalog';
 import { localePath, routeLocale, uiFor } from '../lib/locale';
@@ -10,9 +15,12 @@ const cn = locale === 'zh-CN';
 const ui = uiFor(locale);
 const { atlases, labs, concepts, primitives } = await getLocalizedCatalog(locale);
 const atlas = atlases.find(item => item.id === 'atlas')!;
+const candidates = (await getCollection('hlcCandidates')).map(entry => entry.data)
+  .sort((a,b) => a.id.localeCompare(b.id));
 const { clusters, domains, priority, roles, seeds, paths, labs: transfers } = atlas.data;
 const lang = (path: string) => atlas.units[path].actualLang;
 const sections = [
+  ['candidates', cn ? '概念索引' : 'Index'],
   ['questions', cn ? '工程问题' : 'Problems'], ['domains', cn ? '专业领域' : 'Domains'],
   ['roles', cn ? '工程作用' : 'Roles'], ['seeds', cn ? '原始种子' : 'Seeds'],
   ['trial', cn ? '对照试验' : 'Trial'],
@@ -27,34 +35,57 @@ const labTitle = (id: string) => {
   return cn ? lab.data.zh : lab.data.term;
 };
 const labPath = (id = '') => localePath('/labs/' + (id ? id + '/' : ''), locale);
-const intro = cn ? '从一个工程问题出发，比较可能的解释，再用反例检验判断。' : 'Start with an engineering problem. Compare possible explanations and test each one against a counterexample.';
+const report = audit(1);
+const missed = report.tasks.filter(row => !report.count(row.id)).map(row=>taskName(row.id));
+const batches = [audit(2), audit(2,3)];
+const intro = cn ? '跨领域查找概念，用实验检验判断。' : 'Find ideas across fields and test them in a lab.';
 const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设计原则与解释',property:'形式化属性',pitfall:'验证陷阱'} :
   {mechanism:'Design mechanism',measure:'Perceived measure',principle:'Design principle or explanation',property:'Formal property',pitfall:'Verification pitfall'};
 ---
 <LocalizedPage frontmatter={{title:'High-Leverage Concepts',description:intro,editUrl:false,tableOfContents:false}}>
   <div class="atlas not-content">
     <p class="atlas-lead">{intro}</p>
-    <div class="atlas-stats">
-      {[[seeds.length,cn?'原始种子':'Seeds'],[clusters.length,cn?'集群':'Clusters'],[domains.length,cn?'专业领域':'Domains'],[roles.length,cn?'工程作用':'Roles']].map(([count,label]) =>
-        <div><b>{count}</b> {label}</div>)}
-    </div>
     <nav aria-label={ui('High-Leverage Concepts')} class="atlas-nav">
       {sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}
     </nav>
+    <section id="candidates" tabindex="-1">
+      <CandidateIndex {atlas} {labs} {candidates} {locale} />
+    </section>
     <section id="questions" tabindex="-1">
       <h2>{cn?'你遇到了什么问题？':'What happened?'}</h2>
       {paths.map(path => <article id={path.id} class="atlas-problem">
         <h3 lang={lang('paths.question')}>{path.question}</h3>
+        {path.id==='retries' && <div class="retry-case">
+          <small>{cn?'教学样例 · 第 61 秒 · 限时 60 秒':'Teaching example · 61 s · deadline 60 s'}</small>
+          <p><b>{report.rows.filter(timely).length} / {report.rows.length}</b> {cn?'已结束的任务均按时终止。能报告整批通过吗？':'finished tasks ended on time. Can the whole batch pass?'}</p>
+          <div class="atlas-links" hidden data-verdict>
+            <button type="button" value="accept">{cn?'可以通过':'Accept'}</button>
+            <button type="button" value="hold">{cn?'先核对接单记录':'Check receipts first'}</button>
+          </div>
+        </div>}
         <div class="atlas-links">{path.seeds.map(id => <a href={'#'+id}>{title(id)} ↗</a>)}</div>
         <details>
-          <summary>{cn?'比较判断依据':'Compare the evidence'}</summary>
+          <summary aria-label={`${cn?'比较判断依据':'Compare the evidence'} · ${path.question}`}>{cn?'比较判断依据':'Compare the evidence'}</summary>
+          {path.id==='retries' && <div class="retry-evidence" tabindex="-1">
+            <strong>{cn?'暂缓通过。漏查':'Hold the report. Missing'} {missed.join(', ')} · {cn?'仍在等待':'still waiting'}</strong>
+            <div class="retry-receipts">{report.tasks.map(row=><span class:list={{missing:!report.count(row.id)}}>
+              {taskName(row.id)}<br/>{row.end===null?'—':row.end+' s'}
+            </span>)}</div>
+            {batches.map(({tasks},i)=><p>
+              {i ? (cn?'反例 · 全部立即失败':'Counterexample · all fail immediately') : (cn?'按接单回执全查':'All admissions')} ·
+              <strong> {tasks.filter(timely).length}/{tasks.length}</strong> {cn?'按时终止':'on time'} ·
+              <strong> {tasks.filter(row=>row.status==='delivered').length}/{tasks.length}</strong> {cn?'有效交付':'delivered'}
+            </p>)}
+            <a href={labPath('vacuous-truth')+challengeQuery('vacuous-truth')+'&from='+path.id}>{cn?'复现漏查':'Reproduce the missing row'} →</a>
+          </div>}
           {path.seeds.map(id => {
             const s = seeds.find(s => s.id === id)!;
+            const example = path.id==='retries' && labs.find(l=>transfers.some(edge=>edge.seed===id && edge.lab===l.id));
             return <div class="atlas-compare">
-              <strong>{title(id)}</strong>
+              <strong>{title(id)}</strong> <small>{s.mapping.kind==='reuse' ? (cn?'复用正式定义':'Existing definition') : s.mapping.kind==='proposed' ? (cn?'拟新增':'Proposed') : (cn?'仅作案例':'Case only')}</small>
               <p lang={lang('seeds.distinction')}>{s.distinction}</p>
-              <p lang={lang('seeds.check')}>{s.check}</p>
-              {transfers.filter(e=>e.seed===id).map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}
+              {example ? <p lang={example.units.check.actualLang}>{example.data.check}</p> : <p lang={lang('seeds.check')}>{s.check}</p>}
+              {transfers.filter(e=>e.seed===id).map(e=><a href={labPath(e.lab)+'?from='+path.id}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}
             </div>
           })}
         </details>
@@ -64,7 +95,7 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
     </section>
     <section id="domains" tabindex="-1">
       <h2>{cn?'从哪里借用机制？':'Where could a mechanism come from?'}</h2>
-      <p>{cn?'领域表示使用场景。P0、P1 是拓展顺序，候选词仅供选题。':'Domains describe use. P0 and P1 indicate expansion priority. Candidate terms are reading leads.'}</p>
+      <p>{cn ? `${clusters.length} 个集群，${domains.length} 个领域。P0、P1 是拓展顺序。` : `${clusters.length} clusters, ${domains.length} domains. P0 and P1 indicate expansion priority.`}</p>
       {Object.entries(priority).map(([tier,ids]) => <div class="atlas-links"><strong>{tier}</strong>{ids.map(id =>
         <a href={'#'+id} lang={lang('domains.name')}>{domainName(id)}</a>)}</div>)}
       <div class="atlas-clusters">{clusters.map(c=><a href={'#'+c.id}><small>{c.id}</small> <span lang={lang('clusters.name')}>{c.name}</span></a>)}</div>
@@ -78,7 +109,9 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
             <div>
               <div class="atlas-links">{members.map(s=><a href={'#'+s.id}>{title(s.id)}</a>)}
                 {edges.map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}</div>
-              <small>{cn?'候选':'Candidates'} · <span lang="en">{d.candidates.join(' · ')}</span></small>
+              <small>{members.length || edges.length ? (cn?'登记候选':'Candidates') : (cn?'仅候选':'Candidates only')}
+                {candidates.filter(item => item.domains.includes(d.id)).map(item => <> · <a href={'#'+item.id} lang="en">{item.term}</a></>)}
+              </small>
             </div>
           </article>
         })}
@@ -92,6 +125,7 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
         <p lang={lang('roles.question')}>{r.question}</p>
         <div class="atlas-links">{seeds.filter(s=>s.roles.includes(r.id)).map(s=><a href={'#'+s.id}>{title(s.id)} ↗</a>)}</div>
         <div class="atlas-links">{transfers.filter(e=>e.roles.includes(r.id)).map(e=><a href={labPath(e.lab)}>{ui('Concept Lab')} · {labTitle(e.lab)} →</a>)}</div>
+        <div class="atlas-links">{candidates.filter(item=>item.roles?.includes(r.id)).map(item=><a href={'#'+item.id} lang="en">{item.term}</a>)}</div>
       </article>)}
     </section>
     <section id="seeds" tabindex="-1">
@@ -100,6 +134,7 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
       <div class="atlas-links">{seeds.map(s=><a href={'#'+s.id}>{title(s.id)}</a>)}</div>
       {seeds.map(s => <article id={s.id} class="atlas-seed">
         <h3><small>{s.id}</small> <span lang="en">{s.title}</span> <span lang="zh-CN">{s.zh}</span></h3>
+        {candidates.filter(item=>item.seed===s.id).map(item => <div><small><a href={'#'+item.id}>{cn?'概念索引':'Index'} · {item.id}</a></small></div>)}
         <small>{cn?'原词':'Original'} · <span lang="en">{s.original}</span> · {types[s.type]}
           {s.also && <span lang="zh-CN"> · {s.also.join(' / ')}</span>}</small>
         <p>{s.mapping.kind==='reuse'?<a href={localePath('/concepts/'+s.mapping.concept+'/',locale)}>{cn?'复用正式定义':'Reuse definition'} →</a>:
@@ -131,12 +166,25 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
   </div>
 </LocalizedPage>
 <script>
+  import { candidateIndex } from '../lib/candidate-index';
   const root = document.querySelector<HTMLElement>('.atlas')!;
+  const index = candidateIndex(root.querySelector<HTMLElement>('#candidates')!);
+  const verdict = root.querySelector<HTMLElement>('[data-verdict]');
+  if (verdict) {
+    verdict.hidden = false;
+    const buttons = verdict.querySelectorAll('button');
+    for (const button of buttons) button.addEventListener('click', () => {
+      for (const choice of buttons) choice.setAttribute('aria-pressed',String(button===choice));
+      root.querySelector<HTMLDetailsElement>('#retries details')!.open = true;
+      root.querySelector<HTMLElement>('.retry-evidence')!.focus();
+    });
+  }
   const sections = Array.from(root.querySelectorAll<HTMLElement>(':scope > section'));
   function navigate(move: boolean) {
     const target = document.getElementById(location.hash.slice(1));
     const active = sections.find(section => section.contains(target)) ?? sections[0];
     for (const section of sections) section.hidden = section !== active;
+    index.restore(target);
     for (const link of root.querySelectorAll<HTMLAnchorElement>('.atlas-nav a')) {
       if (link.hash === '#' + active.id) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -149,5 +197,6 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
   }
   navigate(Boolean(location.hash));
   window.addEventListener('hashchange', () => navigate(true));
+  window.addEventListener('popstate', () => navigate(false));
   window.addEventListener('pageshow', () => navigate(false));
 </script>

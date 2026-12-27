@@ -1,0 +1,6 @@
+id: HLC-000059
+term: Safety
+domains:
+  - D24
+sources:
+  - handoff: D24

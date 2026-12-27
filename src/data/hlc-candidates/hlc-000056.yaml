@@ -1,0 +1,6 @@
+id: HLC-000056
+term: Tail Latency
+domains:
+  - D23
+sources:
+  - handoff: D23

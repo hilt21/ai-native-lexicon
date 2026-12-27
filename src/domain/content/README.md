@@ -38,7 +38,7 @@ Category and layer readers reuse one direct-YAML discovery/diagnostic helper. La
 
 ## Concept Labs
 
-Direct YAML records in `src/data/labs/` use the shared reader and [input contract](lab-input.mjs). Older fixture roots may omit this directory. Each stable slug identifies a registered module in [labs](../../labs/) with three ordered scenarios. References point to Concept and Primitive slugs and optionally the next experiment. Pages derive backlinks. The [translation contract](../../../docs/design/translation-overlay.md) covers units and eligibility. Static examples and the local controls run the same calculation. The [export scope](../../../docs/exports.md#reader-only-experiments) excludes labs.
+Direct YAML records in `src/data/labs/` use the shared reader and [input contract](lab-input.mjs). Older fixture roots may omit this directory. Each stable slug identifies a registered module in [labs](../../labs/) with three ordered scenarios. References point to Concept and Primitive slugs and optionally the next experiment. Pages derive backlinks. The [translation contract](../../../docs/design/translation-overlay.md) covers units and eligibility. Static examples and the local controls run the same calculation. The [application export](../../../docs/exports.md#high-leverage-concepts) carries reproducible lab examples separately from the formal dataset.
 
 ## Skill Maps
 
@@ -74,3 +74,13 @@ Speaking Guide prose uses registered `speaking-guide` units in the shared resolv
 - S IDs preserve original spelling and order. A reuse points to a real Concept, a proposal points only to a category, and case-only seeds carry neither. Typed neighbors are comparisons, never accepted Concept relations. The separate review of the Chinese display text does not accept any proposed definition.
 - Lab edges own the source, intermediate and destination domains. S01 retains D01 and the preview experiment adds D02. An omitted primary seed denotes an extension, so Hysteresis has a lab identity and no seed number. Related seeds do not become additional primary owners.
 - The atlas uses [shared validation](atlas-input.mjs) and [portable schema](../../../schemas/atlas.schema.json). Keep source IDs stable. Run the catalog check after changing any target. The handoff inventory test pins the imported edition.
+
+### Growing the candidate registry
+
+The atlas candidate strings freeze the original handoff. Add discoveries in
+[`hlc-candidates/`](../../data/hlc-candidates/) using the [intake workflow](../../../docs/hlc-candidates.md).
+`readCatalog` returns `hlcCandidates` records with the same direct-file reader as other collections.
+Astro loads `hlcCandidates` using the [shared contract](candidate-input.mjs).
+The [portable schema](../../../schemas/hlc-candidate.schema.json) validates one candidate.
+`validateCatalog` checks the import manifest, primary links, identities, name collisions and taxonomy references.
+The [candidate index](../../components/CandidateIndex.astro) projects registration fields and primary links into the bilingual atlas. Candidate drafts stay out of the rendered page and its filters. Registration does not add formal knowledge, translation units, global field search records or formal dataset entries. The separate application JSON includes public registration fields and excludes drafts.

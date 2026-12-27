@@ -41,3 +41,25 @@ units:
     source_fingerprint: sha256:9c61dd74e3e6f3bf539b5d7f6a423d7742b987abf2341f7cd53ebcf8bc99ae96
     review_status: reviewed
     reviewed_at: 2026-12-20
+  - path: principle
+    translation: 同样的负载可以产生两种不同的决策。负载落在两条阈值之间时，系统沿用上一时刻的模式。
+    source_fingerprint: sha256:65f99e9f6a80d0fee1048e2aad53a17b36c7a103f5ca014fe3865f729b1fa5d1
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: check
+    translation: 把所有采样点设为 0.70，只改变初始模式，观察两条轨迹。再比较切换模式的成本与持续降载的损失。
+    source_fingerprint: sha256:38a26764db7965a9f57681cb9709e955aa57f86b5070ba0c4731b2868ba89728
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: counterexample
+    translation: 在恢复缓慢的默认样本中，双阈值少切换一次，却多降载五段。节省 2，损失 5。这条轨迹上应选单阈值。
+    source_fingerprint: sha256:289fd0356dbd1680fa3042fd8442ee4bf6dba2f27a098028444cb519278a7df3
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: followups
+    translation:
+      - 少切换一次，抵得过多降载五段吗？
+      - 每轮波动都跨过两条线，双阈值还能节省多少？
+    source_fingerprint: sha256:d56c689e9ad614b23bf9be2846edb4d10c4a5d6d1024fcb0f3b572d76980e0b5
+    review_status: reviewed
+    reviewed_at: 2026-12-26

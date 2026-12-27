@@ -1,0 +1,8 @@
+id: HLC-000010
+term: Progressive Disclosure
+domains:
+  - D04
+sources:
+  - handoff: D04
+seed: S07
+lab: progressive-disclosure

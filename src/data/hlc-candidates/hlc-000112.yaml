@@ -1,0 +1,6 @@
+id: HLC-000112
+term: SLAM
+domains:
+  - D41
+sources:
+  - handoff: D41

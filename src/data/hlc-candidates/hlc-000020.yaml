@@ -1,0 +1,6 @@
+id: HLC-000020
+term: Baseline Grid
+domains:
+  - D08
+sources:
+  - handoff: D08

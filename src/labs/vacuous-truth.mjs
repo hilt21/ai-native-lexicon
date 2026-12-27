@@ -50,7 +50,7 @@ export function examples(t) {
     ];
   });
 }
-export function mount({ i, t, stage, side, get, number, write, result, select, check }) {
+export function mount({ i, restore, save, t, stage, side, get, number, write, result, select, check }) {
   const filters = [
     t('Status still accepted', '当前为已接收'),
     t('Finished only', '仅看有终态的行'),
@@ -80,8 +80,9 @@ export function mount({ i, t, stage, side, get, number, write, result, select, c
     coverage: t('Coverage failed', '覆盖失败'),
   };
   stage.innerHTML = `<b>${t('Task audit at 61 s · deadline 60 s', '第 61 秒核对 · 时限 60 秒')}</b><div id="lab-count"></div><div class="lab-matrix">${receipts.map((id) => `<button type="button" id="lab-job${id}"></button>`).join('')}</div><small id="lab-inspect"></small><div class="lab-line">${t('Time alone', '只查超时')}<strong id="lab-raw"></strong></div><div class="lab-line">${t('Audit result', '检查器报告')}<strong id="lab-audit"></strong></div>`;
-  let picked = 10;
+  let { picked } = restore({picked: 10});
   function render() {
+    save({picked});
     const b = number('batch'),
       f = number('scan'),
       last = [null, 60, 61][number('ten')],

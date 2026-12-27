@@ -1,0 +1,6 @@
+id: HLC-000100
+term: Interface Control
+domains:
+  - D37
+sources:
+  - handoff: D37

@@ -379,3 +379,11 @@
     gap: 0.13rem;
   }
 }
+.labs .lab-principle { margin: .8rem 0 .3rem; font-size: var(--lex-text-item); max-width: var(--lex-reading-width); }
+.labs .lab-question[hidden] { display: none; }
+.labs .lab-share { border-top: 1px solid var(--lex-line); margin-bottom: .5rem; }
+.labs #lab-share { padding-inline: .25rem; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+.labs #lab-notice:not(:empty) { display: block; overflow-wrap: anywhere; margin-bottom: .65rem; }
+.labs #lab-challenge { margin-top: 1rem; border-radius: var(--lex-radius-control); }
+.lab-counter { background: var(--lex-paper-deep); border-left: .25rem solid var(--lex-focus); padding: 1rem; }
+.lab-counter p { margin-block: .4rem 0; }

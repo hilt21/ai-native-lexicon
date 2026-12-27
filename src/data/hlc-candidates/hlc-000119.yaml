@@ -1,0 +1,6 @@
+id: HLC-000119
+term: Damage Tolerance
+domains:
+  - D43
+sources:
+  - handoff: D43

@@ -16,6 +16,10 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
   route.head = route.head.filter((entry) => !(entry.tag === 'link' && (entry.attrs?.rel === 'canonical' || entry.attrs?.hreflang)) && !(entry.tag === 'meta' && (entry.attrs?.name === 'robots' || entry.attrs?.property === 'og:url')));
   route.head.push({ tag: 'link', attrs: { rel: 'canonical', href: canonical } }, { tag: 'meta', attrs: { property: 'og:url', content: canonical } }, { tag: 'link', attrs: { rel: 'alternate', hreflang: 'en', href: english } }, { tag: 'link', attrs: { rel: 'alternate', hreflang: 'x-default', href: english } });
   if (chineseIndexable) route.head.push({ tag: 'link', attrs: { rel: 'alternate', hreflang: 'zh-CN', href: chinese } });
+  if (root === '/high-leverage-concepts/' || root.startsWith('/labs/')) {
+    route.head.push({ tag: 'link', attrs: { rel: 'alternate', type: 'application/json',
+      title: 'High-Leverage Concepts', href: pathWithBase('/high-leverage-concepts.json') } });
+  }
   if (locale === 'zh-CN' && !chineseIndexable) route.head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex,follow' } });
   route.head = route.head.filter((entry) => !['og:image', 'og:image:width', 'og:image:height', 'og:image:alt'].includes(entry.attrs?.property as string) && !['twitter:card', 'twitter:image', 'twitter:image:alt'].includes(entry.attrs?.name as string));
   const image = new URL(pathWithBase('/brand/social/default.png'), context.site ?? context.url).href;

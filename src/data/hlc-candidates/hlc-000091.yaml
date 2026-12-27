@@ -1,0 +1,6 @@
+id: HLC-000091
+term: Human-in-the-Loop
+domains:
+  - D34
+sources:
+  - handoff: D34

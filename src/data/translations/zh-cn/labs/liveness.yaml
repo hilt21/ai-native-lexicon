@@ -41,3 +41,25 @@ units:
     source_fingerprint: sha256:b3159d266c990c0e6721030d546f1cfad25b27efa24db770249c3ab1ccf45490
     review_status: reviewed
     reviewed_at: 2026-12-20
+  - path: principle
+    translation: 对每个已接收的任务，先说清最终必须发生什么，以及它依赖哪些条件。执行器一直忙碌，某个任务仍可能毫无进展。
+    source_fingerprint: sha256:9591968bb1a5587a720de1bd6f3f2854b998a98005b9128f06d572703d7c6153
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: check
+    translation: 沿同一个任务 ID 追踪重启前后，核对每次调用前和恢复后的剩余额度。若额度保留完整，再查依赖是否阻塞、恢复步骤是否得到执行。
+    source_fingerprint: sha256:af706c7bde4ce91df93cc9b6783894ad14d3f7417778f107c6e1a3d1ee843ac1
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: counterexample
+    translation: 三次调用全部失败时，持久化额度会让任务以失败终止。任务结束了，交付量仍为零。若承诺的是交付，就要单独核对交付结果。
+    source_fingerprint: sha256:63376d4f946ce37b337a639971fcdc1179032d68e2938577b871d4707e0503d1
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: followups
+    translation:
+      - 始终无人审批，请求会等待多少秒？
+      - 回执丢了，实际生效了几次写入？
+    source_fingerprint: sha256:03c510c7ccb38c3738a396840093bd1cbc5a5385306c4242d4f533a7cdac360e
+    review_status: reviewed
+    reviewed_at: 2026-12-26

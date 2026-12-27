@@ -1,0 +1,6 @@
+id: HLC-000102
+term: Observability
+domains:
+  - D38
+sources:
+  - handoff: D38

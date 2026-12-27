@@ -1,0 +1,6 @@
+id: HLC-000035
+term: Bounded Context
+domains:
+  - D15
+sources:
+  - handoff: D15

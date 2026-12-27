@@ -1,0 +1,6 @@
+id: HLC-000003
+term: Input Buffering
+domains:
+  - D01
+sources:
+  - handoff: D01

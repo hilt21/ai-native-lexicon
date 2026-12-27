@@ -1,0 +1,6 @@
+id: HLC-000111
+term: Sensor Fusion
+domains:
+  - D41
+sources:
+  - handoff: D41

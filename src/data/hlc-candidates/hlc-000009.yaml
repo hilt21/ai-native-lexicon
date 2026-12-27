@@ -1,0 +1,7 @@
+id: HLC-000009
+term: Information Scent
+domains:
+  - D04
+sources:
+  - handoff: D04
+seed: S08

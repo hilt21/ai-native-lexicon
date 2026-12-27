@@ -1,4 +1,4 @@
-const samples = [
+export const samples = [
   [75, 81, 78, 82, 79, 59],
   [85, 72, 71, 70, 69, 68],
   [81, 59, 81, 59, 81, 59],
@@ -29,10 +29,9 @@ export function examples(t) {
     }),
   ]);
 }
-export function mount({ i, t, stage, side, get, number, write, result, range, check, button }) {
+export function mount({ i, restore, save, t, stage, side, get, number, write, result, range, check, button }) {
   const values = samples[i].slice();
-  let step = 5,
-    timer;
+  let timer;
   function stop() {
     clearInterval(timer);
     timer = undefined;
@@ -51,11 +50,13 @@ export function mount({ i, t, stage, side, get, number, write, result, range, ch
     range('cost', t('Cost per switch', '每次切换成本'), 0, 10, 2) +
     range('loss', t('Loss per interval', '每段降载损失'), 0, 10, 1) +
     check('initial', t('Start reduced', '初始为降载模式'));
+  let { step } = restore({step: 5});
   function render(e) {
     if (number('hi') <= number('lo')) {
       if (e?.target === get('lo')) get('hi').value = number('lo') + 1;
       else get('lo').value = number('hi') - 1;
     }
+    save({step});
     const hi = number('hi'),
       lo = number('lo'),
       c = number('cost'),

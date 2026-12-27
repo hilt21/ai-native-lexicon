@@ -1,0 +1,6 @@
+id: HLC-000108
+term: Aliasing
+domains:
+  - D40
+sources:
+  - handoff: D40

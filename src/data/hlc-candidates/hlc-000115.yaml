@@ -1,0 +1,6 @@
+id: HLC-000115
+term: Tolerance Stack-Up
+domains:
+  - D42
+sources:
+  - handoff: D42

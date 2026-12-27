@@ -212,6 +212,16 @@ try {
   const guide = { ...await yaml('src/data/speaking-cards/card-01.yaml'), number: Math.max(...baselineDataset.speaking_cards.map(({ number }) => number)) + 7, title: 'L2 Acceptance Guide', coreIdea: 'Quasar acceptance connects new canonical content and taxonomy to every projection.', concepts: [conceptSlug], primitives: [primitiveSlug] };
   const anchor = `card-${String(guide.number).padStart(2, '0')}`;
   await save(conceptFile, concept); await save(primitiveFile, primitive); await save(cardFile, guide);
+  const { stdout: registry } = await run(process.execPath, ['scripts/hlc.mjs', 'report'], { cwd: directory });
+  const { nextId } = JSON.parse(registry);
+  const candidatePath = `src/data/hlc-candidates/${nextId.toLowerCase()}.yaml`;
+  assert.ok(!originalData.has(join(directory, candidatePath)));
+  await save(candidatePath, {
+    id: nextId, term: 'L2 Index Fixture', domains: ['D37', 'D44'], roles: ['R07'],
+    sources: [{ title: 'L2 synthetic source', locator: 'Section 1' }],
+    draft: { check: 'DraftCandidateSentinel' },
+  });
+  added.push(candidatePath);
   const stateConcepts = [
     ['l2-partial-concept','L2 Partial Concept','夹具局部概念'],
     ['l2-draft-concept','L2 Draft Concept','夹具草稿概念'],
@@ -250,6 +260,19 @@ try {
   await npm(['test']);
   await npm(['run', 'build']);
   const dataset = JSON.parse(await readFile(join(directory, 'dist/dataset.json'), 'utf8'));
+  for (const prefix of ['', 'zh-cn/']) {
+    const source = await html(prefix + 'high-leverage-concepts');
+    assert.ok(source.includes(`id="${nextId}"`) && source.includes('L2 Index Fixture'));
+    assert.ok(source.split(`href="#${nextId}"`).length >= 5, 'two domains, one role and a permalink');
+    assert.ok(!source.includes('DraftCandidateSentinel'));
+  }
+  assert.ok(!JSON.stringify(dataset).includes('L2 Index Fixture'));
+  const hlc = await readFile(join(directory, 'dist/high-leverage-concepts.json'), 'utf8');
+  const resource = JSON.parse(hlc);
+  assert.ok(resource.content.candidates.some(row => row.id === nextId && row.term === 'L2 Index Fixture'));
+  assert.ok(!hlc.includes('DraftCandidateSentinel'));
+  assert.equal(resource.links[nextId]['zh-CN'], '/ai-native-lexicon/zh-cn/high-leverage-concepts/#' + nextId);
+  stage('candidate growth into both directories, backlinks and application JSON without drafts or formal dataset changes');
   for (const type of ['concepts', 'primitives', 'speaking_cards']) {
     assert.equal(dataset[type].length, baselineDataset[type].length + (type === 'concepts' ? 4 : 1));
     assert.equal(dataset.counts[type], dataset[type].length);
@@ -416,6 +439,7 @@ try {
   assert.deepEqual(canonicalDataset(translatedDataset),canonicalDataset(dataset));
   assert.equal(translatedDataset.dataset_version,dataset.dataset_version);
   assert.equal(await readFile(join(directory,'dist/llms.txt'),'utf8'),llms);
+  assert.equal(await readFile(join(directory,'dist/high-leverage-concepts.json'),'utf8'),hlc);
   const translatedConcept = await html(`zh-cn/concepts/${conceptSlug}`);
   assertTranslationPolicy(translatedConcept,`concepts/${conceptSlug}`,true);
   assertUnitLanguage(translatedConcept,fixtureTranslations.conceptSummary,'zh-CN');

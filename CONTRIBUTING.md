@@ -6,6 +6,9 @@ Contributions should make the vocabulary more useful, precise, and inspectable. 
 
 Check whether the idea is already represented under a different name. Prefer improving an existing boundary over adding a near-synonym. New terms should be used or useful beyond one product, company, or implementation.
 
+For a High-Leverage Concepts lead, use the [candidate intake workflow](docs/hlc-candidates.md).
+The registry accepts a name, domain and source before a description exists. The full Concept requirements below apply only to proposals for formal knowledge.
+
 ## Entry requirements
 
 Create one kebab-case YAML file in `src/data/concepts/`. Every entry must include:

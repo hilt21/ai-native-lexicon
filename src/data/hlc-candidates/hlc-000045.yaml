@@ -1,0 +1,7 @@
+id: HLC-000045
+term: Deadlock Freedom
+domains:
+  - D19
+sources:
+  - handoff: D19
+seed: S10

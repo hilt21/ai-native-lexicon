@@ -1,0 +1,6 @@
+id: HLC-000053
+term: Virtualization
+domains:
+  - D21
+sources:
+  - handoff: D21

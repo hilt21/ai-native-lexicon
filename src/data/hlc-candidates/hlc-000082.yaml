@@ -1,0 +1,6 @@
+id: HLC-000082
+term: Distribution Shift
+domains:
+  - D31
+sources:
+  - handoff: D31

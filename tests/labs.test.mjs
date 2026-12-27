@@ -8,6 +8,39 @@ import { decide } from '../src/labs/coyote-time.mjs';
 import { trace } from '../src/labs/liveness.mjs';
 import { audit, probes } from '../src/labs/vacuous-truth.mjs';
 import { route } from '../src/labs/hysteresis.mjs';
+import { scenarios, readScene, readLocal, challengeQuery } from '../src/domain/content/lab-scenarios.mjs';
+
+test('each counterexample points to a named scene with a matching reviewed exercise', async () => {
+  const { labs } = await readCatalog();
+  const expected = {
+    'progressive-disclosure':'Missing evidence', 'coyote-time':'Revoked access',
+    liveness:'Repeated restarts', 'vacuous-truth':'Missing timeout', hysteresis:'Slow recovery',
+  };
+  assert.deepEqual(labs.map(row=>row.slug).sort(),Object.keys(scenarios).sort());
+  for (const { slug, data } of labs) {
+    const { keys } = scenarios[slug];
+    assert.equal(new Set(keys).size,data.scenes.length);
+    assert.equal(data.followups.length,keys.length-1);
+    const {index,valid} = readScene(slug,new URLSearchParams(challengeQuery(slug)));
+    assert.ok(valid);
+    assert.equal(data.scenes[index],expected[slug]);
+    for (const [i, key] of keys.entries()) {
+      assert.deepEqual(readScene(slug,new URLSearchParams({v:'1',scene:key})),{index:i,valid:true});
+    }
+  }
+});
+
+test('replay rejects version drift, malformed steps, repeated keys and impossible reading orders', () => {
+  for (const query of ['v=2&scene=restart','scene=approval','v=1&scene=missing','v=1&scene=approval&scene=restart']) {
+    assert.equal(readScene('liveness',new URLSearchParams(query)).valid,false);
+  }
+  const restore = (params, defaults) => readLocal(new URLSearchParams(params), defaults);
+  for (const step of ['-1','6','1.5','','x']) assert.equal(restore({step},{step:4}),null);
+  assert.equal(restore({picked:11},{picked:10}),null);
+  assert.equal(restore({held:2},{held:0}),null);
+  for (const order of ['11','03','abc','1201']) assert.equal(restore({order},{order:'0'}),null);
+  for (const order of ['','201','10']) assert.deepEqual(restore({order,ran:'1'},{order:'0',ran:0}),{order,ran:1});
+});
 
 test('labs resolve both languages, reject broken links and fall back on changed scenarios', async () => {
   const catalog = await readCatalog();
@@ -22,7 +55,7 @@ test('labs resolve both languages, reject broken links and fall back on changed 
     locale: 'zh-CN',
     units: translationUnits('lab', lab.slug, lab.data).map((u) => ({
       path: u.path,
-      translation: u.path === 'scenes' ? ['一', '二', '三'] : '测试',
+      translation: Array.isArray(u.source) ? u.source.map((_,i) => ['一','二','三'][i]) : '测试',
       source_fingerprint: u.sourceFingerprint,
       review_status: 'reviewed',
       reviewed_at: '2026-12-20',
@@ -30,9 +63,18 @@ test('labs resolve both languages, reject broken links and fall back on changed 
   };
   const zh = () => resolveCatalog(catalog, [overlay], 'zh-CN').labs;
   assert.equal(zh().find((r) => r.id === lab.slug).coreTranslated, true);
+  const original = lab.data.check;
+  lab.data.check += ' Test edit.';
+  const edited = zh().find(r => r.id === lab.slug);
+  assert.equal(edited.units.check.status, 'stale');
+  assert.equal(edited.data.check, lab.data.check);
+  assert.equal(edited.units.principle.status, 'reviewed');
+  assert.equal(edited.units.followups.status, 'reviewed');
+  lab.data.check = original;
   lab.data.scenes.reverse();
   const revised = zh().find((r) => r.id === lab.slug);
   assert.equal(revised.units.scenes.status, 'stale');
+  assert.equal(revised.units.followups.status, 'stale');
   assert.equal(revised.coreTranslated, false);
   assert.deepEqual(revised.data.scenes, lab.data.scenes);
   lab.data.concepts = ['no-such-concept'];

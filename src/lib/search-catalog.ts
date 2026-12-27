@@ -1,4 +1,5 @@
 import { speakingGuideId } from '../domain/content/speaking-guide-id.mjs';
+import { problemAliases } from '../domain/content/candidate-input.mjs';
 import { localePath, uiFor, type Locale } from './locale';
 import { unitLang, type LocalizedAtlas, type LocalizedLab, type LocalizedConcept as Concept, type LocalizedPrimitive as Primitive } from './localized-catalog';
 import { mapLink, textLang, taxonomyLang, type SkillMap } from './skill-maps';
@@ -65,6 +66,7 @@ export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[
       fields: [
         field('Title', data.term), field('Chinese name', data.zh),
         ...(['question', 'mechanism', 'transfer'] as const).map(key => field('Summary', data[key], true, unitLang(lab, key))),
+        ...data.followups.map(question => field('Engineering problem', question, true, unitLang(lab, 'followups'))),
         field('Related concepts', references(data.concepts, conceptNames)),
         field('Linked primitives', references(data.primitives, primitiveNames)),
       ],
@@ -83,7 +85,10 @@ export function catalogSearchRecords(concepts: Concept[], primitives: Primitive[
         field('Chinese name', [seed.zh, ...(seed.also ?? [])].join(' ')),
         field('Engineering problem', seed.question, true, unitLang(atlas, 'seeds.question')),
         field('Distinction', seed.distinction, true, unitLang(atlas, 'seeds.distinction')),
-        ...paths.filter(p => p.seeds.includes(seed.id)).map(p => field('Engineering problem', p.question, true, unitLang(atlas, 'paths.question'))),
+        ...paths.filter(p => p.seeds.includes(seed.id)).flatMap(p => [
+          field('Engineering problem', p.question, true, unitLang(atlas, 'paths.question')),
+          ...problemAliases(p.id).map(alias => field('Engineering problem', alias, true, 'zh-CN')),
+        ]),
         ...domains.filter(d => seed.domains.includes(d.id) || targets.includes(d.id)).map(d => field('Domain name', d.id + ' ' + d.name)),
         ...roles.filter(r => seed.roles.includes(r.id)).map(r => field('Engineering role', r.id + ' ' + r.name)),
       ],

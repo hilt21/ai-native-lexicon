@@ -19,3 +19,9 @@ next: liveness
 sources:
   - label: Maddy Thorson
     url: https://threadreaderapp.com/scrolly/1238338574220546049
+principle: A short grace period preserves a recently valid target for one late action. An input buffer instead stores an early action until a target becomes available.
+check: With a 100 ms window, compare a press at 99 ms with one at 100 ms. Then move the revocation event to the exact instant of the press.
+counterexample: Access is revoked at 20 ms. A press at 20 ms must leave A closed even though 80 ms remain. A timing allowance cannot extend permission.
+followups:
+  - If B becomes active before the press, which preview should open?
+  - If revocation and the key press coincide, can A still open?

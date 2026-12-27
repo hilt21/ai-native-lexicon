@@ -1,0 +1,6 @@
+id: HLC-000052
+term: Isolation
+domains:
+  - D21
+sources:
+  - handoff: D21

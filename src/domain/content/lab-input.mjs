@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { scenarios } from './lab-scenarios.mjs';
 import { slug, slugReferences, sourceUri, text } from './rules.mjs';
 
 export const labInputSchema = z.strictObject({
@@ -6,6 +7,10 @@ export const labInputSchema = z.strictObject({
   zh: text,
   order: z.number().int().positive(),
   question: text,
+  followups: z.array(text).length(2),
+  principle: text,
+  check: text,
+  counterexample: text,
   transfer: text,
   mechanism: text,
   example: text,
@@ -23,16 +28,9 @@ export const labInputSchema = z.strictObject({
 export function validateLabs({ labs = [], concepts, primitives }) {
   const errors = [],
     orders = new Set();
-  const engines = new Set([
-    'progressive-disclosure',
-    'coyote-time',
-    'liveness',
-    'vacuous-truth',
-    'hysteresis',
-  ]);
   for (const { slug, data } of labs) {
     const fail = (message) => errors.push('labs/' + slug + ': ' + message);
-    if (!engines.has(slug)) fail('no registered experiment');
+    if (!Object.hasOwn(scenarios, slug)) fail('no registered experiment');
     if (orders.has(data.order)) fail('duplicate order');
     orders.add(data.order);
     if (data.next && (slug === data.next || !labs.some((r) => r.slug === data.next)))

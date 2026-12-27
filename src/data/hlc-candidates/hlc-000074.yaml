@@ -1,0 +1,6 @@
+id: HLC-000074
+term: Least Privilege
+domains:
+  - D29
+sources:
+  - handoff: D29

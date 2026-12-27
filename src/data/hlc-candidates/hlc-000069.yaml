@@ -1,0 +1,6 @@
+id: HLC-000069
+term: Fail-Operational
+domains:
+  - D27
+sources:
+  - handoff: D27

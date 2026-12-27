@@ -1,0 +1,6 @@
+id: HLC-000084
+term: Post-Training
+domains:
+  - D32
+sources:
+  - handoff: D32

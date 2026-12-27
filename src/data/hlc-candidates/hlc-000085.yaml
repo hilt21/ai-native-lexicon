@@ -1,0 +1,6 @@
+id: HLC-000085
+term: Inference-Time Compute
+domains:
+  - D32
+sources:
+  - handoff: D32

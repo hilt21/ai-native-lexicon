@@ -41,3 +41,25 @@ units:
     source_fingerprint: sha256:ea6cd166fb3dcc9af42dafa994065fa0a218651948935e8768289da710155120
     review_status: reviewed
     reviewed_at: 2026-12-20
+  - path: principle
+    translation: 细节可以等到用得上时再展开。凡是可能直接排除某个选项的信息，都要在选择之前可见。
+    source_fingerprint: sha256:947826a2aef0b8ec696f6a38bef801889ff46128a3f950816c216c4ef60a5c30
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: check
+    translation: 加载手册之前先看数据允许发往哪里。再比较首先选了哪本手册、总共读了多少，以及能否取得本地差异文件。
+    source_fingerprint: sha256:cb831ece6444450f670c9c6bbd581a76a8b3e1f0531fc2734e576eb5c77f8d5b
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: counterexample
+    translation: 有无本地差异文件，只读 A 都消耗 1,320 个令牌。只有一次能发现字段被删除。阅读成本相同，证据可能完全不同。
+    source_fingerprint: sha256:39a9c07fab7fe781082c0a3a7c10db0c5e98410ed4901e4b116884fffad7ab51
+    review_status: reviewed
+    reviewed_at: 2026-12-26
+  - path: followups
+    translation:
+      - 选错第一本手册，多读了多少内容？
+      - 缺少本地差异文件，还能判断兼容性吗？
+    source_fingerprint: sha256:a60eb0e33f5e838e564ae90a71a817b9807d15caf29743b1b9ebc22f4b2c7bbf
+    review_status: reviewed
+    reviewed_at: 2026-12-26

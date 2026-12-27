@@ -1,0 +1,6 @@
+id: HLC-000029
+term: Dependency Inversion
+domains:
+  - D12
+sources:
+  - handoff: D12

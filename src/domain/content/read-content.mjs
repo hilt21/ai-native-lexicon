@@ -8,6 +8,8 @@ import { speakingCardInputSchema } from './speaking-card-input.mjs';
 import { slug as slugSchema } from './rules.mjs';
 
 import { atlasInputSchema } from './atlas-input.mjs';
+import { candidateInputSchema } from './candidate-input.mjs';
+export const readCandidateInputs = directory => readDirectory(directory, candidateInputSchema);
 export const readAtlasInputs = directory => readDirectory(directory, atlasInputSchema);
 
 import { labInputSchema } from './lab-input.mjs';

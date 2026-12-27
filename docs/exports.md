@@ -32,13 +32,33 @@ Search includes maps, nodes and journeys with their owner and marks retired entr
 
 Language dictionary keys are sorted deterministically. Annotation values participate in `dataset_version`; key enumeration order does not. When unordered node tags are normalized, `tags.N` annotations follow their original tag strings to the sorted indexes. Other prose arrays retain editorial order. Language hints do not change `llms.txt`, source snapshots or legacy `version: 0.2.0`.
 
-## Reader-only experiments
+## High-Leverage Concepts
 
 Concept Labs and High-Leverage Concepts have independent, validated application records. Their data, links and interactive state are outside `dataset.json`, `llms.txt`, the export counts and `dataset_version` in schema 1.4.0. The digest identifies the exported collections and taxonomy. A lab-only update leaves it unchanged.
+
+The [read-only application export](../src/pages/high-leverage-concepts.json.ts) at `/high-leverage-concepts.json` has its own version. Discover its base-aware path in the English or Chinese index and lab HTML through `link[rel=alternate][type="application/json"]`. Resolve returned paths against the serving origin. The [projection](../src/lib/hlc-export.mjs) reads canonical data. Chinese names and the same fixed problem aliases used by the index aid lookup. Translated overlays, drafts, search history, user notes and private trial runs stay outside the file.
+
+| Field | Contract |
+| --- | --- |
+| `content.schema_version` | Shape of the application export, initially `1.0.0`. Reject unsupported versions before interpreting fields. |
+| `content.model_version` | Replay protocol from the [scenario registry](../src/domain/content/lab-scenarios.mjs). Compare with the link's `v`. Bump for incompatible model semantics. |
+| `resource_version` | SHA-256 of UTF-8 JSON for `content` with recursively sorted object keys, compact ECMAScript serialization and significant array order. Candidates sort by ID. Deployment links and timestamps are excluded. Cite the full digest and retain a snapshot for historical reproducibility. |
+| `content.scope` | Boundaries for registration, notes, discovery and simulations. Null judgments are unspecified. No formal acceptance, verification or translation decision follows from inclusion. |
+| `content.candidates` | Stable IDs, terms, optional disambiguation and aliases, registered domains/roles, listing sources, optional primary seed/lab. Resolve handoff pointers against `content.source`. |
+| `content.problems`, `seeds` | Join by seed ID. Preserve the original wording, mapping, check, evidence limits and source URLs. Related formal records have their own pages. Only `mapping.kind = reuse` identifies a reused definition. |
+| `content.clusters`, `domains`, `roles` | Resolve classification IDs here. Domain membership can also follow a primary seed or the lab route from origin through intermediate domains to destination. |
+| `content.labs` | Lab IDs own ordered scenes. A missing `relation.seed` identifies an extension. Keep `related` references separate. Read the transfer, check, boundary, sources and scope before using a result. `challenge` selects the counterexample scene. |
+| `links` | Map of ID to `en` and `zh-CN` paths. Use the ID directly for candidates, taxonomy, problems and seeds, `concepts/<slug>` or `primitives/<slug>` for references and `<lab>/<scene>` for replay. |
+
+Each scene contains its stable ID, question, input `params` in browser query units and structured `expected` observations. Use the matching lab and scene together. Keep leading zeroes in reading order. A numeric toggle uses 0 or 1. Steps start at zero. Hysteresis loads and thresholds are hundredths, with costs per switch and reduced interval. Timing windows are milliseconds. Liveness reports attempts, seconds or writes at the given step. The audit separates scanned rows from admitted jobs and counts on-time endings separately from delivery. Reading totals are illustrative tokens.
+
+For a citation include resource and model versions, IDs, scope, parameters, observations and the corresponding reader link. If versions differ, a replay falls back, or the required observations are absent, withhold the conclusion. See [lookup and regression checks](hlc-candidates.md#智能体检索与复算).
 
 ## Catalog field search
 
 `/search/` projects eight explicit record kinds including Concept, Primitive, Speaking Guide, Skill Map, Map Node, Task Journey, Concept Lab and Concept Seed. Seed matches include original wording, proposed title, problem paths, domains and roles. Seed anchors are application notes, independently identifiable from formal definitions. Labs match names, the engineering question, mechanism, transfer and linked terms. Each canonical identity contributes one result, including retained retired map records. Map results keep their owning map and annotated prose languages. English titles, existing Chinese terms and Concept aliases remain searchable alongside the previously supported fields and relation names. Concept example context/body and distinction prose produce direct match excerpts with field labels. Related-name matches express relevance, not dependency.
+
+Seed search uses the same fixed problem aliases as the candidate index. Lab search includes the resolved follow-up questions. Additional matches lead to the owning seed or lab and do not create new identities.
 
 The native query and type controls share a URL state (`q`, `type`), preserved across result visits, history and reloads; other query parameters survive edits and Clear. Complete canonical title matches rank before title prefixes, then other field matches; each group sorts by canonical title and stable identity. Matching fields and a direct prose excerpt explain the result. Header Pagefind still searches full rendered page text and counts pages/fragments, while the field search counts canonical records.
 

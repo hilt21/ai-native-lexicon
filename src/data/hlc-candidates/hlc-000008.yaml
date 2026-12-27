@@ -1,0 +1,7 @@
+id: HLC-000008
+term: Optimistic UI
+domains:
+  - D03
+sources:
+  - handoff: D03
+seed: S05

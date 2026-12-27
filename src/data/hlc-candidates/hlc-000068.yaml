@@ -1,0 +1,6 @@
+id: HLC-000068
+term: Fail-Safe
+domains:
+  - D27
+sources:
+  - handoff: D27

@@ -1,0 +1,6 @@
+id: HLC-000114
+term: Kinematic Constraint
+domains:
+  - D42
+sources:
+  - handoff: D42

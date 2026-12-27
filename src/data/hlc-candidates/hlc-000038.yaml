@@ -1,0 +1,6 @@
+id: HLC-000038
+term: Type Safety
+domains:
+  - D16
+sources:
+  - handoff: D16

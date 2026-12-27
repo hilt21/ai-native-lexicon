@@ -1,0 +1,6 @@
+id: HLC-000079
+term: Blast Radius
+domains:
+  - D30
+sources:
+  - handoff: D30
