@@ -5,3 +5,13 @@ domains:
 sources:
   - handoff: D06
 seed: S03
+guide:
+  question: Can viewers spot a change of owner without slowing a replay?
+  definition: An impact frame is a brief visual accent at a decisive moment. One or several frames may use a different outline, silhouette or contrast to draw attention to the change.
+  distinction: A replay can outline the receiving worker without extending the handoff. A persistent label answers a different question when the viewer arrives later and needs to know who took over.
+  check: Keep an event row reading “42 · A → B” in both versions. Add an outline only in one. Ask who took over and at which event, then repeat after seeking past event 42 and with motion effects off.
+  boundary: If skipping the accent makes the handoff impossible to recover, fix the event record first. Omit the accent if it draws attention to the wrong worker or adds no benefit.
+  zh: 冲击帧
+  references:
+    - https://studio.blender.org/blog/fighting-grease-pencil/
+    - https://80.lv/articles/learn-how-to-add-accents-to-your-animations-with-impact-frames

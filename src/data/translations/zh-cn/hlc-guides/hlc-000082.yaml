@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000082
+units:
+  - path: question
+    translation: 目标队列里每五题只有一道易题。还能按 B 的 90% 通过率安排工作吗？
+    source_fingerprint: sha256:e4087bce548fc1b68c7209274c9c8b60f725386f4f98feff768901a52b245f74
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 分布偏移指不同环境中的数据分布发生变化。本例中，易题在 B 的评测里占 80%，在目标队列里只占 20%。
+    source_fingerprint: sha256:df43d1c09b7442acb899de7e7094754b1cdc92ac4a51dc485e4e21e3ca11dfac
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 混杂追问两个版本为什么有差异。分布偏移追问换个环境后结果是否适用，即使只看同一个版本也要查。
+    source_fingerprint: sha256:3c1d5f69ee1a63e8405db5de9a41370eb9df214f7fb0afab1e43c5e2a899ad25
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 假定 B 在易题和难题上的通过率仍为 95% 和 70%。目标队列每百题中，预计 20 道易题通过 19 道，80 道难题通过 56 道。再从目标队列抽新题，检验 75% 这个推算。
+    source_fingerprint: sha256:cc76abb9d070e5f57294aa2dbf2ea896e7dab1868283372d50d9b06e5d52bcc1
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 换权重的前提是同档通过率稳定。若目标队列出现评测没覆盖的链接类型，先单独测量这一类，再推算整个队列。
+    source_fingerprint: sha256:0f644e450d32a3163862c7209174944352368c99c64098d3e947921df26c9efe
+    review_status: reviewed
+    reviewed_at: 2026-12-28

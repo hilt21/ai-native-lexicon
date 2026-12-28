@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readCatalog, validateCatalog } from '../src/domain/content/catalog.mjs';
 import { buildHlc, resourceVersion } from '../src/lib/hlc-export.mjs';
+import { resolveCatalog } from '../src/domain/content/localize-catalog.mjs';
+import { guideFields, candidateInputSchema } from '../src/domain/content/candidate-input.mjs';
 import { lookup } from '../scripts/hlc-lookup.mjs';
 
 const catalog = await readCatalog();
@@ -30,6 +32,45 @@ test('HLC content version follows public data, independent of base, file order a
   const updated = structuredClone(input);
   updated.labs.get('hysteresis').scope += ' Additional scope.';
   assert.notEqual(publish(updated).resource_version, resource_version);
+});
+
+test('published guides expose checks by ID, question and Chinese name without promoting private revisions', () => {
+  const guides = input.candidates.filter(row => row.guide);
+  assert.ok(guides.some(row => !row.seed && !row.lab));
+  for (const row of guides) {
+    const { guide } = row;
+    for (const query of [row.id, guide.zh, guide.question]) {
+      const result = lookup(resource, query);
+      assert.equal(result.result, 'checks_only');
+      assert.deepEqual(result.candidates.find(c => c.id === row.id)?.guide, guide);
+      assert.equal(result.scope.evidence_verification, null);
+    }
+    assert.ok(!candidateInputSchema.safeParse({ ...row, guide: { ...guide, boundary: '' } }).success);
+    assert.ok(!candidateInputSchema.safeParse({ ...row, guide: { ...guide, references: ['javascript:alert(1)'] } }).success);
+  }
+  const revision = structuredClone(input);
+  const row = revision.candidates.find(c => c.guide);
+  row.draft = { question: 'Private revision' };
+  assert.equal(publish(revision).resource_version, resource_version);
+  row.guide.question = 'Published revision';
+  assert.notEqual(publish(revision).resource_version, resource_version);
+});
+
+test('guide translations use the shared resolver and fall back independently on source changes', () => {
+  const data = structuredClone(catalog);
+  const resolve = () => resolveCatalog(data, data.translations, 'zh-CN').guides;
+  const guides = resolve();
+  assert.equal(guides.length, data.hlcCandidates.filter(row => row.data.guide).length);
+  for (const guide of guides) {
+    assert.deepEqual(Object.keys(guide.units), guideFields);
+    assert.ok(guide.coreTranslated, guide.id);
+  }
+  const owner = data.hlcCandidates.find(row => row.data.guide);
+  owner.data.guide.check = 'Changed check';
+  const changed = resolve().find(g => g.id === owner.slug);
+  assert.equal(changed.units.check.status, 'stale');
+  assert.equal(changed.data.check, 'Changed check');
+  assert.equal(changed.units.boundary.actualLang, 'zh-CN');
 });
 
 test('retry discovery returns checks and scoped references, excluding unrelated controls', () => {

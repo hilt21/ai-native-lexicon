@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000045
+units:
+  - path: question
+    translation: A 持有文档锁，等队列锁。B 持有队列锁，等文档锁。谁还能往前走？
+    source_fingerprint: sha256:4aeda4082bd08f0981969d84a98894bb9adf9b204c53b901035c7a31eb5970ed
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 无死锁性要求所考察的参与者不会进入相互阻塞且无合法出路的可达状态。先明确参与者、允许的退出方式和正常终态。
+    source_fingerprint: sha256:3f5a3c8110783fb5131e86f9f893b50db527dedb7681acc8135a10c8447566f3
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 无关的心跳可以持续，A 和 B 却一直阻塞。反过来，两个执行者也可能都能行动，却因反复互让而毫无进展。
+    source_fingerprint: sha256:b4ddcb0e03743e46e0ba5c9f3ab3e99ebb46cbb6c1ff4d383105f7218c7d53b2
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 假设两把锁都独占，拿齐后才能释放。先让 A 拿文档锁、B 拿队列锁，再各自请求第二把锁，核对相互等待。随后规定两人都先拿文档锁，尝试复现原来的环。
+    source_fingerprint: sha256:459aafb0e206b1f70f251a0db9d80cfc6ee55bff7e187f7c163ac674b111b43e
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若超时处理确实能释放已持有的锁，仅凭等待环就无法判定死锁。只记一条超时告警则无济于事。消除这个环也不能保证每个执行者最终完成。
+    source_fingerprint: sha256:a064e7ab5b2873bb196c4e9822128bdb5457f975fa59a042c287c688443a439e
+    review_status: reviewed
+    reviewed_at: 2026-12-28

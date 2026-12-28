@@ -4,3 +4,14 @@ domains:
   - D30
 sources:
   - handoff: D30
+guide:
+  question: If an update disables one of four cells, did a quarter of all searches fail?
+  definition: Blast radius describes how far the effects of a fault can reach. State the boundary, the population and the observation window. Compare possible exposure with the impact actually observed.
+  distinction: Rollout scope counts what received the change. Impact counts who lost service. Updating one standby may cause no failed queries, while a shared dependency can spread trouble beyond the rollout.
+  check: Replay the same 120 requests from eight tenants. Disable both replicas in C1 only, then in C4 only in a separate run. Both cells serve two tenants. C1 accounts for 12 requests and C4 for 48. Compare the failed shares and verify that every other cell still works.
+  boundary: The 10% and 40% shares apply only to this workload with no cross-cell routing. If another cell takes spillover traffic, include any new failures there. Do not infer outage duration from these counts.
+  zh: 故障影响范围
+  series: search-outage
+  references:
+    - https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html
+    - https://sre.google/workbook/canarying-releases/

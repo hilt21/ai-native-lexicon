@@ -2,7 +2,7 @@ import { speakingGuideId } from './speaking-guide-id.mjs';
 import { translationStatus, translationCoverage } from './translation-state.mjs';
 import { translationIdentity } from './translation-input.mjs';
 import { translationUnits } from './translation-units.mjs';
-import { validateTranslations } from './validate-translations.mjs';
+import { guideTargets, validateTranslations } from './validate-translations.mjs';
 
 export function resolveCatalog(catalog, overlays = catalog.translations ?? [], locale = 'en') {
   if (!['en','zh-CN'].includes(locale)) throw new Error(`Unsupported locale: ${locale}`);
@@ -39,7 +39,7 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
       data.priority.rationale = units['priority.rationale'].text;
       let inlineIndex = 0;
       data.definitions = canonical.definitions.map((item) => 'concept' in item ? {...item} : {name:units['definitions.name'].text[inlineIndex],text:units['definitions.text'].text[inlineIndex++]});
-    } else if (kind === 'speaking-guide' || kind === 'lab') {
+    } else if (kind === 'speaking-guide' || kind === 'lab' || kind === 'hlc-guide') {
       for (const path of Object.keys(units)) data[path] = units[path].text;
     } else {
       data.label = units.label.text;
@@ -64,5 +64,6 @@ export function resolveCatalog(catalog, overlays = catalog.translations ?? [], l
   });
   const labs = (catalog.labs ?? []).map(record => resolve('lab', record.id ?? record.slug, record.data)).sort((a,b) => a.data.order - b.data.order);
   const atlases = (catalog.atlases ?? []).map(record => resolve('atlas', record.id ?? record.slug, record.data));
-  return {concepts,primitives,labs,atlases,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',speakingGuideId(record.data.number),record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
+  const guides = [...guideTargets(catalog)].map(([id, data]) => resolve('hlc-guide', id, data));
+  return {concepts,primitives,labs,atlases,guides,speakingCards:(catalog.speakingCards ?? []).map((record) => resolve('speaking-guide',speakingGuideId(record.data.number),record.data)),categories:(catalog.categories ?? []).map((record) => resolve('category',record.slug ?? record.id,record.data ?? record)),layers:(catalog.layers ?? []).map((record) => resolve('layer',record.anchor ?? record.id,record.data ?? record))};
 }

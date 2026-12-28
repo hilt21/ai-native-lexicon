@@ -4,3 +4,14 @@ domains:
   - D23
 sources:
   - handoff: D23
+guide:
+  question: Most exports finish in 80 ms. How often does a user wait longer than 300 ms?
+  definition: Tail latency describes the slow end of a response-time distribution. Define the population, observation window and timing boundaries before comparing high percentiles.
+  distinction: A retry starts a new attempt clock. The user still waits from the first submission until the report is available. Count each logical export once, including its retries in elapsed time.
+  check: Follow 100 exports submitted in one minute to completion. Of these, 98 take 80 ms, one takes 480 ms and J takes 800 ms. In ascending order, nearest-rank p99 is observation 99, or 480 ms. Two exports exceed 300 ms. J is the maximum.
+  boundary: One slow trace cannot establish a percentile or its cause. If some exports are still pending at cutoff, report their count and elapsed waits separately. A percentile of completed exports alone may hide the slowest cases.
+  zh: 尾部延迟
+  series: retry-progress
+  references:
+    - https://sre.google/sre-book/service-level-objectives/
+    - https://www.postgresql.org/docs/current/functions-aggregate.html

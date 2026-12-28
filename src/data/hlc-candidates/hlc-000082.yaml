@@ -4,3 +4,14 @@ domains:
   - D31
 sources:
   - handoff: D31
+guide:
+  question: Only one in five repairs in the target queue is easy. Can we plan around B's 90% pass rate?
+  definition: Distribution shift is a change in the distribution of data between settings. Here the share of easy tasks drops from 80% in B's evaluation to 20% in the target queue.
+  distinction: Confounding asks what explains a difference between versions. Shift asks whether results travel to another setting, even for a single fixed version.
+  check: Hold B's pass rates at 95% for easy tasks and 70% for hard tasks. Out of 100 target tasks, expect 19 passes among 20 easy cases and 56 among 80 hard ones. Check this 75% scenario against a fresh sample from the queue.
+  boundary: Reweighting assumes stable rates within each level. If the target includes a new kind of link absent from evaluation, measure it separately before projecting a rate for the whole queue.
+  zh: 分布偏移
+  series: agent-evaluation
+  references:
+    - https://proceedings.mlr.press/v139/koh21a.html
+    - https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring

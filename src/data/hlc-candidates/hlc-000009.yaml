@@ -5,3 +5,12 @@ domains:
 sources:
   - handoff: D04
 seed: S08
+guide:
+  question: Two links say “Activity”. Which one will tell you whether a task was accepted?
+  definition: Information scent is the value a person expects to find along a path for a particular goal. The label, nearby context and prior experience shape that estimate before the destination opens.
+  distinction: An arrow may tell someone a row opens. A label such as “Intake receipts” suggests why to open it. A completion log alone may omit work that never finished.
+  check: Keep destinations, order and load times fixed. Compare two identical labels with “Intake receipts” and “Completed runs”. Ask one group to find proof of receipt and another to find a finish time. For each task, count correct first choices, backtracks and completions.
+  boundary: If a label attracts more clicks but sends readers looking for finish times to the wrong page, revise it. Human navigation results alone cannot predict how an agent will choose a tool.
+  zh: 信息气味（路径线索）
+  references:
+    - https://www.nngroup.com/articles/information-scent/

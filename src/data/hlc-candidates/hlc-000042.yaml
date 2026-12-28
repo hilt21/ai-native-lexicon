@@ -5,3 +5,12 @@ domains:
 sources:
   - handoff: D18
 seed: S11
+guide:
+  question: Two workers both received “claimed” for one task. Can the history satisfy the claim rule?
+  definition: Linearizability requires a legal sequential explanation of an object's operations that preserves each caller's order and the real-time order of nonoverlapping calls. Pending calls may be completed by appending responses or left out of the completed history.
+  distinction: An atomic read followed by an atomic write still leaves room for another worker to act between them. Check the whole claim operation against its rule. Deduplicate receipts for the same operation before counting successes.
+  check: Start with one free task. Only a free task can be claimed, and a successful claim makes it busy. With no release, A runs from 1 to 4 and B from 2 to 3. Both report success. Try A then B and B then A. In either order the second claim must fail.
+  boundary: If A returns success, then releases the task before B starts, both successes are legal. If a release was invoked but its reply is missing, consider whether it could have taken effect before rejecting the history.
+  zh: 可线性化性
+  references:
+    - https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf

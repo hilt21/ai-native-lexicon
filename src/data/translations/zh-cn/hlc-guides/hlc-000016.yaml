@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000016
+units:
+  - path: question
+    translation: 回放速度不变，读者能看出任务何时换了负责人吗？
+    source_fingerprint: sha256:12eab0ed1806241610966100c6cb06936e418684c24f22e004b46d5f067c7813
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 冲击帧在关键时刻短暂改变画面。可以用一帧或几帧不同的轮廓、剪影或对比来突出变化。
+    source_fingerprint: sha256:891ff0180634a27ea846b7293c9032a8ba269a1c0f453bbdee3a12b391084c29
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 交接时可以给接手者描边，不延长交接画面。稍后才来看的人还需要常驻标签，才能查到谁接手了任务。
+    source_fingerprint: sha256:3a6ffc709580ba125f77b51629ea1fd31171e5834ad43611441c61a1faaf5a45
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 两版都保留“42 · A → B”这条事件记录，仅一版加描边。询问谁在第几条事件接手，再跳过第 42 条、关闭动态效果，分别复查能否答对。
+    source_fingerprint: sha256:934e405a6d99cd8c72623d9c54b97f6bb9d3fdf6177e720af258ca00a8e7f23f
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若跳过强调画面就无法查清交接，先补全事件记录。若描边让人看错执行者，或没有帮助，就去掉描边。
+    source_fingerprint: sha256:32e02e6ec52b9df09e0f9017eb0e8eb7000d00b396ca95c813a8bbffee3a93e8
+    review_status: reviewed
+    reviewed_at: 2026-12-28

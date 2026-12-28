@@ -5,3 +5,14 @@ domains:
 sources:
   - handoff: D19
 seed: S10
+guide:
+  question: A owns the document lock and needs the queue lock. B owns the queue lock and needs the document lock. Can either proceed?
+  definition: Deadlock freedom rules out reachable states in which the participants under study are stuck waiting with no permitted way to proceed. Define the participants, allowed exits and successful terminal states first.
+  distinction: An unrelated heartbeat may continue while A and B remain blocked. Conversely, two workers may keep yielding to each other and make no progress even though both can still act.
+  check: Assume exclusive locks and release only after acquiring both. Let A take the document and B take the queue before either requests the second lock. Check the resulting waits. Then require both to take the document first and try to reproduce that same cycle.
+  boundary: If a timeout can actually release a held lock, the cycle alone no longer establishes deadlock. A timeout that only logs an alert changes nothing. Removing this cycle does not prove that each worker will finish.
+  zh: 无死锁性
+  references:
+    - https://lamport.azurewebsites.net/tla/book-21-07-04.pdf#page=240
+    - https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html
+    - https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html

@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000007
+units:
+  - path: question
+    translation: 两次检索都在两秒后完成。用户觉得漫长的是哪一段？
+    source_fingerprint: sha256:664c5e0c40269fa38f34cd29c915905bdfd6055b599326f098485a687fb3cd23
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 感知延迟是人对等到某个特定事件所需时间的主观感受。收到回执、拿到第一个可用结果和全部完成，可以分别结束不同的等待。
+    source_fingerprint: sha256:5961ffd575d56c864caaffe49b520fc4e035e59ee16197da7c01962353a01622
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 时间戳能量出实际耗时，用户估计的时长反映等待感受。再次点击也可能源于不确定请求是否送达，需要单独记录。
+    source_fingerprint: sha256:dff825d2bdd8fdac56ab05605d448590c9ee3823088661e6f4a12e4716d973f7
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 把等价检索任务随机分到两种界面。两版都在第 2 秒返回相同结果，只有一版在第 0.1 秒显示真实回执。先让用户估计等到结果的时长，再公布计时。另记重复提交次数。
+    source_fingerprint: sha256:1ce307a10d545b3716e54cd9a9e84080fc04d8de6bbe813c23ddbe2c8c7f03de
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若重复提交减少，主观等待时长却没有变化，只报告重复提交减少。现有结果无法说明等待感缩短或执行加快。
+    source_fingerprint: sha256:76c2ac10a88b080b0395dead6eff2bacc7aad984a2d81863e394ebb495d167cc
+    review_status: reviewed
+    reviewed_at: 2026-12-28

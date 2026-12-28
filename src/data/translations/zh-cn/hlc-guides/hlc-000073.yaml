@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000073
+units:
+  - path: question
+    translation: 外部文献索引不可用，研究简报还能交付哪些部分？
+    source_fingerprint: sha256:d781845d40f4259587c3926fdb0a6ccd0390be189cc23bf9269ca00a8a3ad012
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 优雅降级是在故障期间缩小服务范围，保住事先约定的核心能力。每项仍然有效的承诺，都要有可用的信息来源支撑。
+    source_fingerprint: sha256:fbe304a70f8ca50ec0ba524bcb3ba7648ef87ab4def5c46b9d3e7fcc15fe07d9
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 备用路径决定改走哪条路，降级规则决定这条路还能承诺什么。缓存中的引文可以标识文献，却未必能确认它是最新版。
+    source_fingerprint: sha256:f6849e73e56e90867a17880ce09976986dfcbcc121b7f2b526ee224692c3d1d8
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 保留本地笔记，断开外部索引。检查能否生成标注资料日期的提纲，指出外部核对尚缺，并阻止“已核对全部修订”的结论。恢复连接后，先比对版本再撤掉警告。
+    source_fingerprint: sha256:eb5746be5efc39c9cf374e542c81096922d73dc830119a539b79f4ad89b2c259
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若唯一交付要求是确认当前版本，即使提纲有用，核对任务也仍应标为未完成。
+    source_fingerprint: sha256:554575f7037184115ba2696af75f6ba90c7d1d041eb84d7abe9e7769a08b7582
+    review_status: reviewed
+    reviewed_at: 2026-12-28

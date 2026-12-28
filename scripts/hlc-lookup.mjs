@@ -19,7 +19,7 @@ export function lookup({ content, resource_version, links }, query, expectedVers
   ]));
   const matchedLabs = content.labs.filter(lab => matches([lab.id, lab.term, lab.zh]) ||
     lab.scenes.some(scene => matches([scene.question, lab.id + '/' + scene.id])));
-  const candidates = content.candidates.filter(c => matches([c.id, c.term, ...c.aliases ?? []]) ||
+  const candidates = content.candidates.filter(c => matches([c.id, c.term, c.guide?.zh, c.guide?.question, ...c.aliases ?? []]) ||
     seeds.some(s => s.id === c.seed) || matchedLabs.some(l => l.id === c.lab));
   const selected = content.seeds.filter(s => seeds.includes(s) || candidates.some(c => c.seed === s.id));
   const labs = content.labs.filter(l => matchedLabs.includes(l) || candidates.some(c => c.lab === l.id) ||
@@ -33,7 +33,7 @@ export function lookup({ content, resource_version, links }, query, expectedVers
   return {
     resource_version, schema_version: content.schema_version, model_version: content.model_version,
     source: content.source, mapping_source: content.mapping_source, scope: content.scope,
-    result: problems.length || selected.length || labs.length ? 'checks_only' : candidates.length ? 'listed_only' : 'no_match',
+    result: problems.length || selected.length || labs.length || candidates.some(c => c.guide) ? 'checks_only' : candidates.length ? 'listed_only' : 'no_match',
     problems, candidates, seeds: selected, labs,
     links: Object.fromEntries(targets.map(id => [id, links[id]])),
   };

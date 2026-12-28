@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000094
+units:
+  - path: question
+    translation: B 通过的题里，有 8 道连同答案用于提示词调优。它们能说明 B 会做新题吗？
+    source_fingerprint: sha256:f07c5e6aecf9ad91512dd437e2bd95d3a794febab2e0e7a3d34762fd459e9666
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 原本为测试保留的信息进入了开发过程，或通过约定输入以外的途径被系统获取，破坏了测试应有的独立性，就发生了评测污染。
+    source_fingerprint: sha256:e3b1e18f967ae009888fd101a6097bf83608089510984bcd981c07db19f7b37e
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 共用文档模板只是一条线索。本例有带日期的记录，显示团队用这些原题和解法选择了 B 的提示词。这能确认接触，却量不出 B 获益多少。
+    source_fingerprint: sha256:231472c3d2a64b7a11bd68dfc338e38381b9569b4f8a45c4aca53f81b0e4a2c3
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 按题号、源文件版本和解法比对调优日志。先隔离这 8 道通过题。余下 92 道，B 通过 82 道。冻结两个版本，另用一组与调优过程隔离的新题测试。
+    source_fingerprint: sha256:0aaf0c5ceabecf19df4be506191c633f0713697298a1d0e9f7d2e65af6c2729c
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 剩下的分数描述了另一批样本。它无法还原 B 从未接触这些题时会得多少分。精确匹配也可能漏掉换过措辞的题。
+    source_fingerprint: sha256:7a1a896da0b9430261bf0b14a9cc1e9f518c9e7b7475f216ff617727ce681fe7
+    review_status: reviewed
+    reviewed_at: 2026-12-28

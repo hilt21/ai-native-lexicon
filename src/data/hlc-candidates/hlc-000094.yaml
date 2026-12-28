@@ -4,3 +4,14 @@ domains:
   - D35
 sources:
   - handoff: D35
+guide:
+  question: Eight of B's passing cases appeared with solutions during prompt tuning. What can they tell us about unseen tasks?
+  definition: Evaluation contamination occurs when information reserved for a test enters development or reaches the system outside the allowed inputs, compromising the intended independence of the test.
+  distinction: A shared document template is a lead. A dated record showing that the exact tasks and solutions were used to select B's prompt establishes exposure. It does not measure how much B benefited.
+  check: Match task IDs, source revisions and solutions against the tuning log. Set aside the eight exposed passes. B has 82 passes in 92 remaining cases. Freeze both versions and test them on a new set kept separate from tuning.
+  boundary: The remaining score describes a different sample. It cannot recover the score B would have earned without exposure. A failed exact match can also miss paraphrased cases.
+  zh: 评测污染
+  series: agent-evaluation
+  references:
+    - https://scikit-learn.org/stable/modules/cross_validation.html
+    - https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/

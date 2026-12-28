@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000033
+units:
+  - path: question
+    translation: 导出请求连续两次超时。提交三次，会创建三个任务吗？
+    source_fingerprint: sha256:d713a9e61a1b2668ee5c3e654706b1c2cfc14400d08ecf01ac3fd755b029820d
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 同一个请求重复执行，预期效果与执行一次相同，就具有幂等性。这里约定的效果是为一次导出意图创建一个任务。
+    source_fingerprint: sha256:c3d690b0feecec9111794315a7fc70b5421aea4c78dc8f8fc86dd34feb48dc90
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 重试策略决定何时再试。幂等键帮助识别同一个意图。只看键，或看到三份相同回执，都无法确定实际建了几个任务。
+    source_fingerprint: sha256:0a8d75687712007d35bd7af4da0a54028698df53e7502962651fb924e2c9e980
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 让前两次回执丢失。同一调用者在 0、100、200 ms 以相同参数和键 K 提交导出。对照只提交一次的建单流水，两组都应只建一个任务。再用新键发起另一次独立导出，确认可以新建任务。
+    source_fingerprint: sha256:217d6c274d8a97533333021640a4885e0ca882b80ca713a00ac66aeada0c3f3e
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 约定时窗内，K 对应第二次建单就推翻了判断。三条尝试日志不构成反例。若键已过期或参数已变，先查约定是否仍算同一请求。
+    source_fingerprint: sha256:0a9d57319a260323b5a05adeb93abb8a8b973699e49b4487d5a1c5b9161e3340
+    review_status: reviewed
+    reviewed_at: 2026-12-28

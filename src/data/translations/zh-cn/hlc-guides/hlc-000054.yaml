@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000054
+units:
+  - path: question
+    translation: 执行器没给新名额。客户端重试，调度器就能多发一个任务吗？
+    source_fingerprint: sha256:a31b786e994b2d87a67a3a6433c5766c0c8cba50cce9976be3cec0baec926b9c
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 反压让下游根据自身容量变化，约束上游生产或发送的节奏。本例中，执行器每给一份额度，调度器就能发送一个任务。
+    source_fingerprint: sha256:63b8ff2229eb579902c85b5474b4f586baf1b5c64ad86a89ea162a556edd3b0b
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 固定限速可以让发送变慢，却未必跟踪执行器的容量。队列增长说明供需失衡。要找出真正改变发送行为的下游反馈。
+    source_fingerprint: sha256:a565d73e9712a6fe5ed556504210fd32c3c38cb2416268f6600d64ec9a813398
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 250 ms 发出第三个任务，额度用完。J 已就绪，先不给新额度，检查调度器是否停止向执行器发任务。到 500 ms 给一份额度，核对只发出 J。再推迟授权重做一次，看发送时刻是否随之推迟。
+    source_fingerprint: sha256:7e2570796cce41412c90b6d17a40fd605049d4afcb4a7b47d1d029ad8f68c594
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 初始额度为零时，任一时刻的累计发送数都不能超过累计授权数。余额为零仍发送就违反规则。即使调度器遵守约定，若入口接单不受限，队列仍可能增长。
+    source_fingerprint: sha256:358bb66785c06c391cc389b295058612981c5e37f103582eb673e4ad65404531
+    review_status: reviewed
+    reviewed_at: 2026-12-28

@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000079
+units:
+  - path: question
+    translation: 一次更新让四个分区中的一个失效，就有四分之一的查询失败吗？
+    source_fingerprint: sha256:7375bb43b0a27eb653b273d69daa5bb1947d6172c50e0e7b8da4bf8b848013a2
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 故障影响范围描述一个故障的后果可能波及多大范围。先说明边界、统计对象和观察窗口，再对照可能暴露的对象与实际观察到的影响。
+    source_fingerprint: sha256:a8f40fcb8093b0471582b78f0f195175b888aaa3d606ddfac1cd24fba0ca6caf
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 发布范围记录谁收到变更。影响范围记录谁失去服务。只更新一台备机时，查询可能全部成功。共享依赖则可能让故障波及发布范围之外。
+    source_fingerprint: sha256:54a7e6c381894f6c6cfc9c2f097ea6a329571616e4dfc0b8407cfb363943251d
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 重放 8 个租户的同一组 120 条请求。一轮只让 C1 两台失效，另一轮只让 C4 两台失效。两区各有两个租户，C1 有 12 条请求，C4 有 48 条。比较失败占比，并核对其他分区仍可服务。
+    source_fingerprint: sha256:9cbec93c1b2ce9aa7b4b21c8fdcb71a96246423466dba07a6034dda6ab491936
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 10% 和 40% 只适用于这组负载及不跨区转发的约定。若其他分区分担流量，还须计入那里新增的失败。请求数不能说明中断持续多久。
+    source_fingerprint: sha256:1937de4bfcf1e1d6362c10818c2042dd0f790c6f86cec53d3c0b9395bdb026c6
+    review_status: reviewed
+    reviewed_at: 2026-12-28

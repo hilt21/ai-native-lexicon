@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000002
+units:
+  - path: question
+    translation: 重试很快盖过了第一次失败。回放该在那里停一下吗？
+    source_fingerprint: sha256:c0dda7536ddac5bcccab360883fa8de20d4877e31b994ef7e3afb3ed3b737a7f
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 命中停顿让接触双方的动作短暂停住，突出命中瞬间。迁移到轨迹查看器，可以让回放光标在选定事件上短暂停留。
+    source_fingerprint: sha256:4d80b63ff7f195f70e40dae0d408c5a98d645e8e489b3d1ee797c7c00842ee51
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 停顿改变事件在眼前停留的时间，冲击帧改变当时的画面。两种处理都应保留原始时间戳。
+    source_fingerprint: sha256:37b960175d9bfddd634b36874d5894d9479c49230a88b9c861b20f664b05b872
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 同一条轨迹在 840 毫秒失败，880 毫秒重试。比较正常回放和在失败处停留 200 毫秒两种版本。请读者指出首次错误和时间，记录误判、查看耗时和漏掉的按键。
+    source_fingerprint: sha256:662e6b818036fb42f437353ac89937f2c403031ee496aed76d5fa5b4cfe6ec75
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 记录中的间隔仍是 40 毫秒。若读者误读成 240 毫秒、错过下一事件或无法及时取消，就撤掉停顿，保留带时间的标记。执行器始终照常运行。
+    source_fingerprint: sha256:ffdbdde2c7f784ad19cd727e1f6e8addbd5e8effdfb1e9d2700a73fae0f18f04
+    review_status: reviewed
+    reviewed_at: 2026-12-28

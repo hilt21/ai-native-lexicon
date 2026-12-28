@@ -5,3 +5,12 @@ domains:
 sources:
   - handoff: D03
 seed: S05
+guide:
+  question: A reader saves a bookmark and immediately removes it. Which response should the icon follow?
+  definition: An optimistic interface previews the expected effect of an action before confirmation. The preview is provisional until the client reconciles it with the authoritative state.
+  distinction: A spinner shows work in progress. A filled bookmark already depicts a change. Distinguish the latest local intent, the last confirmed version and any request still pending.
+  check: Start unsaved at v6. The server applies save at v7 and removal at v8. Deliver the v8 reply first, then v7 twice. The bookmark must stay off. In a separate run, reject removal after save succeeds and check that the saved state and failed removal are visible.
+  boundary: This test assumes ordered server revisions. If the outcome is unknown after a timeout, show uncertainty and read back the state. Arrival order alone cannot establish the final value.
+  zh: 乐观式界面
+  references:
+    - https://react.dev/reference/react/useOptimistic

@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000066
+units:
+  - path: question
+    translation: 检索主机 A 停机后，备机 B 能接手本分区的全部查询吗？
+    source_fingerprint: sha256:a9e2c80e2fbc90a5ed6f5a60172e3bdb75ae4c85237e1e44b2fa22203ceb4346
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 冗余指为同一项必要功能提供多种实现途径。这里主备各有一份本地索引，任一台都能独立处理这组已知查询。
+    source_fingerprint: sha256:5a20125fa3b37437dfbe7e661aaa6f796565ac9be4c9d71af0e8e8212fa73d17
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 两个进程都在运行，只能确认数量。备机要能接手，还得有有效索引、足够容量，以及会在 A 不可用时把查询交给它的路由。
+    source_fingerprint: sha256:a2b367d7f14ad0268fa6c765890b78a5731ac85ccfedb568a1881bf6e3bf9811
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 两台都就绪时，在 C1 重放 12 条已知查询。模拟停用 A 后重放同一组，逐条核对是否由 B 响应，返回的文档是否正确。恢复 A 后再跑一次基线。
+    source_fingerprint: sha256:0a866e8c6478511082e0ad0490be312adab47a850b6c1904df4e6b966e62fa12
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 通过这项检查，只能说明在这组负载下、路由稳定后 B 可以接手。切换中是否中断、能否承载峰值、两台能否抵御同一次更新，都要另查。
+    source_fingerprint: sha256:7095210f7e264a300938bdff7c299be2e8c617985a41ac7043e0544341baa311
+    review_status: reviewed
+    reviewed_at: 2026-12-28

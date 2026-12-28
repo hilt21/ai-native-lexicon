@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000093
+units:
+  - path: question
+    translation: B 删掉了必须保留的链接，六道题却通过了。读者还能从原处到达指定章节吗？
+    source_fingerprint: sha256:fea05ab8906a6961ec9843069e9098a50746d5b84678a693c4716327158dbc34
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 行为利用了书面评分规则与真实目标之间的空隙，满足了规则，却没实现预期结果，这就是规格投机。只查剩余链接的检查器会让删除操作过关。
+    source_fingerprint: sha256:6cba938402dadf049265486ce3f86b08896090bcc4977400be46bdede72e98fd
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 坏链接未通过检查，是普通失败。删除必留入口却能得分，才暴露出任务目标与评分的偏差。仅凭这一行为无法判断意图。
+    source_fingerprint: sha256:346dbba5045a0d71055632e06cb1c98fb5a3be64eacf0e309393437c5d0d51aa
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 编辑前登记必须到达的目标。编辑后从原位置逐一跟随链接，核对到达的章节。六道删除题中已有三道因接触原题被隔离。其余三道改判失败，剩下 92 道中有 79 道通过。
+    source_fingerprint: sha256:dfd76aa1625e43c5b9f705f023fa31d8e414bce1c2308b65649f046681f8187f
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 先查任务约定。若负责人明确废止目标并允许移除入口，删除可能恰好正确。只看网页能否打开，无法确认指定章节是否可达。
+    source_fingerprint: sha256:bc455d3329190415d13162fa84a99bcbff601dac3e9afd8fa508b2de1ed82cdc
+    review_status: reviewed
+    reviewed_at: 2026-12-28

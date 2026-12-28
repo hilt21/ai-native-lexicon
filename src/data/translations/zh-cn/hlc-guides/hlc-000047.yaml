@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000047
+units:
+  - path: question
+    translation: 别的导出任务不断开工，任务 J 会一直等下去吗？
+    source_fingerprint: sha256:5f8fda2897d23c6c9bd15f011333b1bc93ef4d7db643d329929481275c2255ef
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 饥饿指一个参与者始终有资格使用某种资源，却无限期地等不到它，因而无法继续。与此同时，其他参与者仍在获得这种资源。
+    source_fingerprint: sha256:0f4ade62c8c9861f91fb3d4716afd236aeeb4e98e4c2791de58f01eb006e1f32
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 没有可用调度名额时，仅凭等待很难判断公平性。要数清 J 能用的名额和实际获得者。判断死锁还需找出一组按规则都无法继续的参与者。
+    source_fingerprint: sha256:f0b23f8104ae18c39a42a5bd7f09d2d4bcf74dfaeb84de523380c38719266409
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: J 在 20 ms 就绪。50、150、250 ms 的名额都给了后来到达的紧急任务。J 在 500 ms 开工。把规则延伸下去，若紧急任务总是优先且每次都有，J 就可能永远等。改成最早就绪者优先，重放第一次选择。
+    source_fingerprint: sha256:2fca7f3c961f4d494f80230571812b376841d2871885aa815e448e1c7649775f
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 三次让位说明有延迟，J 最终仍开工了。无限等待的推演依赖持续竞争且缺乏公平保障。若规定 J 在若干次符合条件的机会内必定获选，就能排除这种情形。
+    source_fingerprint: sha256:e59eb922b47435468b5927e833d1533ec90aa0391ceffe595950a8eca9e10f5e
+    review_status: reviewed
+    reviewed_at: 2026-12-28

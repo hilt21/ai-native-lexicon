@@ -13,7 +13,7 @@ import '../styles/atlas.css';
 const locale = routeLocale(Astro.url);
 const cn = locale === 'zh-CN';
 const ui = uiFor(locale);
-const { atlases, labs, concepts, primitives } = await getLocalizedCatalog(locale);
+const { atlases, labs, guides, concepts, primitives } = await getLocalizedCatalog(locale);
 const atlas = atlases.find(item => item.id === 'atlas')!;
 const candidates = (await getCollection('hlcCandidates')).map(entry => entry.data)
   .sort((a,b) => a.id.localeCompare(b.id));
@@ -49,7 +49,7 @@ const types = cn ? {mechanism:'设计机制',measure:'感知量',principle:'设�
       {sections.map(([id,label]) => <a href={'#'+id}>{label}</a>)}
     </nav>
     <section id="candidates" tabindex="-1">
-      <CandidateIndex {atlas} {labs} {candidates} {locale} />
+      <CandidateIndex {atlas} {labs} {guides} {candidates} {locale} />
     </section>
     <section id="questions" tabindex="-1">
       <h2>{cn?'你遇到了什么问题？':'What happened?'}</h2>

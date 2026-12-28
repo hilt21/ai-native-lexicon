@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000067
+units:
+  - path: question
+    translation: A 和 B 各有本地索引。为什么一次更新让两台都无法服务？
+    source_fingerprint: sha256:8c42a24236da8081c3200dd78b7092a74d2be9adde3c0c0bf36fd5740555be86
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 原本视为相互独立的多个对象，因为同一个原因失效，称为共因失效。本例两台加载器各自读取同一版索引，都因缺少必填字段而拒绝加载。
+    source_fingerprint: sha256:03112b45edbee9511c201b8c520cb3d76dc8b8deb964c3283f7a262ed11c6e05
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 同样的报错或相近的时间只提供线索。先查每台实际收到了什么。若 A 先失效，转移的负载随后压垮 B，应查故障如何从 A 传到 B。
+    source_fingerprint: sha256:316fb948681cd7fb8745fabfbd4bda6e1d831b2c08fdd40accbb3cefc09788eb
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 把两台分开测试，核对它们是否都因缺少 locale 字段而拒绝 V2。只把 B 回退到 V1。此时 A 仍拒绝 V2，B 应答对全部 12 条。再交换角色复查。
+    source_fingerprint: sha256:54402a72b34c7d849e34609c7df03b3335a979ea4361d3271e444568603af98d
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 如果只有 A 收到 V2，而 B 早因别的原因不可用，就不能把两次失效都归给这次更新。先核对各自的版本和加载结果。
+    source_fingerprint: sha256:8cf2f643e3ad0f08ea6aea7097536c7c8d5c8def8ab0798b0f967ed198381632
+    review_status: reviewed
+    reviewed_at: 2026-12-28

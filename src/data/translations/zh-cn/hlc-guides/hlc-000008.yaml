@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000008
+units:
+  - path: question
+    translation: 读者刚点收藏又取消，图标该听哪次回执的？
+    source_fingerprint: sha256:6c09814eff9bfe3537c48eff40d43d423fb4dfbac3d838e04290ea8a36bb5620
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 乐观式界面在收到确认前先展示操作的预期结果。这个预览是暂态，客户端还要与权威状态核对。
+    source_fingerprint: sha256:8192c51df7fcea7f9e7967a6673c6d5c230b217d59c974c9556aa3317629fbdc
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 加载指示只表示正在处理，实心书签已经表达了状态变化。需要区分用户最新意图、最近确认的版本和仍在途的请求。
+    source_fingerprint: sha256:e9d03d7d07af0c95303ccecef5550bb77457c22c4c92ab8bf0d917d20a1158c3
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 初始 v6 未收藏。服务端依次在 v7 收藏、v8 取消。先送达 v8 回执，再重复送达两次 v7，图标应保持未收藏。另跑一次，让收藏成功、取消被拒，检查界面能否同时说明仍已收藏和取消失败。
+    source_fingerprint: sha256:37f2b27216cd08f8e7daf16af92d47577c8c65eed7706394978aae5d63287121
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 此例假定服务端版本可排序。超时后结果未知时，标明待核实并回读状态。仅凭回执抵达顺序无法确定最终值。
+    source_fingerprint: sha256:30e0e28aab2062e48dcba45ab68f9e53a4dc6b156f3435665eeec778bab79b14
+    review_status: reviewed
+    reviewed_at: 2026-12-28

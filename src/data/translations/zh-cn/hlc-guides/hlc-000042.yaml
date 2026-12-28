@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000042
+units:
+  - path: question
+    translation: 两个执行者都收到同一任务“领取成功”的回执。这段历史符合领取规则吗？
+    source_fingerprint: sha256:05d0078ca39fbec983c4b83b8e464a4ee07a6ae38cc06e4924bce4b33901493a
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 可线性化性要求对象的操作能解释为一次合法的顺序执行，保持每个调用者的操作次序和不重叠调用的实时先后。对未决调用，可以追加响应使其中一部分完成，再从完成历史中略去其余调用。
+    source_fingerprint: sha256:001a0593885abfc7cd3eddd8bb8b732ff3643d145adf85b10b2f339f50ef9f70
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 原子读和随后的原子写之间，仍可能插入另一执行者的操作。要按领取规则检查整个操作。先辨认同一次操作的重复回执，再数成功次数。
+    source_fingerprint: sha256:c0380560d1c270632127c9a561479b2cbc681344165c2fe32aaf0ea37718baa4
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 任务起初空闲，仅空闲时能领取，成功后即占用。期间无人释放。A 在时刻 1 调用、4 返回，B 在 2 调用、3 返回，两次均报成功。试排 A 先或 B 先，两种顺序下第二次领取都应失败。
+    source_fingerprint: sha256:790d85e3bd8fd9d3a8a9452dfab59cc59b9e31c47e226811dbf0053fa31edab0
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若 A 成功后完成释放，B 才开始领取，两次成功就可以成立。若已调用释放却缺少回执，先检查它是否可能已经生效，再决定能否否定这段历史。
+    source_fingerprint: sha256:14d34a4d6ea77787b3cc7373cc8789d697212be84adcf9f8735067c4bb334b1a
+    review_status: reviewed
+    reviewed_at: 2026-12-28

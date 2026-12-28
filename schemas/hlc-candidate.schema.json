@@ -114,6 +114,58 @@
       },
       "additionalProperties": false,
       "minProperties": 1
+    },
+    "guide": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "definition": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "distinction": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "check": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "boundary": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "zh": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "series": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "references": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^https:\\/\\/[^\\s]+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "question",
+        "definition",
+        "distinction",
+        "check",
+        "boundary",
+        "zh",
+        "references"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

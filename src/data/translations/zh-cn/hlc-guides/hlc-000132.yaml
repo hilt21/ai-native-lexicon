@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000132
+units:
+  - path: question
+    translation: 修复链接时，B 的通过率为 90%，A 为 80%。为什么按难度分组，B 两档都更差？
+    source_fingerprint: sha256:03fad1f526d529d8a1907bb19070e6a64b029b2dfb75534692e6d4bd85e4ff0c
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 如果某个事先存在的因素既影响任务分给谁，也影响任务结果，就可能混淆我们对版本效果的判断。这里，易题更可能派给 B，也更容易通过。
+    source_fingerprint: sha256:0763651ce6609284edb3d53f38ed694205f78f50cda8236856bc1ccd97233afd
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 总体结果和分组结果方向相反，是数字呈现的现象。要解释它，得查怎么派题，难度又是什么时候标的。
+    source_fingerprint: sha256:9616eee22347caad949164e38ff46dde8bb3c3ecc5d48601c65e8d16875911ae
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: A 的易题通过 20/20，难题通过 60/80。B 的易题通过 76/80，难题通过 14/20。给两版相同的权重，易题和难题各占一半。A 得 87.5%，B 得 82.5%。
+    source_fingerprint: sha256:2e7fe6ced9be761160cd107c3fb5b29ea017cfa498af16788358fa2a2c7bf738
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 统一权重只处理了已记录的题型比例。同档内的题仍可能不同。要把差异归因于版本，应让两版各自独立地做同一批新题。
+    source_fingerprint: sha256:bdf77c920993fbf8ee5ebb725cfc5869a81c319f436b0ef60205d699a7a265db
+    review_status: reviewed
+    reviewed_at: 2026-12-28

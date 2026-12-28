@@ -1,3 +1,4 @@
+import { guideFields } from './candidate-input.mjs';
 import { createHash } from 'node:crypto';
 
 function normalize(value) {
@@ -17,7 +18,9 @@ export function translationUnits(kind, target_id, data) {
     const descriptor = {kind,target_id,path,source,context};
     units.push({...descriptor, sourceFingerprint:fingerprintUnit(descriptor)});
   };
-  if (kind === 'atlas') {
+  if (kind === 'hlc-guide') {
+    for (const path of guideFields) add(path, data[path], { zh: data.zh, references: data.references });
+  } else if (kind === 'atlas') {
     for (const path of ['clusters.name', 'domains.name', 'roles.name', 'roles.question', 'seeds.question',
       'seeds.distinction', 'seeds.check', 'seeds.evidence', 'paths.question']) {
       const [group, field] = path.split('.');

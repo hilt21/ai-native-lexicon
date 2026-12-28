@@ -40,11 +40,12 @@ The [read-only application export](../src/pages/high-leverage-concepts.json.ts) 
 
 | Field | Contract |
 | --- | --- |
-| `content.schema_version` | Shape of the application export, initially `1.0.0`. Reject unsupported versions before interpreting fields. |
+| `content.schema_version` | Shape of the application export, `1.1.0` adds optional candidate guides to `1.0.0`. Reject unsupported versions before interpreting fields. |
 | `content.model_version` | Replay protocol from the [scenario registry](../src/domain/content/lab-scenarios.mjs). Compare with the link's `v`. Bump for incompatible model semantics. |
 | `resource_version` | SHA-256 of UTF-8 JSON for `content` with recursively sorted object keys, compact ECMAScript serialization and significant array order. Candidates sort by ID. Deployment links and timestamps are excluded. Cite the full digest and retain a snapshot for historical reproducibility. |
 | `content.scope` | Boundaries for registration, notes, discovery and simulations. Null judgments are unspecified. No formal acceptance, verification or translation decision follows from inclusion. |
 | `content.candidates` | Stable IDs, terms, optional disambiguation and aliases, registered domains/roles, listing sources, optional primary seed/lab. Resolve handoff pointers against `content.source`. |
+| `content.candidates[].guide` | Optional English question, definition, distinction, check and boundary, plus Chinese name `zh` and supporting URLs in `references`. Optional `series` groups checks on one example. Read limits before citing any illustrative data. |
 | `content.problems`, `seeds` | Join by seed ID. Preserve the original wording, mapping, check, evidence limits and source URLs. Related formal records have their own pages. Only `mapping.kind = reuse` identifies a reused definition. |
 | `content.clusters`, `domains`, `roles` | Resolve classification IDs here. Domain membership can also follow a primary seed or the lab route from origin through intermediate domains to destination. |
 | `content.labs` | Lab IDs own ordered scenes. A missing `relation.seed` identifies an extension. Keep `related` references separate. Read the transfer, check, boundary, sources and scope before using a result. `challenge` selects the counterexample scene. |

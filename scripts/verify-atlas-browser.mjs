@@ -2,11 +2,13 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { readCatalog } from '../src/domain/content/catalog.mjs';
+import { resolveCatalog } from '../src/domain/content/localize-catalog.mjs';
 import { verifyTrial } from './verify-trial-browser.mjs';
 
 export async function verifyAtlas(browser, origin, evidence) {
   const path = '/high-leverage-concepts/';
-  const candidates = (await readCatalog()).hlcCandidates.map(entry => entry.data);
+  const catalog = await readCatalog();
+  const candidates = catalog.hlcCandidates.map(entry => entry.data);
   for (const zh of [false, true]) {
     const base = origin + (zh ? '/zh-cn' : '');
     const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -55,10 +57,25 @@ export async function verifyAtlas(browser, origin, evidence) {
       const query = page.locator('.candidate-fields input');
       const area = page.locator('.candidate-fields [name=area]');
       const role = page.locator('.candidate-fields [name=role]');
-      for (const [key, expected] of [['seed', candidates.filter(c=>c.seed)], ['only', candidates.filter(c=>!c.seed && !c.lab)], ['lab', candidates.filter(c=>c.lab)]]) {
+      for (const [key, expected] of [['seed', candidates.filter(c=>c.seed)], ['only', candidates.filter(c=>!c.seed && !c.lab && !c.guide)], ['guide', candidates.filter(c=>c.guide)], ['lab', candidates.filter(c=>c.lab)]]) {
         await kind(key).click();
         assert.deepEqual(await rows.evaluateAll(entries=>entries.map(entry=>entry.id).sort()),expected.map(c=>c.id).sort());
       }
+      await kind('guide').click();
+      const guides = resolveCatalog(catalog, catalog.translations, zh ? 'zh-CN' : 'en').guides;
+      for (const { id, units, data } of guides) {
+        const row = page.locator('#' + id.toUpperCase());
+        const texts = await row.locator('.candidate-question, .candidate-detail p').evaluateAll(nodes =>
+          nodes.map(n => [n.lang, n.textContent.trim()]));
+        assert.deepEqual(texts, Object.values(units).map(u => [u.actualLang, u.text]), id);
+        assert.deepEqual(await row.locator('a[href^="https:"]').evaluateAll(nodes => nodes.map(n => n.getAttribute('href'))), data.references);
+      }
+      await query.fill(zh ? 'Redundancy' : '冗余');
+      await page.locator('#HLC-000066 > summary').click();
+      await page.locator('#HLC-000066 a[href="#HLC-000067"]').click();
+      await page.waitForSelector('#HLC-000067:target[open]');
+      assert.equal(await query.inputValue(), '');
+      await kind('lab').click();
       await area.selectOption('D38');
       await role.selectOption('R07');
       await query.fill(zh?'迟滞':'  ＨＹＳＴＥＲＥＳＩＳ  ');

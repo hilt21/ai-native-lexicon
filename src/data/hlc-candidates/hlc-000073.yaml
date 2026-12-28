@@ -5,3 +5,12 @@ domains:
 sources:
   - handoff: D28
 seed: S06
+guide:
+  question: The reference index is offline. Which parts of a research brief can still be delivered?
+  definition: Graceful degradation preserves a defined core service during a fault by reducing what the system offers. Each remaining promise needs a source of information that still works.
+  distinction: A fallback selects another route. Degradation defines what that route can still promise. A cached citation can identify a document without confirming that it is the latest edition.
+  check: Disconnect the index while local notes remain available. Require a local outline with source dates, flag the missing external check and block the claim that all revisions were checked. On reconnection, compare editions before removing the warning.
+  boundary: If the only requested deliverable is confirmation of the current edition, an outline cannot satisfy it. Return that check as incomplete even when the outline is useful.
+  zh: 优雅降级
+  references:
+    - https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html

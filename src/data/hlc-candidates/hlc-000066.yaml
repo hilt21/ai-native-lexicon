@@ -4,3 +4,14 @@ domains:
   - D26
 sources:
   - handoff: D26
+guide:
+  question: If search replica A stops, can standby B answer every query in its cell?
+  definition: Redundancy provides more than one means of performing a required function. Here either replica can serve a known set of searches using its own local index.
+  distinction: Two running processes establish a count. A usable standby also needs a valid index, enough capacity and a route that directs queries to it when A is unavailable.
+  check: Replay 12 known queries in cell C1 with both replicas ready. Take A out of the simulation and repeat. Check that B served all 12 and returned the expected document for each. Restore A and repeat the baseline.
+  boundary: Passing this test supports takeover at this load after routing settles. It cannot establish seamless switching, peak capacity or protection against a change that disables both replicas.
+  zh: 冗余
+  series: search-outage
+  references:
+    - https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy
+    - https://docs.aws.amazon.com/wellarchitected/2025-02-25/framework/rel_withstand_component_failures_failover2good.html

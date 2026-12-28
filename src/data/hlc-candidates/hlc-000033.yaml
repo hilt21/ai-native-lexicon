@@ -4,3 +4,14 @@ domains:
   - D14
 sources:
   - handoff: D14
+guide:
+  question: An export request times out twice. Did three submissions create three jobs?
+  definition: An operation is idempotent when repeating the same request has the same intended effect as applying it once. Here the effect is creating one export job for one intent.
+  distinction: A retry policy decides when to try again. An idempotency key helps recognize the same intent. Neither the key alone nor three identical replies establish how many jobs were created.
+  check: Suppress the first two replies. Submit the same export at 0, 100 and 200 ms with key K, the same caller and the same parameters. Compare the creation ledger with a single submission. Both runs should create one job. Check that a new intent with a fresh key can create another.
+  boundary: A second creation for K within the agreed window refutes the claim. Three attempt logs do not. If the key expired or the parameters changed, check the contract before treating the calls as repeats.
+  zh: 幂等性
+  series: retry-progress
+  references:
+    - https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2
+    - https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/

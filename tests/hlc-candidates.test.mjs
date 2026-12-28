@@ -5,7 +5,7 @@ import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stringify } from 'yaml';
-import { compare, findNames, inventory, runHlc } from '../scripts/hlc.mjs';
+import { compare, findNames, inventory, reviewBatch, runHlc } from '../scripts/hlc.mjs';
 import Ajv from 'ajv/dist/2020.js';
 import { readCatalog, validateCatalog } from '../src/domain/content/catalog.mjs';
 import { candidateInputSchema, validateCandidates } from '../src/domain/content/candidate-input.mjs';
@@ -85,12 +85,37 @@ test('review highlights knowledge matches without changing their acceptance stat
   const edited = structuredClone(report);
   edited.entries.pop();
   edited.entries[0].record.term = 'Reassigned';
-  edited.entries[1].record.draft = { question: 'Why?' };
+  edited.entries[1].record.draft = { ...edited.entries[1].record.draft, question: 'Why?' };
   const result = compare(report, edited);
   assert.deepEqual(result.identityChanges, [report.entries[0].record.id]);
   assert.deepEqual(result.changed, [report.entries[1].record.id]);
   assert.deepEqual(result.changedFields, { [report.entries[1].record.id]: ['draft.question'] });
   assert.deepEqual(result.removed, [report.entries.at(-1).record.id]);
+});
+
+test('draft batches separate registration from supporting material and detect changed review inputs', () => {
+  const input = structuredClone(catalog);
+  input.hlcCandidates.push(record({...candidate,draft:{question:'Which trace?'}}));
+  const ids = [candidate.id, 'HLC-000002', 'HLC-000120', 'HLC-000089'];
+  const before = reviewBatch(input,ids);
+  assert.deepEqual(before.entries.map(e=>e.record.id),ids);
+  const [partial,seed,lab,collision] = before.entries;
+  assert.deepEqual(partial.missing,['definition','distinction','check','boundary']);
+  assert.deepEqual(partial.references,[]);
+  assert.equal(seed.seedMapping.kind,'case-only');
+  assert.ok(seed.references.includes(input.atlases[0].data.seeds.find(s=>s.id==='S02').sources[0]));
+  assert.ok(lab.references.length);
+  assert.ok(collision.matchesToReview.includes('concepts/planning'));
+  assert.throws(()=>reviewBatch(input,[]),/at least one/);
+  assert.throws(()=>reviewBatch(input,[candidate.id,candidate.id]),/Duplicate/);
+  assert.throws(()=>reviewBatch(input,['HLC-000000']),/Unknown/);
+  input.hlcCandidates[0].data.draft = {question:'Outside the batch'};
+  assert.equal(reviewBatch(input,ids).version,before.version);
+  input.hlcCandidates.at(-1).data.draft.check = 'Look again';
+  const after = reviewBatch(input,ids);
+  assert.notEqual(after.version,before.version);
+  input.atlases[0].data.seeds.find(s=>s.id==='S02').sources.push('https://example.org/other');
+  assert.notEqual(reviewBatch(input,ids).version,after.version);
 });
 
 test('review is read-only and explicit add is exclusive, validated and independent of the atlas', async t => {

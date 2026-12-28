@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000009
+units:
+  - path: question
+    translation: 两个入口都叫“活动记录”，从哪里能查到任务是否已被接收？
+    source_fingerprint: sha256:675aeb4f22cdca4140c1d6d1cc96314abaa8f01b34adacff07ddef181ca2a913
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 信息气味是人针对当前目标，对沿某条路径能找到多少有用信息的预判。入口文字、周围语境和以往经验都会影响这次判断。
+    source_fingerprint: sha256:8f513eb230350341fcb222005e4c1b8fb15e45505dbdf525e20f0c43a67ea789
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 箭头能提示这一行可以展开。“接单回执”能提示为什么要打开它。只看完成日志，可能漏掉始终没有结束的任务。
+    source_fingerprint: sha256:5c7e92151abd4dd0668841a22f3f9f55d3268b0aea8b755fb4234658c309e744
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 固定入口位置、目的页和加载时间。对比两个同名入口与分别标注“接单回执”“完成记录”的版本。一组找接收凭据，另一组找完成时间。两项任务分别统计首次选对、折返和完成情况。
+    source_fingerprint: sha256:82a2e4f36179c6ba113a3b0e669c7817e03b8b9e670768ca4068029f7c6d792a
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若某个名称吸引了更多点击，却把要查完成时间的人引错了路，就改写名称。仅凭人的导航表现无法推断智能体会怎样选工具。
+    source_fingerprint: sha256:a4dd3ed257c01f1445cff867d6b6a7fa54d1a30864e692258db6cc5dbfe43ee4
+    review_status: reviewed
+    reviewed_at: 2026-12-28

@@ -8,7 +8,7 @@ import { plan } from '../labs/progressive-disclosure.mjs';
 import { audit } from '../labs/vacuous-truth.mjs';
 import { name, timely } from '../labs/batch.mjs';
 
-export const schemaVersion = '1.0.0';
+export const schemaVersion = '1.1.0';
 
 // These are explicit replay inputs. Compute the observations with the same functions as the controls.
 function replay(lab, i) {
@@ -76,15 +76,16 @@ export function buildHlc({ atlas, candidates, labs }, localePath) {
   const domains = atlas.domains.map(({ id, cluster, name }) => ({ id, cluster, name }));
   const problems = atlas.paths.map(path => ({ ...path, aliases: problemAliases(path.id) }));
   // Allowlist public registration fields. Adding a draft or an internal field cannot publish it.
-  const entries = candidates.map(({ id, term, domains, sources, aliases, sense, roles, seed, lab }) =>
-    ({ id, term, domains, sources, aliases, sense, roles, seed, lab }))
+  const entries = candidates.map(({ id, term, domains, sources, aliases, sense, roles, seed, lab, guide }) =>
+    ({ id, term, domains, sources, aliases, sense, roles, seed, lab, guide }))
     .sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   const experiments = atlas.labs.map(edge => experiment(edge, labs.get(edge.lab)));
   const content = {
     kind: 'high-leverage-concepts', schema_version: schemaVersion, model_version: version,
     source, mapping_source,
     scope: {
-      candidates: 'Registration and provenance only. Use explicit seed and lab links.',
+      candidates: 'Registration and provenance. Use explicit guide, seed and lab links.',
+      guides: 'Illustrative checks. Read the boundary and references. Examples are not measured outcomes.',
       seeds: 'Application notes. Preserve mapping.kind and cite formal definitions separately.',
       problems: 'Checks to consider. Without independent observations, diagnosis is undetermined.',
       labs: 'Teaching simulations. Cite inputs and scope. Results do not verify real-world outcomes.',

@@ -60,12 +60,32 @@ export function inventory(catalog) {
   const count = predicate => entries.filter(e => predicate(e.record)).length;
   const summary = {
     total: entries.length, seeds: count(r => r.seed), labs: count(r => r.lab),
-    withoutSeedOrLab: count(r => !r.seed && !r.lab), drafts: count(r => r.draft),
+    withoutSeedOrLab: count(r => !r.seed && !r.lab), drafts: count(r => r.draft), guides: count(r => r.guide),
     namesToReview: entries.filter(e => e.matchesToReview.length).length,
   };
   const source = atlas.source;
   const version = createHash('sha256').update(JSON.stringify({ format, source, entries })).digest('hex');
   return { format, version, source, summary, nextId: 'HLC-' + String(last + 1).padStart(6, '0'), entries };
+}
+
+// Listing provenance is not evidence for a draft. Only include explicit guide/seed/lab references for inspection.
+export function reviewBatch(catalog, ids) {
+  if (!ids.length) throw new Error('Select at least one candidate ID');
+  if (new Set(ids).size !== ids.length) throw new Error('Duplicate candidate ID in batch');
+  const { entries, source } = inventory(catalog);
+  const seeds = catalog.atlases.find(a => a.slug === 'atlas').data.seeds;
+  const fields = Object.keys(candidateInputSchema.shape.draft.unwrap().shape);
+  const selected = ids.map(id => {
+    const entry = entries.find(e => e.record.id === id);
+    if (!entry) throw new Error('Unknown candidate ID ' + id);
+    const { record } = entry;
+    const seed = seeds.find(s => s.id === record.seed);
+    const lab = catalog.labs.find(l => l.slug === record.lab)?.data;
+    const references = [...new Set([...(record.guide?.references ?? []), ...(seed?.sources ?? []), ...(lab?.sources ?? []).map(s => s.url)])];
+    return { ...entry, missing: fields.filter(key => !(record.draft ?? record.guide)?.[key]), references };
+  });
+  const batch = { format: 'hlc-batch/1', source, entries: selected };
+  return { ...batch, version: createHash('sha256').update(JSON.stringify(batch)).digest('hex') };
 }
 
 function changedKeys(before, after) {
@@ -111,14 +131,15 @@ export async function runHlc(args, root = defaultRoot) {
     });
     return lookup(JSON.parse(data), file, args[2]);
   }
-  if (!(command === 'report' && args.length === 1) &&
+  if (command !== 'batch' && !(command === 'report' && args.length === 1) &&
       !(['find', 'review', 'add', 'diff'].includes(command) && args.length === 2)) {
-    throw new Error('Use lookup <name-or-id> [resource_version] | report | find <name> | diff <previous.json> | review <proposal.yaml> | add <proposal.yaml>');
+    throw new Error('Use lookup <name-or-id> [resource_version] | report | batch <id> ... | find <name> | diff <previous.json> | review <proposal.yaml> | add <proposal.yaml>');
   }
   const catalog = await readCatalog(root);
   const { errors } = validateCatalog(catalog);
   if (errors.length) throw new Error(errors.join('\n'));
   if (command === 'find') return findNames(catalog, file);
+  if (command === 'batch') return reviewBatch(catalog, args.slice(1));
   const report = inventory(catalog);
   if (command === 'report') return report;
   const input = await readFile(file, 'utf8');

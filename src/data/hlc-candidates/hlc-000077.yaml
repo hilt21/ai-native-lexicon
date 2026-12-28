@@ -4,3 +4,14 @@ domains:
   - D30
 sources:
   - handoff: D30
+guide:
+  question: What controlled test can distinguish a lost replica from a release that disables both?
+  definition: Fault injection deliberately introduces a specified fault under controlled conditions to observe the response. Define the expected service result, the comparison run and when to stop before testing.
+  distinction: Stopping A tests takeover. Giving both replicas an index without the required locale field tests shared exposure. A successful takeover leaves the second question open.
+  check: In an isolated replay, keep the queries, routing and load fixed. Start with V1 on both replicas. Give B alone the faulty V2, then compare with a separate run using V2 on both. Check each loader and every answer. Restore V1 and confirm recovery.
+  boundary: Stop if the baseline fails or an untouched cell changes. If B never received the faulty index, a normal result cannot establish resilience to that fault. The replay models outcomes after loading, not recovery time.
+  zh: 故障注入
+  series: search-outage
+  references:
+    - https://principlesofchaos.org/
+    - https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html

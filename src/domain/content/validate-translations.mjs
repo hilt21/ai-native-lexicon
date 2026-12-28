@@ -2,9 +2,15 @@ import { speakingGuideId } from './speaking-guide-id.mjs';
 import { translationUnits } from './translation-units.mjs';
 import { translationInputSchema, translationIdentity } from './translation-input.mjs';
 
+export function guideTargets(catalog) {
+  return new Map((catalog.hlcCandidates ?? []).filter(row => row.data.guide)
+    .map(row => [row.id ?? row.slug, row.data.guide]));
+}
+
 export function translationTargets(catalog) {
   return {
     'speaking-guide': new Map((catalog.speakingCards ?? []).map((record) => [speakingGuideId(record.data.number), record.data])),
+    'hlc-guide': guideTargets(catalog),
     atlas: new Map((catalog.atlases ?? []).map(record => [record.id ?? record.slug, record.data])),
     lab: new Map((catalog.labs ?? []).map(record => [record.id ?? record.slug, record.data])),
     concept: new Map((catalog.concepts ?? []).map((record) => [record.id ?? record.slug, record.data])),

@@ -5,3 +5,12 @@ domains:
 sources:
   - handoff: D03
 seed: S04
+guide:
+  question: Two searches both finish in two seconds. Which part of the wait feels long?
+  definition: Perceived latency is how long a person feels they waited for a specified event. Acknowledgment, the first usable result and completion can each end a different wait.
+  distinction: A timestamp measures elapsed time. A time estimate reports experience. A second click may reflect uncertainty about receipt, so count it separately.
+  check: Randomly assign equivalent searches to two displays. Both return the same result at 2 s. Only one shows a genuine receipt at 0.1 s. Ask for the perceived wait to the result before revealing timings. Log repeat submissions separately.
+  boundary: If repeat submissions fall but reported waits stay the same, report fewer repeats. There is no evidence here of a shorter perceived wait or faster execution.
+  zh: 感知延迟
+  references:
+    - https://pubmed.ncbi.nlm.nih.gov/20712174/

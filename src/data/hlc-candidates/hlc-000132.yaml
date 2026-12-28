@@ -4,3 +4,14 @@ domains:
   - D47
 sources:
   - handoff: D47
+guide:
+  question: Agent B passed 90% of link repairs and A passed 80%. Why did B do worse at both difficulty levels?
+  definition: Confounding can distort an estimate of an effect when a prior factor influences both the assignment and the outcome. Here easier tasks are more likely to go to B and more likely to pass.
+  distinction: A reversal between overall and within-group results is a numerical pattern. To explain it, inspect how tasks were routed and when difficulty was labeled.
+  check: A passed 20 of 20 easy and 60 of 80 hard tasks. B passed 76 of 80 easy and 14 of 20 hard tasks. Give the two levels equal weight for both agents. A scores 87.5% and B scores 82.5%.
+  boundary: Equal weights address the recorded mix only. Cases within each level may still differ. Run both versions independently on the same fresh tasks before attributing a difference to the version.
+  zh: 混杂
+  series: agent-evaluation
+  references:
+    - https://catalogofbias.org/biases/confounding/
+    - https://plato.stanford.edu/entries/paradox-simpson/

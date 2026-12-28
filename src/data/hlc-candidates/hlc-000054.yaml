@@ -4,3 +4,14 @@ domains:
   - D22
 sources:
   - handoff: D22
+guide:
+  question: The worker grants no new slots. Should a client retry let the dispatcher send another job?
+  definition: Backpressure lets a downstream consumer constrain upstream production or delivery as its capacity changes. Here each credit from the worker authorizes one dispatch.
+  distinction: A fixed rate cap can slow the sender without tracking the worker. A growing queue signals a mismatch. Look for feedback that actually changes what the sender does.
+  check: The third dispatch uses the last credit at 250 ms. With J ready, withhold further credits until 500 ms. Check that no job crosses this boundary in between. Grant one credit and verify that J alone is sent. Repeat with the grant delayed and see whether dispatch moves with it.
+  boundary: With no initial credit, cumulative sends must never exceed cumulative grants. A send at zero credit breaks this rule. A compliant dispatcher can still leave the intake queue growing if submissions continue unchecked.
+  zh: 反压
+  series: retry-progress
+  references:
+    - https://github.com/reactive-streams/reactive-streams-jvm
+    - https://nodejs.org/learn/modules/backpressuring-in-streams

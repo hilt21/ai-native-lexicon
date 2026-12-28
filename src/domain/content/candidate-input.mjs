@@ -10,13 +10,16 @@ const source = z.union([
   z.strictObject({ handoff: domain }),
   z.strictObject({ title: text, locator: text }),
 ]);
-const draft = z.strictObject({
-  question: text.optional(),
-  definition: text.optional(),
-  distinction: text.optional(),
-  check: text.optional(),
-  boundary: text.optional(),
-}).refine(value => Object.keys(value).length > 0, 'Omit empty drafts').meta({ minProperties: 1 });
+const prose = z.strictObject({
+  question: text, definition: text, distinction: text, check: text, boundary: text,
+});
+export const guideFields = Object.keys(prose.shape);
+const guide = prose.extend({
+  zh: text,
+  series: slug.optional(),
+  references: unique(z.string().regex(/^https:\/\/[^\s]+$/).refine(value => URL.canParse(value))),
+});
+const draft = prose.partial().refine(value => Object.keys(value).length > 0, 'Omit empty drafts').meta({ minProperties: 1 });
 
 export const candidateInputSchema = z.strictObject({
   id: z.string().regex(/^HLC-(?!000000$)[0-9]{6}$/),
@@ -29,6 +32,7 @@ export const candidateInputSchema = z.strictObject({
   lab: slug.optional(),
   roles: unique(z.string().regex(/^R[0-9]{2}$/)).optional(),
   draft: draft.optional(),
+  guide: guide.optional(),
 });
 
 export const normalizeName = value => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -37,7 +41,7 @@ export const problemAliases = id => id === 'retries' ? ['任务一直重试', '�
 
 // Reserve original spellings (e.g. "vacuously true") and known localized labels as well.
 export function candidateNames(data, seed, experiment) {
-  const names = [data.term, seed?.original, seed?.zh, ...seed?.also ?? [], experiment?.zh].filter(Boolean);
+  const names = [data.term, data.guide?.zh, seed?.original, seed?.zh, ...seed?.also ?? [], experiment?.zh].filter(Boolean);
   return [...new Set(names.map(normalizeName)), ...(data.aliases ?? []).map(normalizeName)];
 }
 
@@ -78,6 +82,8 @@ export function validateCandidates({ hlcCandidates = [], atlases = [], labs = []
       assigned.add(key);
     }
     if (seed && seeds.get(seed)?.title !== term) fail('unknown or mismatched seed ' + seed);
+    if (data.guide && seed && data.guide.zh !== seeds.get(seed)?.zh) fail('guide name must match seed ' + seed);
+    if (data.guide && lab) fail('use the primary lab for the application guide');
     if (lab && (!experiments.has(lab) || experiments.get(lab).seed !== seed ||
       labData.get(lab)?.term !== term)) fail('unknown or mismatched lab ' + lab);
 

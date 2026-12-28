@@ -5,3 +5,13 @@ domains:
 sources:
   - handoff: D01
 seed: S02
+guide:
+  question: A retry hides the first failure in a replay. Should playback pause there?
+  definition: Hitstop briefly holds the motion of the participants at contact to emphasize a hit. In a trace viewer, the corresponding design choice is to hold the replay cursor at a selected event.
+  distinction: A hold changes how long an event stays in view. An impact frame changes what the viewer sees. Neither justifies changing the event timestamp.
+  check: Replay a failure at 840 ms followed by a retry at 880 ms. Compare normal playback with a 200 ms hold at the failure. Ask viewers to identify the first error and its time. Record mistakes, review time and missed keystrokes.
+  boundary: The recorded gap is still 40 ms. If viewers report 240 ms, lose the next event or cannot cancel promptly, remove the hold and keep a timestamped marker. Never pause the worker.
+  zh: 命中停顿
+  references:
+    - https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/
+    - https://news.denfaminicogamer.jp/interview/241105s/2

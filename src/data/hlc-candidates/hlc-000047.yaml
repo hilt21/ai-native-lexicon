@@ -4,3 +4,14 @@ domains:
   - D19
 sources:
   - handoff: D19
+guide:
+  question: Other exports keep starting. Could job J wait forever?
+  definition: Starvation occurs when an eligible participant is indefinitely denied access to a resource it needs to progress while others keep getting access.
+  distinction: When no dispatch slot exists, waiting alone tells us little about fairness. Count the slots J could use and who took them. A deadlock would require a group with no permitted way forward.
+  check: "J is ready at 20 ms. At 50, 150 and 250 ms, a newer urgent job wins each slot. J starts at 500 ms. Now extend the rule: if urgent work always wins and one urgent job arrives before every slot, J can wait forever. Replay the first choice with oldest-ready first."
+  boundary: Three bypasses show delay. J eventually ran. The indefinite scenario requires an unbroken supply of competing work and no fairness guarantee. A guaranteed turn within a finite number of eligible slots rules it out.
+  zh: 饥饿
+  series: retry-progress
+  references:
+    - https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html
+    - https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf#page=5

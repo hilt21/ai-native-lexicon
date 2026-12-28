@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000056
+units:
+  - path: question
+    translation: 多数导出只需 80 ms。有多少次等待超过 300 ms？
+    source_fingerprint: sha256:acd8a733657577d971bd1fab260912568081e166f76cd20bf4d6121720609e6e
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 尾部延迟描述响应时间分布中较慢的那一端。比较高分位数之前，先明确统计对象、观察窗口和计时起止点。
+    source_fingerprint: sha256:b18b92c6c3f546dc1fb77bbb7cfa34b2411af83cae8f55be40031207f7b55584
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 每次重试都可以重新计时。用户从首次提交一直等到报告可用。每次独立导出只计一个样本，耗时包括重试期间的等待。
+    source_fingerprint: sha256:ea67ceabb0ea47aef504bdd9190505c5b0c791489ab8c9bc81f2d0a6ba79620b
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 跟踪一分钟内提交的 100 次导出直至完成。98 次耗时 80 ms，一次 480 ms，J 耗时 800 ms。升序排列，按最近秩法，p99 取第 99 项，即 480 ms。两次超过 300 ms，J 是最慢的一次。
+    source_fingerprint: sha256:70b95b8cb0f66207e6c87c595b3bbed4d9675123330800bc52cf5844632619e4
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 一条慢记录无法确定分位数或慢的原因。若统计截止时还有任务未完成，另报数量和已等待的时间。只看已完成的任务可能漏掉最慢的那些。
+    source_fingerprint: sha256:24e03c8851b1a6a91551874ad525d1c65da02a12a2eb6f2462ca50edccbb44fe
+    review_status: reviewed
+    reviewed_at: 2026-12-28

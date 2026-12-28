@@ -4,3 +4,14 @@ domains:
   - D26
 sources:
   - handoff: D26
+guide:
+  question: A and B use separate local indexes. Why did both become unavailable after one update?
+  definition: A common cause failure occurs when one cause makes multiple items fail that would otherwise be treated as independent. Here both loaders reject copies of the same index release because a required field is missing.
+  distinction: Matching errors or timestamps are clues. Establish what reached each replica. If A fails first and the extra load then overwhelms B, investigate propagation from A to B instead.
+  check: Verify that both replicas reject release V2 for the missing locale field, even when tested separately. Restore V1 on B alone. With A still rejecting V2, B should serve all 12 queries. Repeat with the roles reversed.
+  boundary: If only A received V2 and B was already unavailable for another reason, this release cannot explain both failures. Check each replica's version and load result before blaming the update.
+  zh: 共因失效
+  series: search-outage
+  references:
+    - https://www.electropedia.org/iev/iev.nsf/display?ievref=192-03-19&openform=
+    - https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW

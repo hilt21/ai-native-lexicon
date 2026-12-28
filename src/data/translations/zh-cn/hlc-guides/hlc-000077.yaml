@@ -1,0 +1,30 @@
+schema_version: 1.0.0
+locale: zh-CN
+kind: hlc-guide
+target_id: hlc-000077
+units:
+  - path: question
+    translation: 怎样做对照，才能区分少一台机器和一次更新使两台都失效？
+    source_fingerprint: sha256:0a895e419a297aa08e36a93f0a8045f1ae0ba18ff05d2c18663be29685de788c
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: definition
+    translation: 故障注入是在受控条件下主动引入指定故障，观察系统响应。开始前要写清预期服务结果、对照组和停止条件。
+    source_fingerprint: sha256:f5317dadd436aabd12b0fbf568d22430c32c5de1a5e58f02dad931e8a9431c74
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: distinction
+    translation: 停用 A 检验 B 能否接手。让两台都加载缺少必填字段 locale 的索引，检验共同暴露的后果。前一项通过，后一项仍待验证。
+    source_fingerprint: sha256:e9dbd9daeabb78f5e9c447a67a5b0e2fc60b76f36e8556860a03f7293224d7c6
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: check
+    translation: 在隔离重放中固定查询、路由和负载。先让两台都用 V1，再只给 B 故障版 V2，另做一轮两台都用 V2。每轮查两台的加载结果和每条回答。恢复 V1，确认服务恢复。
+    source_fingerprint: sha256:93e9d4eae0bd6704d5f68616238f04fdead9ca07b8602c5206a709a74392e9b4
+    review_status: reviewed
+    reviewed_at: 2026-12-28
+  - path: boundary
+    translation: 若基线失败或未改动分区出现变化，立即停止。若 B 根本没收到故障索引，正常结果不能说明它能抵御这类故障。这里只模拟加载后的结果，未测恢复用时。
+    source_fingerprint: sha256:890496278ae5f6952fcb530b2e973570d7d7531c672c7e8d2132d951e783131e
+    review_status: reviewed
+    reviewed_at: 2026-12-28
