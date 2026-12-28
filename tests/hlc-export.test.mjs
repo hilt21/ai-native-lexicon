@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readCatalog, validateCatalog } from '../src/domain/content/catalog.mjs';
 import { buildHlc, resourceVersion } from '../src/lib/hlc-export.mjs';
+import { translationUnits } from '../src/domain/content/translation-units.mjs';
 import { resolveCatalog } from '../src/domain/content/localize-catalog.mjs';
 import { guideFields, candidateInputSchema } from '../src/domain/content/candidate-input.mjs';
 import { lookup } from '../scripts/hlc-lookup.mjs';
@@ -58,16 +59,25 @@ test('published guides expose checks by ID, question and Chinese name without pr
 
 test('guide translations use the shared resolver and fall back independently on source changes', () => {
   const data = structuredClone(catalog);
-  const resolve = () => resolveCatalog(data, data.translations, 'zh-CN').guides;
-  const guides = resolve();
+  const owner = data.hlcCandidates.find(row => row.data.guide);
+  const overlay = {
+    schema_version: '1.0.0', locale: 'zh-CN', kind: 'hlc-guide', target_id: owner.slug,
+    units: translationUnits('hlc-guide', owner.slug, owner.data.guide).map(unit => ({
+      path: unit.path, translation: '测试译文', source_fingerprint: unit.sourceFingerprint,
+      review_status: 'reviewed', reviewed_at: '2026-12-28',
+    })),
+  };
+  const resolve = overlays => resolveCatalog(data, overlays, 'zh-CN').guides;
+  const guides = resolve([]);
   assert.equal(guides.length, data.hlcCandidates.filter(row => row.data.guide).length);
   for (const guide of guides) {
     assert.deepEqual(Object.keys(guide.units), guideFields);
-    assert.ok(guide.coreTranslated, guide.id);
+    assert.equal(guide.coverage.missing, guideFields.length);
+    assert.deepEqual(guide.data, guide.canonical);
   }
-  const owner = data.hlcCandidates.find(row => row.data.guide);
+  assert.ok(resolve([overlay]).find(g => g.id === owner.slug).coreTranslated);
   owner.data.guide.check = 'Changed check';
-  const changed = resolve().find(g => g.id === owner.slug);
+  const changed = resolve([overlay]).find(g => g.id === owner.slug);
   assert.equal(changed.units.check.status, 'stale');
   assert.equal(changed.data.check, 'Changed check');
   assert.equal(changed.units.boundary.actualLang, 'zh-CN');

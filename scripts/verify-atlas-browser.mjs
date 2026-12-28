@@ -63,7 +63,8 @@ export async function verifyAtlas(browser, origin, evidence) {
       }
       await kind('guide').click();
       const guides = resolveCatalog(catalog, catalog.translations, zh ? 'zh-CN' : 'en').guides;
-      for (const { id, units, data } of guides) {
+      for (const { id, units, data, coreTranslated } of guides) {
+        if (zh) assert.ok(coreTranslated, 'Missing reviewed guide translation: ' + id);
         const row = page.locator('#' + id.toUpperCase());
         const texts = await row.locator('.candidate-question, .candidate-detail p').evaluateAll(nodes =>
           nodes.map(n => [n.lang, n.textContent.trim()]));
